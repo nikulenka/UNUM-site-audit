@@ -1,0 +1,105 @@
+/**
+ * Lighthouse по ключевым URL: performance / accessibility / best-practices / SEO.
+ *
+ * Список URL не зашит: LH_URLS из окружения, иначе выборка из reports/crawl.json —
+ * по одной странице на каждую секцию локали по умолчанию, чтобы отчёт покрывал
+ * разные шаблоны, а не восемь одинаковых новостей.
+ *
+ * Адрес пиннингуется на уровне браузера через --host-resolver-rules, иначе
+ * прогон падает на расщеплённом DNS (см. scripts/dns_check.mjs).
+ *
+ * Выход: reports/lighthouse/*.json|html + summary.json
+ */
+import './lib/env.mjs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { launch } from 'chrome-launcher';
+import lighthouse from 'lighthouse';
+import { BASE } from './lib/env.mjs';
+import { chromeHostRules, resolvePin } from './lib/pin.mjs';
+import { findChrome } from './lib/chrome.mjs';
+
+const MAX = Number(process.env.LH_MAX || 8);
+const DEFAULT_LOCALE = (process.env.LOCALES || 'en').split(',')[0].trim();
+
+function targets() {
+  if (process.env.LH_URLS) return process.env.LH_URLS.split(',').map((s) => s.trim()).filter(Boolean);
+
+  if (existsSync('reports/crawl.json')) {
+    const crawl = JSON.parse(readFileSync('reports/crawl.json', 'utf8'));
+    const ok = crawl.pages.filter((p) => p.status === 200 && /html/i.test(p.contentType || ''));
+    const preferred = ok.filter((p) => p.locale === DEFAULT_LOCALE);
+    const pool = preferred.length ? preferred : ok;
+
+    // по одной странице на секцию — покрыть разные шаблоны
+    const bySection = new Map();
+    for (const p of pool) if (!bySection.has(p.section)) bySection.set(p.section, p.url);
+    const picked = [...bySection.values()].slice(0, MAX);
+    if (picked.length) return picked.map((u) => new URL(u).pathname + new URL(u).search);
+  }
+  console.warn('[lh] нет reports/crawl.json и LH_URLS — беру только корень');
+  return ['/'];
+}
+
+const main = async () => {
+  const URLS = targets();
+  mkdirSync('reports/lighthouse', { recursive: true });
+
+  const chromePath = findChrome();
+  if (!chromePath) {
+    console.error('[lh] не найден Chromium. Поставить: npx playwright install chromium');
+    process.exit(1);
+  }
+  const pin = await resolvePin();
+  const rules = await chromeHostRules();
+  console.log(`[lh] chrome=${chromePath}`);
+  console.log(`[lh] pin=${pin.ip} страниц=${URLS.length}`);
+
+  const chrome = await launch({
+    chromePath,
+    chromeFlags: ['--headless=new', '--no-sandbox', `--host-resolver-rules=${rules}`],
+  });
+  const summary = [];
+
+  for (const path_ of URLS) {
+    const url = path_.startsWith('http') ? path_ : BASE + path_;
+    process.stdout.write(`[lh] ${path_} ... `);
+    try {
+      const runnerResult = await lighthouse(url, {
+        port: chrome.port,
+        output: ['json', 'html'],
+        logLevel: 'error',
+        onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
+        formFactor: 'desktop',
+        screenEmulation: { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1 },
+      });
+      const lhr = runnerResult.lhr;
+      const slug = path_.replace(/[^\w]+/g, '_').replace(/^_|_$/g, '') || 'root';
+      writeFileSync(`reports/lighthouse/${slug}.json`, runnerResult.report[0]);
+      writeFileSync(`reports/lighthouse/${slug}.html`, runnerResult.report[1]);
+
+      const s = (c) => Math.round((lhr.categories[c]?.score ?? 0) * 100);
+      const row = {
+        url: path_,
+        perf: s('performance'),
+        a11y: s('accessibility'),
+        bp: s('best-practices'),
+        seo: s('seo'),
+        LCP: lhr.audits['largest-contentful-paint']?.displayValue,
+        CLS: lhr.audits['cumulative-layout-shift']?.displayValue,
+        TBT: lhr.audits['total-blocking-time']?.displayValue,
+      };
+      summary.push(row);
+      console.log(`perf ${row.perf} / a11y ${row.a11y} / seo ${row.seo}`);
+    } catch (e) {
+      console.log(`ОШИБКА: ${e.message}`);
+      summary.push({ url: path_, error: String(e.message) });
+    }
+  }
+
+  await chrome.kill();
+  writeFileSync('reports/lighthouse/summary.json', JSON.stringify(summary, null, 2));
+  console.log('[lh] → reports/lighthouse/summary.json');
+  console.table(summary);
+};
+
+main().catch((e) => { console.error(e); process.exit(1); });

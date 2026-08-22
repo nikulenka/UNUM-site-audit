@@ -1,0 +1,342 @@
+/**
+ * Генератор index.html — единой точки входа в отчёт.
+ *
+ * Данные вшиваются в страницу на момент генерации, а не подгружаются фетчем:
+ * файл открывают с диска, а по file:// браузер запрещает читать соседние JSON.
+ * Поэтому страница пересобирается после каждого прогона (`npm run index`,
+ * последним шагом в `audit:all`).
+ *
+ * Отсутствующий отчёт — это «не проверяли», а не «проблем нет»; на странице
+ * такие шаги помечены явно.
+ */
+import './lib/env.mjs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { BASE } from './lib/env.mjs';
+
+const load = (p) => {
+  if (!existsSync(`reports/${p}`)) return null;
+  try { return JSON.parse(readFileSync(`reports/${p}`, 'utf8')); } catch { return null; }
+};
+
+const esc = (s) => String(s ?? '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const stripAnsi = (s) => String(s ?? '').replace(/\x1b\[[0-9;]*[A-Za-z]/g, '');
+const pct = (n) => `${Math.round(n * 100)}%`;
+
+const dns = load('dns.json');
+const crawl = load('crawl.json');
+const seo = load('seo.json');
+const pw = load('playwright-results.json');
+const lh = load('lighthouse/summary.json');
+
+/* ---------- тесты ---------- */
+function* iterSpecs(suite) {
+  for (const s of suite.specs || []) yield s;
+  for (const c of suite.suites || []) yield* iterSpecs(c);
+}
+function testStats() {
+  if (!pw) return null;
+  const stat = { expected: 0, unexpected: 0, flaky: 0, skipped: 0 };
+  const failures = new Map();
+  for (const suite of pw.suites || []) {
+    for (const spec of iterSpecs(suite)) {
+      for (const t of spec.tests || []) {
+        const st = t.status || 'unknown';
+        stat[st] = (stat[st] || 0) + 1;
+        if (st === 'unexpected') {
+          const msg = stripAnsi((t.results?.at(-1)?.error?.message) || '').split('\n')[0].slice(0, 200);
+          const key = spec.title;
+          if (!failures.has(key)) failures.set(key, { title: key, msg, projects: new Set() });
+          failures.get(key).projects.add(t.projectName);
+        }
+      }
+    }
+  }
+  return { stat, failures: [...failures.values()] };
+}
+const tests = testStats();
+
+/* ---------- находки ---------- */
+const findings = [];
+const add = (priority, area, title, detail, repro, why) =>
+  findings.push({ priority, area, title, detail, repro, why });
+
+for (const f of dns?.findings || []) add(f.priority, 'DNS', f.title, f.detail, f.repro, f.why);
+
+if (crawl) {
+  const broken = crawl.brokenInternal || [];
+  if (broken.length) {
+    const groups = {};
+    for (const p of broken) {
+      const seg = new URL(p.url).pathname.split('/').filter(Boolean).slice(1, 3);
+      const key = '/{loc}/' + seg.join('/');
+      groups[key] = (groups[key] || 0) + 1;
+    }
+    const top = Object.entries(groups).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    add('P0', 'Ссылки', `Битые страницы: ${broken.length} из ${crawl.summary.crawled} обойдённых`,
+      `Все ${crawl.summary.brokenInSitemap} заявлены в sitemap. Чаще всего: ` +
+      top.map(([k, v]) => `${k} (${v})`).join(', '),
+      'npm run crawl → reports/crawl.json, поле brokenInternal',
+      'Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.');
+  }
+  const locRedirects = (crawl.redirects || []).filter((r) => {
+    try { return new URL(r.url).pathname.split('/')[1] !== new URL(r.to).pathname.split('/')[1]; }
+    catch { return false; }
+  });
+  if (locRedirects.length) {
+    const langs = [...new Set(locRedirects.map((r) => new URL(r.url).pathname.split('/')[1]))].sort();
+    add('P1', 'i18n', `Локали без своего контента: ${langs.join(', ')}`,
+      `${locRedirects.length} URL меняют локаль при редиректе. Пример: ${locRedirects[0].url} → ${locRedirects[0].to}`,
+      'npm run crawl → reports/crawl.json, поле redirects',
+      'Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.');
+  }
+  for (const e of crawl.brokenExternal || []) {
+    add('P2', 'Ссылки', `Битая внешняя ссылка: ${e.url}`,
+      `Код ответа: ${e.status || 'нет соединения'}`, 'reports/crawl.json, поле brokenExternal',
+      'Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.');
+  }
+}
+
+const seoByRule = seo?.summary?.byRule || {};
+const RULE_TEXT = {
+  'no-title': ['P0', 'Нет <title>', 'Страница без заголовка не ранжируется.'],
+  'noindex': ['P0', 'Страница в noindex', 'Исключена из индекса — возможно, по ошибке.'],
+  'no-canonical': ['P1', 'Нет canonical', 'Дубли не склеиваются.'],
+  'no-description': ['P1', 'Нет description', 'Сниппет в выдаче собирается наугад.'],
+  'no-hreflang': ['P1', 'Нет hreflang', 'Языковые версии не связаны.'],
+  'hreflang-self-only': ['P1', 'hreflang только на себя', 'Связи с другими локалями нет — сигнал бесполезен.'],
+  'hreflang-not-reciprocal': ['P1', 'hreflang без взаимности', 'Односторонние ссылки поисковик игнорирует целиком.'],
+  'hreflang-xdefault': ['P2', 'x-default не на ту локаль', 'Пользователь без совпадения языка попадёт не туда.'],
+  'lang-mismatch': ['P1', '<html lang> ≠ локаль в URL', 'Браузер и скринридер получают неверный язык.'],
+  'h1': ['P1', 'H1 не единственный', 'Структура документа сломана.'],
+  'duplicate-title': ['P1', 'Дубли title', 'Страницы конкурируют друг с другом в выдаче.'],
+  'jsonld-broken': ['P1', 'JSON-LD не парсится', 'Разметка не читается — расширенные сниппеты не появятся.'],
+  'duplicate-description': ['P2', 'Дубли description', 'Сниппеты одинаковые.'],
+  'canonical-mismatch': ['P2', 'canonical на другой URL', 'Проверить, намеренно ли.'],
+  'no-og-image': ['P2', 'Нет og:image', 'Ссылка в соцсетях без картинки.'],
+  'img-no-alt': ['P2', 'Картинки без alt', 'Недоступно скринридеру, теряется поиск по картинкам.'],
+  'title-long': ['P2', 'Длинный title', 'Обрежется в выдаче.'],
+  'description-long': ['P2', 'Длинный description', 'Обрежется в выдаче.'],
+};
+for (const [rule, count] of Object.entries(seoByRule)) {
+  const [priority, title, why] = RULE_TEXT[rule] || ['P2', rule, ''];
+  add(priority, 'SEO', `${title} — ${count}`, `Правило «${rule}», затронуто страниц: ${count}`,
+    'npm run seo → reports/seo.json, поле findings', why);
+}
+
+for (const f of tests?.failures || []) {
+  add('P1', 'Тесты', f.title, stripAnsi(f.msg),
+    `npx playwright test -g "${f.title}"`, `Проверка не прошла в проектах: ${[...f.projects].join(', ')}.`);
+}
+
+/** Склонение существительного после числа: 1 строка, 2 строки, 5 строк. */
+const plural = (n, one, few, many) => {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+};
+
+const ORDER = { P0: 0, P1: 1, P2: 2 };
+findings.sort((a, b) => (ORDER[a.priority] ?? 9) - (ORDER[b.priority] ?? 9) || a.area.localeCompare(b.area));
+const counts = findings.reduce((acc, f) => ({ ...acc, [f.priority]: (acc[f.priority] || 0) + 1 }), {});
+
+/* ---------- покрытие ---------- */
+const steps = [
+  ['DNS зоны', dns, 'npm run dns', dns ? `хостов: ${dns.hosts.length}, живых адресов: ${dns.alive.length}, мёртвых: ${dns.dead.length}` : ''],
+  ['Обход ссылок', crawl, 'npm run crawl', crawl ? `страниц: ${crawl.summary.crawled} из ${crawl.sitemap.total} в sitemap` : ''],
+  ['SEO-снапшот', seo, 'npm run seo', seo ? `страниц: ${seo.analyzed}, находок: ${seo.summary.findings}` : ''],
+  ['Playwright', pw, 'npm run test:e2e', tests ? `прошло ${tests.stat.expected}, упало ${tests.stat.unexpected}, нестабильных ${tests.stat.flaky}` : ''],
+  ['Lighthouse', lh, 'npm run lh', lh ? `страниц: ${lh.length}` : ''],
+];
+
+/* ---------- ссылки на артефакты ---------- */
+const lhFiles = existsSync('reports/lighthouse')
+  ? readdirSync('reports/lighthouse').filter((f) => f.endsWith('.html')).sort()
+  : [];
+
+const generated = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+
+const badge = (p) => `<span class="badge ${p.toLowerCase()}">${p}</span>`;
+
+const html = `<title>UNUM — отчёт аудита</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p0bg: #fee4e2; --p1: #b54708; --p1bg: #fef0c7; --p2: #175cd3; --p2bg: #d1e9ff;
+    --ok: #067647; --okbg: #d3f8df; --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+      --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+    --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+    --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 19px; margin: 44px 0 14px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+  .sub a { color: var(--link); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 27px; font-weight: 620; letter-spacing: -.02em; }
+  .card .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .card.p0 .n { color: var(--p0); } .card.p1 .n { color: var(--p1); } .card.p2 .n { color: var(--p2); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .badge.p0 { color: var(--p0); background: var(--p0bg); }
+  .badge.p1 { color: var(--p1); background: var(--p1bg); }
+  .badge.p2 { color: var(--p2); background: var(--p2bg); }
+  .badge.ok { color: var(--ok); background: var(--okbg); }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  a { color: var(--link); }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+             padding: 13px 16px; text-decoration: none; color: var(--ink); }
+  .links a:hover { border-color: var(--link); }
+  .links .t { font-weight: 600; font-size: 14.5px; }
+  .links .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--p1);
+          border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .lhbar { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 6px 0; }
+  ul.plain { padding-left: 18px; margin: 8px 0; }
+  ul.plain li { margin: 4px 0; }
+</style>
+
+<div class="wrap">
+  <h1>Технический аудит ${esc(new URL(BASE).hostname)}</h1>
+  <p class="sub">Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a> · собрано из <code>reports/</code></p>
+
+  <div class="cards">
+    <div class="card p0"><div class="n">${counts.P0 || 0}</div><div class="l">P0 — ломает продукт</div></div>
+    <div class="card p1"><div class="n">${counts.P1 || 0}</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">${counts.P2 || 0}</div><div class="l">P2 — гигиена</div></div>
+    ${crawl ? `<div class="card"><div class="n">${crawl.summary.broken}/${crawl.summary.crawled}</div><div class="l">страниц отдают 404</div></div>` : ''}
+    ${tests ? `<div class="card"><div class="n">${tests.stat.unexpected}/${tests.stat.expected + tests.stat.unexpected}</div><div class="l">тестов упало</div></div>` : ''}
+  </div>
+
+  ${dns && dns.dead.length ? `
+  <div class="note">
+    <strong>Прежде чем читать цифры.</strong> У зоны расщеплён DNS: адрес
+    <code>${esc(dns.dead[0])}</code> не отвечает ни на 443, ни на 80, и отдаётся он для всех хостов,
+    включая <code>api.${esc(new URL(BASE).hostname)}</code>. По системному резолверу туда уходит
+    <strong>${pct(dns.deadShareSystemResolver)}</strong> запросов. Все прогоны в этом отчёте сделаны
+    с пиннингом на живой адрес <code>${esc(dns.alive[0])}</code> — иначе результаты были бы шумом.
+    Это значит, что <em>остальные находки описывают сайт в его лучшем случае</em>: у части посетителей
+    он не открывается вовсе.
+  </div>` : ''}
+
+  <h2>Покрытие</h2>
+  <p class="sub" style="margin-bottom:14px">Отсутствие шага — это «не проверяли», а не «проблем нет».</p>
+  <div class="scroll"><table>
+    <tr><th>Шаг</th><th>Статус</th><th>Результат</th><th>Команда</th></tr>
+    ${steps.map(([name, data, cmd, detail]) => `
+    <tr>
+      <td>${esc(name)}</td>
+      <td>${data ? '<span class="badge ok">прогнан</span>' : '<span class="badge p1">не прогонялся</span>'}</td>
+      <td>${esc(detail)}</td>
+      <td><code>${esc(cmd)}</code></td>
+    </tr>`).join('')}
+  </table></div>
+
+  <h2>Находки</h2>
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — ${findings.length} ${plural(findings.length, 'строка', 'строки', 'строк')}.
+  В <code>reports/audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
+  затронутую страницу, поэтому там счёт идёт на сотни.</p>
+  <div class="scroll"><table>
+    <tr><th>Приоритет</th><th>Область</th><th>Что</th><th>Как воспроизвести</th></tr>
+    ${findings.map((f) => `
+    <tr>
+      <td>${badge(f.priority)}</td>
+      <td>${esc(f.area)}</td>
+      <td>
+        <strong>${esc(f.title)}</strong>
+        ${f.detail ? `<div class="why">${esc(f.detail)}</div>` : ''}
+        ${f.why ? `<div class="why"><em>${esc(f.why)}</em></div>` : ''}
+      </td>
+      <td><code>${esc((f.repro || '').split('\n')[0])}</code></td>
+    </tr>`).join('')}
+  </table></div>
+
+  ${lh && lh.length ? `
+  <h2>Lighthouse</h2>
+  <div class="scroll"><table>
+    <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
+    ${lh.map((r) => {
+      const cell = (v) => {
+        if (v === undefined || v === null) return '<td>—</td>';
+        const cls = v >= 90 ? 'ok' : v >= 50 ? 'p1' : 'p0';
+        return `<td><span class="lhbar badge ${cls}">${v}</span></td>`;
+      };
+      return `<tr><td><code>${esc(r.url)}</code></td>${cell(r.perf)}${cell(r.a11y)}${cell(r.bp)}${cell(r.seo)}
+        <td>${esc(r.LCP || '—')}</td><td>${esc(r.CLS ?? '—')}</td><td>${esc(r.TBT || '—')}</td></tr>`;
+    }).join('')}
+  </table></div>` : ''}
+
+  ${dns ? `
+  <h2>DNS зоны</h2>
+  <div class="scroll"><table>
+    <tr><th>Хост</th><th>Адрес</th><th>443</th><th>80</th><th>NS расходятся</th></tr>
+    ${Object.entries(dns.perHost).flatMap(([host, v]) =>
+      (v.addresses || []).map((ip) => {
+        const r = dns.reachability?.[ip] || {};
+        return `<tr><td><code>${esc(host)}</code></td><td><code>${esc(ip)}</code></td>
+          <td>${r.tcp443 ? '<span class="badge ok">отвечает</span>' : '<span class="badge p0">мёртв</span>'}</td>
+          <td>${r.tcp80 ? '<span class="badge ok">отвечает</span>' : '<span class="badge p0">мёртв</span>'}</td>
+          <td>${v.nsDisagree ? '<span class="badge p0">да</span>' : 'нет'}</td></tr>`;
+      })).join('')}
+  </table></div>` : ''}
+
+  <h2>Подробные отчёты</h2>
+  <div class="links">
+    ${existsSync('reports/audit.xlsx') ? `<a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">audit.xlsx — находки, страницы, DNS, Lighthouse, покрытие</div></a>` : ''}
+    ${existsSync('reports/playwright/index.html') ? `<a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div></a>` : ''}
+    ${crawl ? `<a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">crawl.json — коды ответов, редиректы, битые ссылки</div></a>` : ''}
+    ${seo ? `<a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">seo.json — мета, hreflang, JSON-LD по каждой странице</div></a>` : ''}
+    ${dns ? `<a href="reports/dns.json"><div class="t">Состояние DNS</div><div class="d">dns.json — адреса, доступность, распределение по резолверам</div></a>` : ''}
+    ${existsSync('reports/captured-rates.json') ? `<a href="reports/captured-rates.json"><div class="t">Снятые курсы</div><div class="d">captured-rates.json — вход для независимого эталона</div></a>` : ''}
+  </div>
+
+  ${lhFiles.length ? `
+  <details>
+    <summary>Отчёты Lighthouse по страницам (${lhFiles.length})</summary>
+    <ul class="plain">
+      ${lhFiles.map((f) => `<li><a href="reports/lighthouse/${esc(f)}">${esc(f.replace(/\.html$/, ''))}</a></li>`).join('')}
+    </ul>
+  </details>` : ''}
+
+  <h2>Границы этого отчёта</h2>
+  <ul class="plain">
+    <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
+    <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
+    <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
+    <li>Обойдено ${crawl ? crawl.summary.crawled : '—'} страниц из ${crawl ? crawl.sitemap.total : '—'} в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
+  </ul>
+
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.</p>
+</div>
+`;
+
+writeFileSync('index.html', html);
+console.log(`[index] → index.html  (находок ${findings.length}: ` +
+  Object.entries(counts).sort().map(([k, v]) => `${k}:${v}`).join(' ') + ')');

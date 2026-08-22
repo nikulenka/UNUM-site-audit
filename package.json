@@ -1,0 +1,27 @@
+{
+  "name": "unum-audit",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Technical audit toolkit for theunum.io",
+  "scripts": {
+    "dns": "node scripts/dns_check.mjs",
+    "crawl": "node scripts/crawl.mjs",
+    "seo": "node scripts/seo_snapshot.mjs",
+    "lh": "node scripts/lighthouse.mjs",
+    "report": "python3 scripts/report.py",
+    "test:e2e": "playwright test",
+    "test:headed": "playwright test --headed",
+    "audit:all": "npm run dns && npm run crawl && npm run seo && (npm run test:e2e || true) && npm run lh && npm run report && npm run index",
+    "index": "node scripts/index_html.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0",
+    "cheerio": "^1.0.0",
+    "chrome-launcher": "^1.1.2",
+    "lighthouse": "^12.2.0",
+    "p-limit": "^6.1.0",
+    "undici": "^7.2.0"
+  }
+}

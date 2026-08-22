@@ -1,0 +1,528 @@
+<title>UNUM — отчёт аудита</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p0bg: #fee4e2; --p1: #b54708; --p1bg: #fef0c7; --p2: #175cd3; --p2bg: #d1e9ff;
+    --ok: #067647; --okbg: #d3f8df; --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+      --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+    --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+    --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 19px; margin: 44px 0 14px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+  .sub a { color: var(--link); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 27px; font-weight: 620; letter-spacing: -.02em; }
+  .card .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .card.p0 .n { color: var(--p0); } .card.p1 .n { color: var(--p1); } .card.p2 .n { color: var(--p2); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .badge.p0 { color: var(--p0); background: var(--p0bg); }
+  .badge.p1 { color: var(--p1); background: var(--p1bg); }
+  .badge.p2 { color: var(--p2); background: var(--p2bg); }
+  .badge.ok { color: var(--ok); background: var(--okbg); }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  a { color: var(--link); }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+             padding: 13px 16px; text-decoration: none; color: var(--ink); }
+  .links a:hover { border-color: var(--link); }
+  .links .t { font-weight: 600; font-size: 14.5px; }
+  .links .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--p1);
+          border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .lhbar { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 6px 0; }
+  ul.plain { padding-left: 18px; margin: 8px 0; }
+  ul.plain li { margin: 4px 0; }
+</style>
+
+<div class="wrap">
+  <h1>Технический аудит theunum.io</h1>
+  <p class="sub">Прогон 2026-08-22 18:19 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
+
+  <div class="cards">
+    <div class="card p0"><div class="n">3</div><div class="l">P0 — ломает продукт</div></div>
+    <div class="card p1"><div class="n">22</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">8</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">80/200</div><div class="l">страниц отдают 404</div></div>
+    <div class="card"><div class="n">32/73</div><div class="l">тестов упало</div></div>
+  </div>
+
+  
+  <div class="note">
+    <strong>Прежде чем читать цифры.</strong> У зоны расщеплён DNS: адрес
+    <code>89.127.222.83</code> не отвечает ни на 443, ни на 80, и отдаётся он для всех хостов,
+    включая <code>api.theunum.io</code>. По системному резолверу туда уходит
+    <strong>40%</strong> запросов. Все прогоны в этом отчёте сделаны
+    с пиннингом на живой адрес <code>79.132.142.7</code> — иначе результаты были бы шумом.
+    Это значит, что <em>остальные находки описывают сайт в его лучшем случае</em>: у части посетителей
+    он не открывается вовсе.
+  </div>
+
+  <h2>Покрытие</h2>
+  <p class="sub" style="margin-bottom:14px">Отсутствие шага — это «не проверяли», а не «проблем нет».</p>
+  <div class="scroll"><table>
+    <tr><th>Шаг</th><th>Статус</th><th>Результат</th><th>Команда</th></tr>
+    
+    <tr>
+      <td>DNS зоны</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>хостов: 3, живых адресов: 1, мёртвых: 1</td>
+      <td><code>npm run dns</code></td>
+    </tr>
+    <tr>
+      <td>Обход ссылок</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 200 из 645 в sitemap</td>
+      <td><code>npm run crawl</code></td>
+    </tr>
+    <tr>
+      <td>SEO-снапшот</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 120, находок: 379</td>
+      <td><code>npm run seo</code></td>
+    </tr>
+    <tr>
+      <td>Playwright</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>прошло 41, упало 32, нестабильных 0</td>
+      <td><code>npm run test:e2e</code></td>
+    </tr>
+    <tr>
+      <td>Lighthouse</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 6</td>
+      <td><code>npm run lh</code></td>
+    </tr>
+  </table></div>
+
+  <h2>Находки</h2>
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 33 строки.
+  В <code>reports/audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
+  затронутую страницу, поэтому там счёт идёт на сотни.</p>
+  <div class="scroll"><table>
+    <tr><th>Приоритет</th><th>Область</th><th>Что</th><th>Как воспроизвести</th></tr>
+    
+    <tr>
+      <td><span class="badge p0">P0</span></td>
+      <td>DNS</td>
+      <td>
+        <strong>Часть A-записей зоны не отвечает</strong>
+        <div class="why">Не отвечают на 443: 89.127.222.83. Живые: 79.132.142.7. Затронуты хосты: theunum.io, www.theunum.io, api.theunum.io. По системному резолверу в мёртвый адрес уходит 40% запросов к theunum.io.</div>
+        <div class="why"><em>Посетитель, чей резолвер вернул неотвечающий адрес, не открывает сайт вообще. При TTL 300 это залипает на пять минут. Владельцу выглядит как «у меня всё работает». Тот же адрес отдаётся для api-хоста: тогда страница открывается, но котировки, конвертер и календарь молча остаются пустыми.</em></div>
+      </td>
+      <td><code>for i in $(seq 1 20); do dig +short theunum.io A; done | sort | uniq -c</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p0">P0</span></td>
+      <td>DNS</td>
+      <td>
+        <strong>Авторитетные NS отдают разные A-записи</strong>
+        <div class="why">theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | www.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | api.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 79.132.142.7, 89.127.222.83</div>
+        <div class="why"><em>Зона рассинхронизирована между серверами имён. Какой адрес получит посетитель — лотерея, и она переигрывается каждые пять минут.</em></div>
+      </td>
+      <td><code>dig +short @ns1.dyna-ns.net theunum.io A</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p0">P0</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битые страницы: 80 из 200 обойдённых</strong>
+        <div class="why">Все 80 заявлены в sitemap. Чаще всего: /{loc}/brokers/type (6), /{loc}/companies/plus500-company-p5001 (5), /{loc}/companies/deriv-company-dv001 (5), /{loc}/companies/avatrade-company-av001 (5), /{loc}/companies/admirals-company-ad001 (5), /{loc}/companies/hfm-company-hf001 (5)</div>
+        <div class="why"><em>Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.</em></div>
+      </td>
+      <td><code>npm run crawl → reports/crawl.json, поле brokenInternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>i18n</td>
+      <td>
+        <strong>Локали без своего контента: , ar, es, kk</strong>
+        <div class="why">95 URL меняют локаль при редиректе. Пример: https://theunum.io/ → https://theunum.io/en</div>
+        <div class="why"><em>Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.</em></div>
+      </td>
+      <td><code>npm run crawl → reports/crawl.json, поле redirects</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>H1 не единственный — 21</strong>
+        <div class="why">Правило «h1», затронуто страниц: 21</div>
+        <div class="why"><em>Структура документа сломана.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>&lt;html lang&gt; ≠ локаль в URL — 57</strong>
+        <div class="why">Правило «lang-mismatch», затронуто страниц: 57</div>
+        <div class="why"><em>Браузер и скринридер получают неверный язык.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>hreflang только на себя — 23</strong>
+        <div class="why">Правило «hreflang-self-only», затронуто страниц: 23</div>
+        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>hreflang без взаимности — 53</strong>
+        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 53</div>
+        <div class="why"><em>Односторонние ссылки поисковик игнорирует целиком.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Дубли title — 23</strong>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 23</div>
+        <div class="why"><em>Страницы конкурируют друг с другом в выдаче.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: главная без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: главная без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: новости без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/news</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: новости без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: котировки без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/quotes/crypto</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: котировки без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: конвертер без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/tools/converter</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: конвертер без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: календарь без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/tools/economic-calendar</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: календарь без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>i18n: /es отдаёт свою локаль, а не подменяет её на en</strong>
+        <div class="why">Error: /es заявлена в sitemap, но уводит на /en</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;i18n: /es отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>i18n: /kk отдаёт свою локаль, а не подменяет её на en</strong>
+        <div class="why">Error: /kk заявлена в sitemap, но уводит на /en</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;i18n: /kk отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>i18n: /ar отдаёт свою локаль, а не подменяет её на en</strong>
+        <div class="why">Error: /ar заявлена в sitemap, но уводит на /en</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;i18n: /ar отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>hreflang связывает локали взаимно</strong>
+        <div class="why">Error: нет hreflang для «ru»</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;hreflang связывает локали взаимно&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>на английской локали нет русских подписей и русского формата чисел</strong>
+        <div class="why">Error: плейсхолдер «Введите сумму» на английской странице написан кириллицей</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;на английской локали нет русских подписей и русского формата чисел&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>экономический календарь отдаёт события</strong>
+        <div class="why">Error: expect(received).toEqual(expected) // deep equality</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;экономический календарь отдаёт события&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /en открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /en</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /en открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /ru открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /ru</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /ru открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /es открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /es</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /es открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /kk открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /kk</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /kk открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /ar открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /ar</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /ar открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>canonical на другой URL — 79</strong>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 79</div>
+        <div class="why"><em>Проверить, намеренно ли.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Длинный description — 21</strong>
+        <div class="why">Правило «description-long», затронуто страниц: 21</div>
+        <div class="why"><em>Обрежется в выдаче.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Нет og:image — 52</strong>
+        <div class="why">Правило «no-og-image», затронуто страниц: 52</div>
+        <div class="why"><em>Ссылка в соцсетях без картинки.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Картинки без alt — 16</strong>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 16</div>
+        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>x-default не на ту локаль — 11</strong>
+        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 11</div>
+        <div class="why"><em>Пользователь без совпадения языка попадёт не туда.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Дубли description — 23</strong>
+        <div class="why">Правило «duplicate-description», затронуто страниц: 23</div>
+        <div class="why"><em>Сниппеты одинаковые.</em></div>
+      </td>
+      <td><code>npm run seo → reports/seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coinbase.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>reports/crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: http://www.{{domain}}/</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>reports/crawl.json, поле brokenExternal</code></td>
+    </tr>
+  </table></div>
+
+  
+  <h2>Lighthouse</h2>
+  <div class="scroll"><table>
+    <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
+    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">39</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>6.9 s</td><td>0.015</td><td>420 ms</td></tr><tr><td><code>/en/news/read/scientists-warned-of-possible-collapse-of-the-ocean-current-system-amoc</code></td><td><span class="lhbar badge p0">46</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>4.0 s</td><td>0</td><td>350 ms</td></tr><tr><td><code>/en/charts/currencies</code></td><td><span class="lhbar badge p0">40</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>8.7 s</td><td>0.116</td><td>300 ms</td></tr><tr><td><code>/en</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>5.5 s</td><td>0</td><td>380 ms</td></tr><tr><td><code>/en/quotes/currencies</code></td><td><span class="lhbar badge p0">46</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>7.5 s</td><td>0.003</td><td>290 ms</td></tr><tr><td><code>/en/company/binance</code></td><td><span class="lhbar badge p0">48</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>7.0 s</td><td>0.016</td><td>310 ms</td></tr>
+  </table></div>
+
+  
+  <h2>DNS зоны</h2>
+  <div class="scroll"><table>
+    <tr><th>Хост</th><th>Адрес</th><th>443</th><th>80</th><th>NS расходятся</th></tr>
+    <tr><td><code>theunum.io</code></td><td><code>79.132.142.7</code></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge p0">да</span></td></tr><tr><td><code>theunum.io</code></td><td><code>89.127.222.83</code></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">да</span></td></tr><tr><td><code>www.theunum.io</code></td><td><code>89.127.222.83</code></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">да</span></td></tr><tr><td><code>www.theunum.io</code></td><td><code>79.132.142.7</code></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge p0">да</span></td></tr><tr><td><code>api.theunum.io</code></td><td><code>79.132.142.7</code></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge p0">да</span></td></tr><tr><td><code>api.theunum.io</code></td><td><code>89.127.222.83</code></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">мёртв</span></td>
+          <td><span class="badge p0">да</span></td></tr>
+  </table></div>
+
+  <h2>Подробные отчёты</h2>
+  <div class="links">
+    <a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">audit.xlsx — находки, страницы, DNS, Lighthouse, покрытие</div></a>
+    <a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div></a>
+    <a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">crawl.json — коды ответов, редиректы, битые ссылки</div></a>
+    <a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">seo.json — мета, hreflang, JSON-LD по каждой странице</div></a>
+    <a href="reports/dns.json"><div class="t">Состояние DNS</div><div class="d">dns.json — адреса, доступность, распределение по резолверам</div></a>
+    <a href="reports/captured-rates.json"><div class="t">Снятые курсы</div><div class="d">captured-rates.json — вход для независимого эталона</div></a>
+  </div>
+
+  
+  <details>
+    <summary>Отчёты Lighthouse по страницам (6)</summary>
+    <ul class="plain">
+      <li><a href="reports/lighthouse/en.html">en</a></li><li><a href="reports/lighthouse/en_charts_currencies.html">en_charts_currencies</a></li><li><a href="reports/lighthouse/en_coin_bnb.html">en_coin_bnb</a></li><li><a href="reports/lighthouse/en_company_binance.html">en_company_binance</a></li><li><a href="reports/lighthouse/en_news_read_scientists_warned_of_possible_collapse_of_the_ocean_current_system_amoc.html">en_news_read_scientists_warned_of_possible_collapse_of_the_ocean_current_system_amoc</a></li><li><a href="reports/lighthouse/en_quotes_currencies.html">en_quotes_currencies</a></li>
+    </ul>
+  </details>
+
+  <h2>Границы этого отчёта</h2>
+  <ul class="plain">
+    <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
+    <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
+    <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
+    <li>Обойдено 200 страниц из 645 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
+  </ul>
+
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.</p>
+</div>
