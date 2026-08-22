@@ -11,6 +11,7 @@
  */
 import './lib/env.mjs';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { BASE } from './lib/env.mjs';
 
 const load = (p) => {
@@ -156,6 +157,7 @@ const lhFiles = existsSync('reports/lighthouse')
   ? readdirSync('reports/lighthouse').filter((f) => f.endsWith('.html')).sort()
   : [];
 
+const projectPath = resolve('index.html');
 const generated = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 
 const badge = (p) => `<span class="badge ${p.toLowerCase()}">${p}</span>`;
@@ -214,6 +216,9 @@ const html = `<title>UNUM — отчёт аудита</title>
   .links a:hover { border-color: var(--link); }
   .links .t { font-weight: 600; font-size: 14.5px; }
   .links .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .links .path { margin-top: 8px; }
+  .links .path code { font-size: 11.5px; color: var(--muted); }
+  .links a.dead { opacity: .55; pointer-events: none; }
   .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--p1);
           border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
   .lhbar { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 13px; }
@@ -307,13 +312,22 @@ const html = `<title>UNUM — отчёт аудита</title>
   </table></div>` : ''}
 
   <h2>Подробные отчёты</h2>
-  <div class="links">
-    ${existsSync('reports/audit.xlsx') ? `<a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">audit.xlsx — находки, страницы, DNS, Lighthouse, покрытие</div></a>` : ''}
-    ${existsSync('reports/playwright/index.html') ? `<a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div></a>` : ''}
-    ${crawl ? `<a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">crawl.json — коды ответов, редиректы, битые ссылки</div></a>` : ''}
-    ${seo ? `<a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">seo.json — мета, hreflang, JSON-LD по каждой странице</div></a>` : ''}
-    ${dns ? `<a href="reports/dns.json"><div class="t">Состояние DNS</div><div class="d">dns.json — адреса, доступность, распределение по резолверам</div></a>` : ''}
-    ${existsSync('reports/captured-rates.json') ? `<a href="reports/captured-rates.json"><div class="t">Снятые курсы</div><div class="d">captured-rates.json — вход для независимого эталона</div></a>` : ''}
+  <div id="artifacts-warning" hidden class="note">
+    <strong>Эти ссылки работают только из папки проекта.</strong> Страница сейчас открыта не с диска,
+    а по <code id="proto"></code>, и файлы рядом с ней недоступны — клик даст 404. Открыть исходник:
+    <code>${esc(projectPath)}</code>
+  </div>
+  <div class="links" id="artifacts">
+    ${[
+      ['reports/audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', existsSync('reports/audit.xlsx')],
+      ['reports/playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', existsSync('reports/playwright/index.html')],
+      ['reports/crawl.json', 'Обход сайта', 'коды ответов, редиректы, битые ссылки', !!crawl],
+      ['reports/seo.json', 'SEO-снапшот', 'мета, hreflang, JSON-LD по каждой странице', !!seo],
+      ['reports/dns.json', 'Состояние DNS', 'адреса, доступность, распределение по резолверам', !!dns],
+      ['reports/captured-rates.json', 'Снятые курсы', 'вход для независимого эталона', existsSync('reports/captured-rates.json')],
+    ].filter(([, , , present]) => present).map(([href, title, desc]) => `
+    <a href="${esc(href)}"><div class="t">${esc(title)}</div><div class="d">${esc(desc)}</div>
+      <div class="path"><code>${esc(href)}</code></div></a>`).join('')}
   </div>
 
   ${lhFiles.length ? `
@@ -333,8 +347,25 @@ const html = `<title>UNUM — отчёт аудита</title>
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 
-  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.</p>
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.<br>
+  Исходник: <code>${esc(projectPath)}</code></p>
 </div>
+
+<script>
+  // Файлы отчётов лежат рядом с index.html. Если страницу открыли не с диска —
+  // предпросмотром, через шаринг, с другого хоста — соседних файлов там нет,
+  // и ссылки дадут 404. Честнее сказать об этом, чем оставить мёртвые плашки.
+  (function () {
+    if (location.protocol === 'file:') return;
+    var warn = document.getElementById('artifacts-warning');
+    var proto = document.getElementById('proto');
+    if (proto) proto.textContent = location.protocol + '//' + location.host;
+    if (warn) warn.hidden = false;
+    var box = document.getElementById('artifacts');
+    if (box) [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
+    [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+  })();
+</script>
 `;
 
 writeFileSync('index.html', html);

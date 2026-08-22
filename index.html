@@ -52,6 +52,9 @@
   .links a:hover { border-color: var(--link); }
   .links .t { font-weight: 600; font-size: 14.5px; }
   .links .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .links .path { margin-top: 8px; }
+  .links .path code { font-size: 11.5px; color: var(--muted); }
+  .links a.dead { opacity: .55; pointer-events: none; }
   .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--p1);
           border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
   .lhbar { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 13px; }
@@ -62,7 +65,7 @@
 
 <div class="wrap">
   <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-08-22 18:19 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
+  <p class="sub">Прогон 2026-08-22 18:34 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">3</div><div class="l">P0 — ломает продукт</div></div>
@@ -498,13 +501,25 @@
   </table></div>
 
   <h2>Подробные отчёты</h2>
-  <div class="links">
-    <a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">audit.xlsx — находки, страницы, DNS, Lighthouse, покрытие</div></a>
-    <a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div></a>
-    <a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">crawl.json — коды ответов, редиректы, битые ссылки</div></a>
-    <a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">seo.json — мета, hreflang, JSON-LD по каждой странице</div></a>
-    <a href="reports/dns.json"><div class="t">Состояние DNS</div><div class="d">dns.json — адреса, доступность, распределение по резолверам</div></a>
-    <a href="reports/captured-rates.json"><div class="t">Снятые курсы</div><div class="d">captured-rates.json — вход для независимого эталона</div></a>
+  <div id="artifacts-warning" hidden class="note">
+    <strong>Эти ссылки работают только из папки проекта.</strong> Страница сейчас открыта не с диска,
+    а по <code id="proto"></code>, и файлы рядом с ней недоступны — клик даст 404. Открыть исходник:
+    <code>/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/index.html</code>
+  </div>
+  <div class="links" id="artifacts">
+    
+    <a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">находки, страницы, DNS, Lighthouse, покрытие</div>
+      <div class="path"><code>reports/audit.xlsx</code></div></a>
+    <a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div>
+      <div class="path"><code>reports/playwright/index.html</code></div></a>
+    <a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">коды ответов, редиректы, битые ссылки</div>
+      <div class="path"><code>reports/crawl.json</code></div></a>
+    <a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">мета, hreflang, JSON-LD по каждой странице</div>
+      <div class="path"><code>reports/seo.json</code></div></a>
+    <a href="reports/dns.json"><div class="t">Состояние DNS</div><div class="d">адреса, доступность, распределение по резолверам</div>
+      <div class="path"><code>reports/dns.json</code></div></a>
+    <a href="reports/captured-rates.json"><div class="t">Снятые курсы</div><div class="d">вход для независимого эталона</div>
+      <div class="path"><code>reports/captured-rates.json</code></div></a>
   </div>
 
   
@@ -524,5 +539,22 @@
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 
-  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.</p>
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.<br>
+  Исходник: <code>/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/index.html</code></p>
 </div>
+
+<script>
+  // Файлы отчётов лежат рядом с index.html. Если страницу открыли не с диска —
+  // предпросмотром, через шаринг, с другого хоста — соседних файлов там нет,
+  // и ссылки дадут 404. Честнее сказать об этом, чем оставить мёртвые плашки.
+  (function () {
+    if (location.protocol === 'file:') return;
+    var warn = document.getElementById('artifacts-warning');
+    var proto = document.getElementById('proto');
+    if (proto) proto.textContent = location.protocol + '//' + location.host;
+    if (warn) warn.hidden = false;
+    var box = document.getElementById('artifacts');
+    if (box) [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
+    [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+  })();
+</script>
