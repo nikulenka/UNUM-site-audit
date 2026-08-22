@@ -65,7 +65,7 @@
 
 <div class="wrap">
   <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-08-22 18:34 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
+  <p class="sub">Прогон 2026-08-22 18:47 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">3</div><div class="l">P0 — ломает продукт</div></div>
@@ -544,17 +544,31 @@
 </div>
 
 <script>
-  // Файлы отчётов лежат рядом с index.html. Если страницу открыли не с диска —
-  // предпросмотром, через шаринг, с другого хоста — соседних файлов там нет,
-  // и ссылки дадут 404. Честнее сказать об этом, чем оставить мёртвые плашки.
+  // Файлы отчётов лежат рядом с index.html. Проверяем это фактически, а не по
+  // протоколу: страница может быть и на диске, и на GitHub Pages рядом со своими
+  // артефактами, и в предпросмотре без них. Гасим плашки только там, где файлов
+  // действительно нет, иначе рабочие ссылки объявляются мёртвыми зря.
   (function () {
-    if (location.protocol === 'file:') return;
-    var warn = document.getElementById('artifacts-warning');
-    var proto = document.getElementById('proto');
-    if (proto) proto.textContent = location.protocol + '//' + location.host;
-    if (warn) warn.hidden = false;
     var box = document.getElementById('artifacts');
-    if (box) [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
-    [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+    if (!box) return;
+    var first = box.querySelector('a');
+    if (!first) return;
+
+    function markUnavailable() {
+      var warn = document.getElementById('artifacts-warning');
+      var where = document.getElementById('proto');
+      if (where) where.textContent = location.protocol + '//' + location.host;
+      if (warn) warn.hidden = false;
+      [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
+      [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+    }
+
+    // По file:// fetch запрещён политикой браузера, а файлы при этом на месте —
+    // проверять там нечего и незачем.
+    if (location.protocol === 'file:') return;
+
+    fetch(first.getAttribute('href'), { method: 'HEAD' })
+      .then(function (r) { if (!r.ok) markUnavailable(); })
+      .catch(markUnavailable);
   })();
 </script>

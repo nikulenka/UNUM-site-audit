@@ -1,0 +1,62 @@
+[
+  {
+    "url": "/en/coin/bnb",
+    "perf": 39,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "6.9 s",
+    "CLS": "0.015",
+    "TBT": "420 ms"
+  },
+  {
+    "url": "/en/news/read/scientists-warned-of-possible-collapse-of-the-ocean-current-system-amoc",
+    "perf": 46,
+    "a11y": 93,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "4.0 s",
+    "CLS": "0",
+    "TBT": "350 ms"
+  },
+  {
+    "url": "/en/charts/currencies",
+    "perf": 40,
+    "a11y": 93,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "8.7 s",
+    "CLS": "0.116",
+    "TBT": "300 ms"
+  },
+  {
+    "url": "/en",
+    "perf": 42,
+    "a11y": 97,
+    "bp": 96,
+    "seo": 100,
+    "LCP": "5.5 s",
+    "CLS": "0",
+    "TBT": "380 ms"
+  },
+  {
+    "url": "/en/quotes/currencies",
+    "perf": 46,
+    "a11y": 97,
+    "bp": 96,
+    "seo": 100,
+    "LCP": "7.5 s",
+    "CLS": "0.003",
+    "TBT": "290 ms"
+  },
+  {
+    "url": "/en/company/binance",
+    "perf": 48,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "7.0 s",
+    "CLS": "0.016",
+    "TBT": "310 ms"
+  }
+]

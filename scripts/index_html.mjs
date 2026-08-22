@@ -14,10 +14,19 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { BASE } from './lib/env.mjs';
 
+/**
+ * База, относительно которой ищутся отчёты и куда пишется страница. Для публикации
+ * на Pages генератор запускается с INDEX_BASE=docs, чтобы набор плашек совпал с тем,
+ * что реально скопировано в docs/ — иначе на Pages появятся ссылки в никуда.
+ */
+const ROOT = process.env.INDEX_BASE || '.';
+const at = (p) => `${ROOT}/${p}`;
+
 const load = (p) => {
-  if (!existsSync(`reports/${p}`)) return null;
-  try { return JSON.parse(readFileSync(`reports/${p}`, 'utf8')); } catch { return null; }
+  if (!existsSync(at(`reports/${p}`))) return null;
+  try { return JSON.parse(readFileSync(at(`reports/${p}`), 'utf8')); } catch { return null; }
 };
+const has = (p) => existsSync(at(p));
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -153,11 +162,11 @@ const steps = [
 ];
 
 /* ---------- ссылки на артефакты ---------- */
-const lhFiles = existsSync('reports/lighthouse')
-  ? readdirSync('reports/lighthouse').filter((f) => f.endsWith('.html')).sort()
+const lhFiles = has('reports/lighthouse')
+  ? readdirSync(at('reports/lighthouse')).filter((f) => f.endsWith('.html')).sort()
   : [];
 
-const projectPath = resolve('index.html');
+const projectPath = resolve(at('index.html'));
 const generated = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
 
 const badge = (p) => `<span class="badge ${p.toLowerCase()}">${p}</span>`;
@@ -319,12 +328,13 @@ const html = `<title>UNUM — отчёт аудита</title>
   </div>
   <div class="links" id="artifacts">
     ${[
-      ['reports/audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', existsSync('reports/audit.xlsx')],
-      ['reports/playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', existsSync('reports/playwright/index.html')],
+      ['reports/audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('reports/audit.xlsx')],
+      ['reports/playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('reports/playwright/index.html')],
+      ['reports/playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('reports/playwright-results.json') && !has('reports/playwright/index.html')],
       ['reports/crawl.json', 'Обход сайта', 'коды ответов, редиректы, битые ссылки', !!crawl],
       ['reports/seo.json', 'SEO-снапшот', 'мета, hreflang, JSON-LD по каждой странице', !!seo],
       ['reports/dns.json', 'Состояние DNS', 'адреса, доступность, распределение по резолверам', !!dns],
-      ['reports/captured-rates.json', 'Снятые курсы', 'вход для независимого эталона', existsSync('reports/captured-rates.json')],
+      ['reports/captured-rates.json', 'Снятые курсы', 'вход для независимого эталона', has('reports/captured-rates.json')],
     ].filter(([, , , present]) => present).map(([href, title, desc]) => `
     <a href="${esc(href)}"><div class="t">${esc(title)}</div><div class="d">${esc(desc)}</div>
       <div class="path"><code>${esc(href)}</code></div></a>`).join('')}
@@ -352,22 +362,36 @@ const html = `<title>UNUM — отчёт аудита</title>
 </div>
 
 <script>
-  // Файлы отчётов лежат рядом с index.html. Если страницу открыли не с диска —
-  // предпросмотром, через шаринг, с другого хоста — соседних файлов там нет,
-  // и ссылки дадут 404. Честнее сказать об этом, чем оставить мёртвые плашки.
+  // Файлы отчётов лежат рядом с index.html. Проверяем это фактически, а не по
+  // протоколу: страница может быть и на диске, и на GitHub Pages рядом со своими
+  // артефактами, и в предпросмотре без них. Гасим плашки только там, где файлов
+  // действительно нет, иначе рабочие ссылки объявляются мёртвыми зря.
   (function () {
-    if (location.protocol === 'file:') return;
-    var warn = document.getElementById('artifacts-warning');
-    var proto = document.getElementById('proto');
-    if (proto) proto.textContent = location.protocol + '//' + location.host;
-    if (warn) warn.hidden = false;
     var box = document.getElementById('artifacts');
-    if (box) [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
-    [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+    if (!box) return;
+    var first = box.querySelector('a');
+    if (!first) return;
+
+    function markUnavailable() {
+      var warn = document.getElementById('artifacts-warning');
+      var where = document.getElementById('proto');
+      if (where) where.textContent = location.protocol + '//' + location.host;
+      if (warn) warn.hidden = false;
+      [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
+      [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+    }
+
+    // По file:// fetch запрещён политикой браузера, а файлы при этом на месте —
+    // проверять там нечего и незачем.
+    if (location.protocol === 'file:') return;
+
+    fetch(first.getAttribute('href'), { method: 'HEAD' })
+      .then(function (r) { if (!r.ok) markUnavailable(); })
+      .catch(markUnavailable);
   })();
 </script>
 `;
 
-writeFileSync('index.html', html);
-console.log(`[index] → index.html  (находок ${findings.length}: ` +
+writeFileSync(at('index.html'), html);
+console.log(`[index] → ${at('index.html')}  (находок ${findings.length}: ` +
   Object.entries(counts).sort().map(([k, v]) => `${k}:${v}`).join(' ') + ')');

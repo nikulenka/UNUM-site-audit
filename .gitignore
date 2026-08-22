@@ -1,7 +1,8 @@
 node_modules/
-reports/
-test-results/
-playwright-report/
+# Только в корне: docs/reports/ — это опубликованная выборка, она в git нужна.
+/reports/
+/test-results/
+/playwright-report/
 .env
 .DS_Store
 __pycache__/

@@ -28,6 +28,7 @@ npm run audit:all
 | `npm run lh` | Lighthouse по срезу шаблонов | `reports/lighthouse/` |
 | `npm run report` | сводная таблица | `reports/audit.xlsx` |
 | `npm run index` | точка входа в отчёт, открыть в браузере | `index.html` |
+| `npm run publish` | сборка версии отчёта для GitHub Pages | `docs/` |
 
 Отдельно:
 
@@ -45,6 +46,25 @@ CROSS_BROWSER=1 npx playwright test          # добавить firefox и webki
 После прогона открыть `index.html` в корне — сводка находок по приоритетам, покрытие шагов, метрики Lighthouse, состояние DNS и ссылки на подробные отчёты (`audit.xlsx`, отчёт Playwright с трейсами, сырые JSON).
 
 Данные вшиваются в страницу при генерации, а не подгружаются фетчем: файл открывают с диска, а по `file://` браузер запрещает читать соседние JSON. Поэтому `npm run index` идёт последним шагом `audit:all` — после каждого прогона страница пересобирается.
+
+## Публикация на GitHub Pages
+
+```bash
+npm run publish
+git add docs && git commit -m "Publish audit report" && git push
+```
+
+Настроить один раз: **Settings → Pages → Source: Deploy from a branch → Branch: `main` → Folder: `/docs`**.
+
+`reports/` в git не едет: там 150+ МБ трейсов и видео Playwright. `npm run publish` собирает `docs/` — примерно 12 МБ — и генерирует `docs/index.html` уже внутри этой папки, чтобы набор ссылок соответствовал тому, что реально опубликовано. Иначе на Pages появятся плашки, ведущие в 404.
+
+Отчёт Playwright по умолчанию не публикуется: выбросить из него трейсы и видео нельзя — его собственные страницы на них ссылаются, и клик по вложению дал бы тот же 404. Чтобы он попал на Pages, прогнать тесты без тяжёлых вложений:
+
+```bash
+npm run test:e2e:light && npm run publish
+```
+
+`index.html` в корне остаётся точкой входа для локального просмотра, `docs/index.html` — для Pages. Обе страницы проверяют доступность соседних файлов на лету и честно гасят плашки, если файлов рядом нет.
 
 ## Почему всё пиннингуется на конкретный адрес
 
@@ -68,6 +88,7 @@ scripts/lighthouse.mjs  метрики                   → reports/lighthouse/
 scripts/recon.mjs       разведка страницы         → reports/recon/
 scripts/report.py       сводная таблица           → reports/audit.xlsx
 scripts/index_html.mjs  точка входа в отчёт       → index.html
+scripts/publish.mjs     сборка для GitHub Pages   → docs/
 oracle/oracle.py        независимый эталон конвертера
 tests/                  Playwright: поведение сайта
 ```

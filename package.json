@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "test:headed": "playwright test --headed",
     "audit:all": "npm run dns && npm run crawl && npm run seo && (npm run test:e2e || true) && npm run lh && npm run report && npm run index",
-    "index": "node scripts/index_html.mjs"
+    "index": "node scripts/index_html.mjs",
+    "test:e2e:light": "playwright test --trace=off --video=off",
+    "publish": "node scripts/publish.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
