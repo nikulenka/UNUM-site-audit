@@ -14,7 +14,7 @@
     "test:headed": "playwright test --headed",
     "audit:all": "npm run dns && npm run crawl && npm run seo && (npm run test:e2e || true) && npm run lh && npm run report && npm run index",
     "index": "node scripts/index_html.mjs",
-    "test:e2e:light": "playwright test --trace=off --video=off",
+    "test:e2e:light": "PW_LIGHT=1 PW_HTML_DIR=reports/playwright-light playwright test",
     "publish": "node scripts/publish.mjs"
   },
   "devDependencies": {

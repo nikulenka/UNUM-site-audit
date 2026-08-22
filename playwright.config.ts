@@ -35,6 +35,7 @@ const rules = Object.entries(map).map(([h, ip]) => `MAP ${h} ${ip}`).join(', ');
 const chromiumArgs = rules ? [`--host-resolver-rules=${rules}`] : [];
 
 const crossBrowser = process.env.CROSS_BROWSER === '1';
+const light = process.env.PW_LIGHT === '1';
 
 export default defineConfig({
   testDir: './tests',
@@ -45,14 +46,17 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'reports/playwright', open: 'never' }],
-    ['json', { outputFile: 'reports/playwright-results.json' }],
+    ['html', { outputFolder: process.env.PW_HTML_DIR || 'reports/playwright', open: 'never' }],
+    ['json', { outputFile: process.env.PW_JSON_FILE || 'reports/playwright-results.json' }],
   ],
   use: {
     baseURL: BASE,
-    trace: 'retain-on-failure',
+    // Лёгкий прогон (PW_LIGHT=1) — для публикации: без трейсов и видео отчёт весит
+    // мегабайты вместо сотен и не содержит ссылок на невыгруженные вложения.
+    // Скриншоты остаются: они маленькие и в отчёте полезны.
+    trace: light ? 'off' : 'retain-on-failure',
+    video: light ? 'off' : 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
     actionTimeout: 20_000,
     navigationTimeout: 45_000,
   },

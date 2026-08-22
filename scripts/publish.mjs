@@ -57,9 +57,13 @@ const main = () => {
   // Выкинуть из него трейсы и видео нельзя: их страницы на них ссылаются, и на
   // Pages клик по вложению даст ровно тот 404, ради которого всё это и делается.
   // Поэтому либо отчёт без тяжёлых вложений (npm run test:e2e:light), либо не едет.
-  if (existsSync('reports/playwright')) {
-    const heavyBytes = dirSize('reports/playwright') - dirSize('reports/playwright', true);
-    const size = dirSize('reports/playwright');
+  // Публикуем лёгкий отчёт, если он есть: полный содержит трейсы и видео, и выкинуть
+  // их нельзя — его собственные страницы на них ссылаются, клик дал бы 404.
+  const pwSource = existsSync('reports/playwright-light') ? 'reports/playwright-light'
+    : existsSync('reports/playwright') ? 'reports/playwright' : null;
+  if (pwSource) {
+    const heavyBytes = dirSize(pwSource) - dirSize(pwSource, true);
+    const size = dirSize(pwSource);
     if (heavyBytes > 0) {
       skipped.push(['playwright/', heavyBytes,
         `в отчёте ${mb(heavyBytes).toFixed(0)} МБ трейсов и видео; выкинуть их нельзя — ` +
@@ -67,8 +71,8 @@ const main = () => {
     } else if (mb(size) > PW_BUDGET_MB) {
       skipped.push(['playwright/', size, `${mb(size).toFixed(0)} МБ при бюджете ${PW_BUDGET_MB} МБ`]);
     } else {
-      cpSync('reports/playwright', `${OUT}/reports/playwright`, { recursive: true });
-      copied.push(['playwright/', size]);
+      cpSync(pwSource, `${OUT}/reports/playwright`, { recursive: true });
+      copied.push([`playwright/ (из ${pwSource.split('/').pop()})`, size]);
     }
   }
 
