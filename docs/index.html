@@ -65,26 +65,17 @@
 
 <div class="wrap">
   <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-08-22 18:47 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
+  <p class="sub">Прогон 2026-08-24 07:41 UTC · <a href="https://theunum.io">https://theunum.io</a> · собрано из <code>reports/</code></p>
 
   <div class="cards">
-    <div class="card p0"><div class="n">3</div><div class="l">P0 — ломает продукт</div></div>
-    <div class="card p1"><div class="n">22</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p0"><div class="n">1</div><div class="l">P0 — ломает продукт</div></div>
+    <div class="card p1"><div class="n">21</div><div class="l">P1 — заметно вредит</div></div>
     <div class="card p2"><div class="n">8</div><div class="l">P2 — гигиена</div></div>
     <div class="card"><div class="n">80/200</div><div class="l">страниц отдают 404</div></div>
-    <div class="card"><div class="n">32/73</div><div class="l">тестов упало</div></div>
+    <div class="card"><div class="n">30/71</div><div class="l">тестов упало</div></div>
   </div>
 
   
-  <div class="note">
-    <strong>Прежде чем читать цифры.</strong> У зоны расщеплён DNS: адрес
-    <code>89.127.222.83</code> не отвечает ни на 443, ни на 80, и отдаётся он для всех хостов,
-    включая <code>api.theunum.io</code>. По системному резолверу туда уходит
-    <strong>40%</strong> запросов. Все прогоны в этом отчёте сделаны
-    с пиннингом на живой адрес <code>79.132.142.7</code> — иначе результаты были бы шумом.
-    Это значит, что <em>остальные находки описывают сайт в его лучшем случае</em>: у части посетителей
-    он не открывается вовсе.
-  </div>
 
   <h2>Покрытие</h2>
   <p class="sub" style="margin-bottom:14px">Отсутствие шага — это «не проверяли», а не «проблем нет».</p>
@@ -94,7 +85,7 @@
     <tr>
       <td>DNS зоны</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>хостов: 3, живых адресов: 1, мёртвых: 1</td>
+      <td>хостов: 3, живых адресов: 1, мёртвых: 0</td>
       <td><code>npm run dns</code></td>
     </tr>
     <tr>
@@ -106,13 +97,13 @@
     <tr>
       <td>SEO-снапшот</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 120, находок: 379</td>
+      <td>страниц: 120, находок: 381</td>
       <td><code>npm run seo</code></td>
     </tr>
     <tr>
       <td>Playwright</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>прошло 41, упало 32, нестабильных 0</td>
+      <td>прошло 41, упало 30, нестабильных 2</td>
       <td><code>npm run test:e2e</code></td>
     </tr>
     <tr>
@@ -124,32 +115,12 @@
   </table></div>
 
   <h2>Находки</h2>
-  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 33 строки.
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 30 строк.
   В <code>reports/audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
   <div class="scroll"><table>
     <tr><th>Приоритет</th><th>Область</th><th>Что</th><th>Как воспроизвести</th></tr>
     
-    <tr>
-      <td><span class="badge p0">P0</span></td>
-      <td>DNS</td>
-      <td>
-        <strong>Часть A-записей зоны не отвечает</strong>
-        <div class="why">Не отвечают на 443: 89.127.222.83. Живые: 79.132.142.7. Затронуты хосты: theunum.io, www.theunum.io, api.theunum.io. По системному резолверу в мёртвый адрес уходит 40% запросов к theunum.io.</div>
-        <div class="why"><em>Посетитель, чей резолвер вернул неотвечающий адрес, не открывает сайт вообще. При TTL 300 это залипает на пять минут. Владельцу выглядит как «у меня всё работает». Тот же адрес отдаётся для api-хоста: тогда страница открывается, но котировки, конвертер и календарь молча остаются пустыми.</em></div>
-      </td>
-      <td><code>for i in $(seq 1 20); do dig +short theunum.io A; done | sort | uniq -c</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p0">P0</span></td>
-      <td>DNS</td>
-      <td>
-        <strong>Авторитетные NS отдают разные A-записи</strong>
-        <div class="why">theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | www.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | api.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 79.132.142.7, 89.127.222.83</div>
-        <div class="why"><em>Зона рассинхронизирована между серверами имён. Какой адрес получит посетитель — лотерея, и она переигрывается каждые пять минут.</em></div>
-      </td>
-      <td><code>dig +short @ns1.dyna-ns.net theunum.io A</code></td>
-    </tr>
     <tr>
       <td><span class="badge p0">P0</span></td>
       <td>Ссылки</td>
@@ -314,16 +285,6 @@
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>на английской локали нет русских подписей и русского формата чисел</strong>
-        <div class="why">Error: плейсхолдер «Введите сумму» на английской странице написан кириллицей</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;на английской локали нет русских подписей и русского формата чисел&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
         <strong>экономический календарь отдаёт события</strong>
         <div class="why">Error: expect(received).toEqual(expected) // deep equality</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
@@ -414,8 +375,8 @@
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Картинки без alt — 16</strong>
-        <div class="why">Правило «img-no-alt», затронуто страниц: 16</div>
+        <strong>Картинки без alt — 18</strong>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 18</div>
         <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам.</em></div>
       </td>
       <td><code>npm run seo → reports/seo.json, поле findings</code></td>
@@ -466,13 +427,13 @@
   <h2>Lighthouse</h2>
   <div class="scroll"><table>
     <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
-    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">39</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
-        <td>6.9 s</td><td>0.015</td><td>420 ms</td></tr><tr><td><code>/en/news/read/scientists-warned-of-possible-collapse-of-the-ocean-current-system-amoc</code></td><td><span class="lhbar badge p0">46</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>4.0 s</td><td>0</td><td>350 ms</td></tr><tr><td><code>/en/charts/currencies</code></td><td><span class="lhbar badge p0">40</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>8.7 s</td><td>0.116</td><td>300 ms</td></tr><tr><td><code>/en</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>5.5 s</td><td>0</td><td>380 ms</td></tr><tr><td><code>/en/quotes/currencies</code></td><td><span class="lhbar badge p0">46</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>7.5 s</td><td>0.003</td><td>290 ms</td></tr><tr><td><code>/en/company/binance</code></td><td><span class="lhbar badge p0">48</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
-        <td>7.0 s</td><td>0.016</td><td>310 ms</td></tr>
+    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">28</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>3.5 s</td><td>0.236</td><td>970 ms</td></tr><tr><td><code>/en/news/read/scientists-warned-of-possible-collapse-of-the-ocean-current-system-amoc</code></td><td><span class="lhbar badge p0">47</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>4.5 s</td><td>0</td><td>530 ms</td></tr><tr><td><code>/en/charts/currencies</code></td><td><span class="lhbar badge p0">35</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>4.2 s</td><td>0.192</td><td>510 ms</td></tr><tr><td><code>/en</code></td><td><span class="lhbar badge p0">46</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>3.3 s</td><td>0.002</td><td>680 ms</td></tr><tr><td><code>/en/quotes/currencies</code></td><td><span class="lhbar badge p1">52</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>5.4 s</td><td>0.001</td><td>370 ms</td></tr><tr><td><code>/en/company/binance</code></td><td><span class="lhbar badge p0">49</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>3.4 s</td><td>0.247</td><td>350 ms</td></tr>
   </table></div>
 
   
@@ -482,22 +443,13 @@
     <tr><td><code>theunum.io</code></td><td><code>79.132.142.7</code></td>
           <td><span class="badge ok">отвечает</span></td>
           <td><span class="badge ok">отвечает</span></td>
-          <td><span class="badge p0">да</span></td></tr><tr><td><code>theunum.io</code></td><td><code>89.127.222.83</code></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">да</span></td></tr><tr><td><code>www.theunum.io</code></td><td><code>89.127.222.83</code></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">да</span></td></tr><tr><td><code>www.theunum.io</code></td><td><code>79.132.142.7</code></td>
+          <td>нет</td></tr><tr><td><code>www.theunum.io</code></td><td><code>79.132.142.7</code></td>
           <td><span class="badge ok">отвечает</span></td>
           <td><span class="badge ok">отвечает</span></td>
-          <td><span class="badge p0">да</span></td></tr><tr><td><code>api.theunum.io</code></td><td><code>79.132.142.7</code></td>
+          <td>нет</td></tr><tr><td><code>api.theunum.io</code></td><td><code>79.132.142.7</code></td>
           <td><span class="badge ok">отвечает</span></td>
           <td><span class="badge ok">отвечает</span></td>
-          <td><span class="badge p0">да</span></td></tr><tr><td><code>api.theunum.io</code></td><td><code>89.127.222.83</code></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">мёртв</span></td>
-          <td><span class="badge p0">да</span></td></tr>
+          <td>нет</td></tr>
   </table></div>
 
   <h2>Подробные отчёты</h2>
@@ -510,8 +462,8 @@
     
     <a href="reports/audit.xlsx"><div class="t">Сводная таблица</div><div class="d">находки, страницы, DNS, Lighthouse, покрытие</div>
       <div class="path"><code>reports/audit.xlsx</code></div></a>
-    <a href="reports/playwright-results.json"><div class="t">Результаты тестов</div><div class="d">playwright-results.json — статус каждого теста и текст падения</div>
-      <div class="path"><code>reports/playwright-results.json</code></div></a>
+    <a href="reports/playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div>
+      <div class="path"><code>reports/playwright/index.html</code></div></a>
     <a href="reports/crawl.json"><div class="t">Обход сайта</div><div class="d">коды ответов, редиректы, битые ссылки</div>
       <div class="path"><code>reports/crawl.json</code></div></a>
     <a href="reports/seo.json"><div class="t">SEO-снапшот</div><div class="d">мета, hreflang, JSON-LD по каждой странице</div>

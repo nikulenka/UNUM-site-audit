@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-22T17:58:24.773Z",
+  "generatedAt": "2026-08-24T06:54:04.030Z",
   "hosts": [
     "theunum.io",
     "www.theunum.io",
@@ -8,21 +8,17 @@
   "perHost": {
     "theunum.io": {
       "addresses": [
-        "79.132.142.7",
-        "89.127.222.83"
+        "79.132.142.7"
       ],
       "alive": [
         "79.132.142.7"
       ],
-      "dead": [
-        "89.127.222.83"
-      ],
+      "dead": [],
       "perNs": {
         "ns1.dyna-ns.net": [
           "79.132.142.7"
         ],
         "ns2.dyna-ns.net": [
-          "89.127.222.83",
           "79.132.142.7"
         ]
       },
@@ -30,25 +26,21 @@
         "ns1.dyna-ns.net",
         "ns2.dyna-ns.net"
       ],
-      "nsDisagree": true
+      "nsDisagree": false
     },
     "www.theunum.io": {
       "addresses": [
-        "89.127.222.83",
         "79.132.142.7"
       ],
       "alive": [
         "79.132.142.7"
       ],
-      "dead": [
-        "89.127.222.83"
-      ],
+      "dead": [],
       "perNs": {
         "ns1.dyna-ns.net": [
           "79.132.142.7"
         ],
         "ns2.dyna-ns.net": [
-          "89.127.222.83",
           "79.132.142.7"
         ]
       },
@@ -56,51 +48,41 @@
         "ns1.dyna-ns.net",
         "ns2.dyna-ns.net"
       ],
-      "nsDisagree": true
+      "nsDisagree": false
     },
     "api.theunum.io": {
       "addresses": [
-        "79.132.142.7",
-        "89.127.222.83"
+        "79.132.142.7"
       ],
       "alive": [
         "79.132.142.7"
       ],
-      "dead": [
-        "89.127.222.83"
-      ],
+      "dead": [],
       "perNs": {
         "ns1.dyna-ns.net": [
           "79.132.142.7"
         ],
         "ns2.dyna-ns.net": [
-          "79.132.142.7",
-          "89.127.222.83"
+          "79.132.142.7"
         ]
       },
       "nsNames": [
         "ns1.dyna-ns.net",
         "ns2.dyna-ns.net"
       ],
-      "nsDisagree": true
+      "nsDisagree": false
     }
   },
   "reachability": {
     "79.132.142.7": {
       "tcp443": true,
       "tcp80": true
-    },
-    "89.127.222.83": {
-      "tcp443": false,
-      "tcp80": false
     }
   },
   "alive": [
     "79.132.142.7"
   ],
-  "dead": [
-    "89.127.222.83"
-  ],
+  "dead": [],
   "pinMap": {
     "theunum.io": "79.132.142.7",
     "www.theunum.io": "79.132.142.7",
@@ -109,16 +91,14 @@
   "resolvers": {
     "system": {
       "counts": {
-        "89.127.222.83": 8,
-        "79.132.142.7": 12
+        "79.132.142.7": 20
       },
       "failures": 0,
       "samples": 20
     },
     "google": {
       "counts": {
-        "89.127.222.83": 3,
-        "79.132.142.7": 7
+        "79.132.142.7": 10
       },
       "failures": 0,
       "samples": 10
@@ -132,28 +112,12 @@
     },
     "quad9": {
       "counts": {
-        "89.127.222.83": 9,
-        "79.132.142.7": 1
+        "79.132.142.7": 10
       },
       "failures": 0,
       "samples": 10
     }
   },
-  "deadShareSystemResolver": 0.4,
-  "findings": [
-    {
-      "priority": "P0",
-      "title": "Часть A-записей зоны не отвечает",
-      "detail": "Не отвечают на 443: 89.127.222.83. Живые: 79.132.142.7. Затронуты хосты: theunum.io, www.theunum.io, api.theunum.io. По системному резолверу в мёртвый адрес уходит 40% запросов к theunum.io.",
-      "repro": "for i in $(seq 1 20); do dig +short theunum.io A; done | sort | uniq -c\nnc -z -G 5 89.127.222.83 443   # таймаут",
-      "why": "Посетитель, чей резолвер вернул неотвечающий адрес, не открывает сайт вообще. При TTL 300 это залипает на пять минут. Владельцу выглядит как «у меня всё работает». Тот же адрес отдаётся для api-хоста: тогда страница открывается, но котировки, конвертер и календарь молча остаются пустыми."
-    },
-    {
-      "priority": "P0",
-      "title": "Авторитетные NS отдают разные A-записи",
-      "detail": "theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | www.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 89.127.222.83, 79.132.142.7 | api.theunum.io: ns1.dyna-ns.net → 79.132.142.7; ns2.dyna-ns.net → 79.132.142.7, 89.127.222.83",
-      "repro": "dig +short @ns1.dyna-ns.net theunum.io A\ndig +short @ns2.dyna-ns.net theunum.io A",
-      "why": "Зона рассинхронизирована между серверами имён. Какой адрес получит посетитель — лотерея, и она переигрывается каждые пять минут."
-    }
-  ]
+  "deadShareSystemResolver": 0,
+  "findings": []
 }
