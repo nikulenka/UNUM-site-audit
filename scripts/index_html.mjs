@@ -118,6 +118,7 @@ const seoByRule = seo?.summary?.byRule || {};
 const RULE_TEXT = {
   'no-title': ['P0', 'Нет <title>', 'Страница без заголовка не ранжируется.'],
   'noindex': ['P0', 'Страница в noindex', 'Исключена из индекса — возможно, по ошибке.'],
+  'noindex-header': ['P0', 'X-Robots-Tag: noindex', 'Заголовок ответа сервера запрещает индексацию — незаметно в HTML, перекрывает любую разметку в <head>.'],
   'no-canonical': ['P1', 'Нет canonical', 'Дубли не склеиваются.'],
   'no-description': ['P1', 'Нет description', 'Сниппет в выдаче собирается наугад.'],
   'no-hreflang': ['P1', 'Нет hreflang', 'Языковые версии не связаны.'],

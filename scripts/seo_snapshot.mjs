@@ -17,7 +17,7 @@ import { getText } from './lib/net.mjs';
 const CONC = Number(process.env.CRAWL_CONCURRENCY || 4);
 const limit = pLimit(CONC);
 
-function extract(url, html) {
+function extract(url, html, robotsHeader) {
   const $ = cheerio.load(html);
   const meta = (sel, attr = 'content') => $(sel).first().attr(attr)?.trim() || null;
 
@@ -55,6 +55,7 @@ function extract(url, html) {
     descriptionLength: (meta('meta[name="description"]') || '').length,
     canonical: meta('link[rel="canonical"]', 'href'),
     robots: meta('meta[name="robots"]'),
+    robotsHeader: robotsHeader || null,
     hreflang,
     og: {
       title: meta('meta[property="og:title"]'),
@@ -76,9 +77,19 @@ function extract(url, html) {
   };
 }
 
+/** Путь похож на код локали (en, ru, en-US), а не на произвольный сегмент
+ *  вроде /about — иначе одноязычный сайт с плоскими путями ловит ложные
+ *  находки по hreflang/lang, как будто он мультиязычный. */
+const looksLikeLocale = (s) => /^[a-z]{2}(-[a-z]{2})?$/i.test(s || '');
+
 function audit(pages) {
   const findings = [];
   const add = (priority, rule, url, detail) => findings.push({ priority, rule, url, detail });
+
+  // Требовать hreflang имеет смысл только если сайт сам заявил о мультиязычности —
+  // объявив его хотя бы на одной странице. Иначе «нет hreflang» — не находка,
+  // а нормальное поведение одноязычного сайта.
+  const multilingual = pages.some((p) => p.hreflang.length > 0);
 
   const byTitle = new Map();
   const byDesc = new Map();
@@ -86,13 +97,16 @@ function audit(pages) {
   for (const p of pages) {
     if (!p.title) add('P0', 'no-title', p.url, 'У страницы нет <title>');
     if (/noindex/i.test(p.robots || '')) add('P0', 'noindex', p.url, `meta robots: ${p.robots}`);
+    // X-Robots-Tag не виден в HTML вообще — только в HTTP-заголовках ответа.
+    // Ставится на уровне сервера/CDN и перекрывает любую разметку в <head>.
+    if (/noindex/i.test(p.robotsHeader || '')) add('P0', 'noindex-header', p.url, `HTTP-заголовок X-Robots-Tag: ${p.robotsHeader}`);
     if (!p.canonical) add('P1', 'no-canonical', p.url, 'Нет rel=canonical');
     else if (p.canonical !== p.url && p.canonical !== p.url.replace(/\/$/, '')) {
       add('P2', 'canonical-mismatch', p.url, `canonical указывает на ${p.canonical}`);
     }
     if (!p.description) add('P1', 'no-description', p.url, 'Нет meta description');
     if (!p.hreflang.length) {
-      add('P1', 'no-hreflang', p.url, 'Нет ни одного link rel=alternate hreflang при мультиязычном сайте');
+      if (multilingual) add('P1', 'no-hreflang', p.url, 'Другие страницы сайта объявляют hreflang, а эта — нет');
     } else {
       const langs = p.hreflang.map((h) => h.lang);
       const alternates = langs.filter((l) => l !== 'x-default' && l.split('-')[0] !== p.locale);
@@ -105,7 +119,7 @@ function audit(pages) {
       }
     }
     if (headingsBad(p)) add('P1', 'h1', p.url, `H1 на странице: ${p.headings.h1}`);
-    if (p.lang && p.locale !== '(root)' && p.lang.split('-')[0] !== p.locale) {
+    if (looksLikeLocale(p.locale) && p.lang && p.locale !== '(root)' && p.lang.split('-')[0] !== p.locale) {
       add('P1', 'lang-mismatch', p.url, `<html lang="${p.lang}"> при локали "${p.locale}" в пути`);
     }
     for (const j of p.jsonld) if (!j.ok) add('P1', 'jsonld-broken', p.url, `JSON-LD не парсится: ${j.error}`);
@@ -157,7 +171,7 @@ const main = async () => {
   await Promise.all(targets.map((u) => limit(async () => {
     const r = await getText(u);
     if (!r.ok || !r.body) return;
-    pages.push(extract(u, r.body));
+    pages.push(extract(u, r.body, r.headers?.get?.('x-robots-tag')));
     if (pages.length % 25 === 0) process.stdout.write(`[seo] ${pages.length}/${targets.length}\r`);
   })));
 
