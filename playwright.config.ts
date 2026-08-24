@@ -1,30 +1,31 @@
 import { defineConfig, devices } from '@playwright/test';
 import { readFileSync, existsSync } from 'node:fs';
+import { BASE, HOSTS, REPORTS } from './scripts/lib/env.mjs';
 
 /**
- * Адрес пиннингуется на уровне браузера: у домена расщеплён DNS и часть A-записей
- * не отвечает (см. scripts/dns_check.mjs). Без этого тесты падают по таймауту
- * случайным образом, и падение выглядит как флак, а не как находка.
+ * Адрес пиннингуется на уровне браузера: у сайта может быть расщеплён DNS, часть
+ * A-записей не отвечает (см. scripts/dns_check.mjs). Без этого тесты падают по
+ * таймауту случайным образом, и падение выглядит как флак, а не как находка.
  *
  * --host-resolver-rules понимает только Chromium, поэтому по умолчанию активен
  * chromium-проект. Firefox и WebKit включаются через CROSS_BROWSER=1 — они пойдут
  * без пиннинга, и на них возможны случайные таймауты, пока DNS не починят.
+ *
+ * BASE, HOSTS и REPORTS — общие с остальным тулкитом (scripts/lib/env.mjs), чтобы
+ * playwright.config.ts не расходился с тем, куда фактически пишут dns_check.mjs
+ * и остальные шаги.
  */
-const BASE = process.env.BASE_URL || 'https://theunum.io';
-const apex = new URL(BASE).hostname.replace(/^www\./, '');
 
-/**
- * Карта хост → живой адрес. Пиннинг обязан покрывать и api-хост: он резолвится
- * в тот же мёртвый адрес, и тогда страница открывается, а данные не приходят.
- */
+/** Карта хост → живой адрес. Пиннинг обязан покрывать и api-хост: он может
+ *  резолвиться в тот же мёртвый адрес, и тогда страница открывается, а данные
+ *  не приходят. */
 function pinMap(): Record<string, string> {
-  const hosts = [apex, `www.${apex}`, `api.${apex}`];
-  if (process.env.PIN_IP) return Object.fromEntries(hosts.map((h) => [h, process.env.PIN_IP!]));
-  if (existsSync('reports/dns.json')) {
+  if (process.env.PIN_IP) return Object.fromEntries(HOSTS.map((h) => [h, process.env.PIN_IP!]));
+  if (existsSync(`${REPORTS}/dns.json`)) {
     try {
-      const d = JSON.parse(readFileSync('reports/dns.json', 'utf8'));
+      const d = JSON.parse(readFileSync(`${REPORTS}/dns.json`, 'utf8'));
       if (d.pinMap && Object.keys(d.pinMap).length) return d.pinMap;
-      if (d.alive?.length) return Object.fromEntries(hosts.map((h) => [h, d.alive[0]]));
+      if (d.alive?.length) return Object.fromEntries(HOSTS.map((h) => [h, d.alive[0]]));
     } catch { /* отчёта нет или он битый — работаем без пиннинга */ }
   }
   return {};
@@ -46,8 +47,8 @@ export default defineConfig({
   workers: process.env.CI ? 2 : 4,
   reporter: [
     ['list'],
-    ['html', { outputFolder: process.env.PW_HTML_DIR || 'reports/playwright', open: 'never' }],
-    ['json', { outputFile: process.env.PW_JSON_FILE || 'reports/playwright-results.json' }],
+    ['html', { outputFolder: process.env.PW_HTML_DIR || `${REPORTS}/${light ? 'playwright-light' : 'playwright'}`, open: 'never' }],
+    ['json', { outputFile: process.env.PW_JSON_FILE || `${REPORTS}/playwright-results.json` }],
   ],
   use: {
     baseURL: BASE,

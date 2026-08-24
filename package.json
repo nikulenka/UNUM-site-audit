@@ -1,20 +1,21 @@
 {
-  "name": "unum-audit",
-  "version": "2.0.0",
+  "name": "site-audit",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Technical audit toolkit for theunum.io",
+  "description": "Technical audit toolkit for any site — npm run audit -- example.com",
   "scripts": {
+    "audit": "node scripts/audit.mjs",
     "dns": "node scripts/dns_check.mjs",
     "crawl": "node scripts/crawl.mjs",
     "seo": "node scripts/seo_snapshot.mjs",
     "lh": "node scripts/lighthouse.mjs",
     "report": "python3 scripts/report.py",
-    "test:e2e": "playwright test",
-    "test:headed": "playwright test --headed",
+    "test:e2e": "playwright test tests/generic tests/sites/theunum-io",
+    "test:headed": "playwright test tests/generic tests/sites/theunum-io --headed",
+    "test:e2e:light": "PW_LIGHT=1 playwright test tests/generic tests/sites/theunum-io",
     "audit:all": "npm run dns && npm run crawl && npm run seo && (npm run test:e2e || true) && npm run lh && npm run report && npm run index",
-    "index": "node scripts/index_html.mjs",
-    "test:e2e:light": "PW_LIGHT=1 PW_HTML_DIR=reports/playwright-light playwright test",
+    "index": "node scripts/index_html.mjs && node scripts/site_picker.mjs reports",
     "publish": "node scripts/publish.mjs"
   },
   "devDependencies": {

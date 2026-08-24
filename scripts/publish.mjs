@@ -1,9 +1,12 @@
 /**
- * Сборка docs/ — версии отчёта для GitHub Pages.
+ * Сборка docs/<slug>/ — версии отчёта для GitHub Pages, для текущего сайта (SLUG).
  *
- * reports/ намеренно не в git: там 150+ МБ трейсов и видео Playwright. В docs/
- * кладётся только то, что имеет смысл публиковать, и index.html копируется рядом,
- * чтобы его относительные ссылки резолвились на Pages так же, как с диска.
+ * reports/ намеренно не в git: там 150+ МБ трейсов и видео Playwright. В docs/<slug>/
+ * кладётся только то, что имеет смысл публиковать — те же имена файлов, что и в
+ * reports/<slug>/, без лишней вложенной reports/-папки внутри. index.html
+ * генерируется прямо там же, чтобы его относительные ссылки резолвились на Pages
+ * так же, как с диска. После сборки одного сайта пересобирается docs/index.html —
+ * список всех опубликованных сайтов.
  *
  * Pages настраивается один раз: Settings → Pages → Source: Deploy from a branch,
  * Branch: main, Folder: /docs.
@@ -12,8 +15,9 @@ import './lib/env.mjs';
 import { existsSync, mkdirSync, rmSync, cpSync, copyFileSync, writeFileSync, statSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { SLUG, REPORTS } from './lib/env.mjs';
 
-const OUT = 'docs';
+const OUT = `docs/${SLUG}`;
 // Трейсы и видео тянут отчёт Playwright до 150+ МБ — в публикацию они не едут.
 const HEAVY = new Set(['.webm', '.zip']);
 const PW_BUDGET_MB = Number(process.env.PUBLISH_PW_BUDGET_MB || 25);
@@ -32,24 +36,23 @@ function dirSize(dir, skipHeavy = false) {
 
 const main = () => {
   rmSync(OUT, { recursive: true, force: true });
-  mkdirSync(`${OUT}/reports`, { recursive: true });
-
-  // Jekyll на Pages молча выкидывает файлы и папки, начинающиеся с _ и точки.
-  writeFileSync(`${OUT}/.nojekyll`, '');
+  mkdirSync(OUT, { recursive: true });
+  // docs/.nojekyll — общий на все сайты, ставим и на верхнем уровне на всякий случай.
+  writeFileSync('docs/.nojekyll', '');
 
   const copied = [];
   const skipped = [];
 
   for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json']) {
-    if (existsSync(`reports/${f}`)) {
-      copyFileSync(`reports/${f}`, `${OUT}/reports/${f}`);
-      copied.push([f, statSync(`reports/${f}`).size]);
+    if (existsSync(`${REPORTS}/${f}`)) {
+      copyFileSync(`${REPORTS}/${f}`, `${OUT}/${f}`);
+      copied.push([f, statSync(`${REPORTS}/${f}`).size]);
     }
   }
 
-  if (existsSync('reports/lighthouse')) {
-    cpSync('reports/lighthouse', `${OUT}/reports/lighthouse`, { recursive: true });
-    copied.push(['lighthouse/', dirSize('reports/lighthouse')]);
+  if (existsSync(`${REPORTS}/lighthouse`)) {
+    cpSync(`${REPORTS}/lighthouse`, `${OUT}/lighthouse`, { recursive: true });
+    copied.push(['lighthouse/', dirSize(`${REPORTS}/lighthouse`)]);
   }
 
   // Отчёт Playwright публикуется только целиком и только если он лёгкий.
@@ -59,8 +62,8 @@ const main = () => {
   // Поэтому либо отчёт без тяжёлых вложений (npm run test:e2e:light), либо не едет.
   // Публикуем лёгкий отчёт, если он есть: полный содержит трейсы и видео, и выкинуть
   // их нельзя — его собственные страницы на них ссылаются, клик дал бы 404.
-  const pwSource = existsSync('reports/playwright-light') ? 'reports/playwright-light'
-    : existsSync('reports/playwright') ? 'reports/playwright' : null;
+  const pwSource = existsSync(`${REPORTS}/playwright-light`) ? `${REPORTS}/playwright-light`
+    : existsSync(`${REPORTS}/playwright`) ? `${REPORTS}/playwright` : null;
   if (pwSource) {
     const heavyBytes = dirSize(pwSource) - dirSize(pwSource, true);
     const size = dirSize(pwSource);
@@ -71,13 +74,13 @@ const main = () => {
     } else if (mb(size) > PW_BUDGET_MB) {
       skipped.push(['playwright/', size, `${mb(size).toFixed(0)} МБ при бюджете ${PW_BUDGET_MB} МБ`]);
     } else {
-      cpSync(pwSource, `${OUT}/reports/playwright`, { recursive: true });
+      cpSync(pwSource, `${OUT}/playwright`, { recursive: true });
       copied.push([`playwright/ (из ${pwSource.split('/').pop()})`, size]);
     }
   }
 
-  // Страница генерируется уже внутри docs/: набор плашек должен соответствовать
-  // тому, что сюда реально скопировано, а не тому, что лежит локально.
+  // Страница генерируется уже внутри docs/<slug>/: набор плашек должен
+  // соответствовать тому, что сюда реально скопировано, а не тому, что лежит локально.
   execFileSync('node', ['scripts/index_html.mjs'], {
     env: { ...process.env, INDEX_BASE: OUT },
     stdio: 'inherit',
@@ -90,6 +93,10 @@ const main = () => {
   if (skipped.length) {
     console.log('  Прогнать без тяжёлых вложений и опубликовать: npm run test:e2e:light && npm run publish');
   }
+
+  // Пересобрать список сайтов на docs/index.html — с учётом только что опубликованного.
+  execFileSync('node', ['scripts/site_picker.mjs', 'docs'], { stdio: 'inherit' });
+
   console.log('[publish] Settings → Pages → Deploy from a branch → main → /docs');
 };
 

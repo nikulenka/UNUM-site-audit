@@ -4,8 +4,12 @@
 
 Считает намеренно другой реализацией, чем фронт: Decimal с точностью 40 знаков
 и ROUND_HALF_UP вместо двоичной плавающей точки. Курсы берутся из перехваченного
-сетевого ответа (reports/captured-rates.json), а не переписываются с экрана —
+сетевого ответа (captured-rates.json), а не переписываются с экрана —
 иначе баг подтвердит сам себя.
+
+Специфичен для theunum.io — привязан к его крипто-конвертеру. Путь к файлу
+курсов — через RATES_PATH (тесты в tests/sites/theunum-io/converter.spec.ts
+передают его явно), по умолчанию reports/theunum-io/captured-rates.json.
 
 Формат captured-rates.json:
     {"capturedAt": "...", "source": "<url>",
@@ -13,7 +17,7 @@
 Курс — цена одной единицы в USD.
 
 Использование:
-    python3 oracle/oracle.py --selftest
+    RATES_PATH=reports/theunum-io/captured-rates.json python3 oracle/oracle.py --selftest
     python3 oracle/oracle.py --list
     python3 oracle/oracle.py --amount 1.5 --from BTC --to USDT
     python3 oracle/oracle.py --amount 1.5 --from BTC --to USDT --json
@@ -25,7 +29,7 @@ import sys
 from decimal import Decimal, getcontext, ROUND_HALF_UP, InvalidOperation
 
 getcontext().prec = 40
-RATES_PATH = os.environ.get("RATES_PATH", "reports/captured-rates.json")
+RATES_PATH = os.environ.get("RATES_PATH", "reports/theunum-io/captured-rates.json")
 
 
 def load_rates(path=RATES_PATH):

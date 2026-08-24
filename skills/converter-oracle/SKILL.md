@@ -9,16 +9,16 @@ description: Проверка корректности крипто-конвер
 
 **Эталон никогда не берётся с экрана.** Если сверять UI с UI, баг подтвердит сам себя.
 
-1. Playwright перехватывает ответ `api.theunum.io/api/v1/market/crypto/top` → `reports/captured-rates.json`.
+1. Playwright перехватывает ответ `api.theunum.io/api/v1/market/crypto/top` → `reports/theunum-io/captured-rates.json`.
 2. `oracle/oracle.py` считает независимо: `Decimal`, точность 40, `ROUND_HALF_UP` — намеренно другая реализация, чем на фронте.
 3. Сравнение по относительной погрешности, не через `==`.
 
 ```bash
-npx playwright test --project=chromium -g "разведка"   # снять курсы
-python3 oracle/oracle.py --selftest                     # проверить сам эталон
-python3 oracle/oracle.py --list                         # какие коды доступны
-python3 oracle/oracle.py --amount 2.5 --from BTC --to USDT
-npx playwright test --project=chromium converter.spec.ts
+npx playwright test tests/sites/theunum-io --project=chromium -g "разведка"   # снять курсы
+RATES_PATH=reports/theunum-io/captured-rates.json python3 oracle/oracle.py --selftest   # проверить сам эталон
+RATES_PATH=reports/theunum-io/captured-rates.json python3 oracle/oracle.py --list       # какие коды доступны
+RATES_PATH=reports/theunum-io/captured-rates.json python3 oracle/oracle.py --amount 2.5 --from BTC --to USDT
+npx playwright test tests/sites/theunum-io/converter.spec.ts --project=chromium
 ```
 
 ## Селекторы

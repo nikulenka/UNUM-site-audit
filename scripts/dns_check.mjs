@@ -7,12 +7,12 @@
  * Это первый шаг аудита, а не служебная утилита: расщеплённый DNS — находка
  * уровня P0 и одновременно источник адресов, на которые пиннингуются все прогоны.
  *
- * Выход: reports/dns.json
+ * Выход: <REPORTS>/dns.json
  */
 import './lib/env.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { Resolver } from 'node:dns/promises';
-import { HOST, HOSTS } from './lib/env.mjs';
+import { HOST, HOSTS, REPORTS } from './lib/env.mjs';
 import { collectAddresses, probe } from './lib/pin.mjs';
 
 const SAMPLES = Number(process.env.DNS_SAMPLES || 20);
@@ -32,7 +32,7 @@ async function distribution(host, servers, n = SAMPLES) {
 }
 
 const main = async () => {
-  mkdirSync('reports', { recursive: true });
+  mkdirSync(REPORTS, { recursive: true });
 
   const reachability = {};
   const perHost = {};
@@ -116,8 +116,8 @@ const main = async () => {
     deadShareSystemResolver: Number(deadShare.toFixed(3)),
     findings,
   };
-  writeFileSync('reports/dns.json', JSON.stringify(out, null, 2));
-  console.log(`[dns] → reports/dns.json  (живых ${aliveAll.size}, мёртвых ${deadAll.size}, находок ${findings.length})`);
+  writeFileSync(`${REPORTS}/dns.json`, JSON.stringify(out, null, 2));
+  console.log(`[dns] → ${REPORTS}/dns.json  (живых ${aliveAll.size}, мёртвых ${deadAll.size}, находок ${findings.length})`);
   for (const f of findings) console.log(`[dns] ${f.priority} ${f.title}`);
 };
 

@@ -1,17 +1,17 @@
 /**
- * SEO-снапшот по страницам из reports/crawl.json: мета, canonical, hreflang,
+ * SEO-снапшот по страницам из <REPORTS>/crawl.json: мета, canonical, hreflang,
  * структура заголовков, JSON-LD, OG/Twitter, дубли title и description.
  *
  * Работает по серверному HTML — именно его видит краулер поисковика. Расхождение
- * серверного и гидратированного DOM проверяется отдельно, в tests/seo.spec.ts.
+ * серверного и гидратированного DOM проверяется отдельно, в seo.spec.ts (tests/sites/<slug>/).
  *
- * Выход: reports/seo.json
+ * Выход: <REPORTS>/seo.json
  */
 import './lib/env.mjs';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import pLimit from 'p-limit';
-import { BASE } from './lib/env.mjs';
+import { BASE, REPORTS } from './lib/env.mjs';
 import { getText } from './lib/net.mjs';
 
 const CONC = Number(process.env.CRAWL_CONCURRENCY || 4);
@@ -142,12 +142,12 @@ const headingsBad = (p) => p.headings.h1 !== 1;
 const DEFAULT_LOCALE = (process.env.LOCALES || 'en').split(',')[0].trim();
 
 const main = async () => {
-  mkdirSync('reports', { recursive: true });
-  if (!existsSync('reports/crawl.json')) {
-    console.error('[seo] нет reports/crawl.json — сперва npm run crawl');
+  mkdirSync(REPORTS, { recursive: true });
+  if (!existsSync(`${REPORTS}/crawl.json`)) {
+    console.error(`[seo] нет ${REPORTS}/crawl.json — сперва npm run crawl`);
     process.exit(1);
   }
-  const crawl = JSON.parse(readFileSync('reports/crawl.json', 'utf8'));
+  const crawl = JSON.parse(readFileSync(`${REPORTS}/crawl.json`, 'utf8'));
   const targets = crawl.pages
     .filter((p) => p.status === 200 && /html/i.test(p.contentType || ''))
     .map((p) => p.url);
@@ -173,8 +173,8 @@ const main = async () => {
     findings,
     pages,
   };
-  writeFileSync('reports/seo.json', JSON.stringify(out, null, 2));
-  console.log(`\n[seo] → reports/seo.json  (находок ${findings.length})`);
+  writeFileSync(`${REPORTS}/seo.json`, JSON.stringify(out, null, 2));
+  console.log(`\n[seo] → ${REPORTS}/seo.json  (находок ${findings.length})`);
   console.table(byRule);
 };
 

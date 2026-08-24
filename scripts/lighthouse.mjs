@@ -1,20 +1,20 @@
 /**
  * Lighthouse по ключевым URL: performance / accessibility / best-practices / SEO.
  *
- * Список URL не зашит: LH_URLS из окружения, иначе выборка из reports/crawl.json —
+ * Список URL не зашит: LH_URLS из окружения, иначе выборка из <REPORTS>/crawl.json —
  * по одной странице на каждую секцию локали по умолчанию, чтобы отчёт покрывал
  * разные шаблоны, а не восемь одинаковых новостей.
  *
  * Адрес пиннингуется на уровне браузера через --host-resolver-rules, иначе
  * прогон падает на расщеплённом DNS (см. scripts/dns_check.mjs).
  *
- * Выход: reports/lighthouse/*.json|html + summary.json
+ * Выход: <REPORTS>/lighthouse/*.json|html + summary.json
  */
 import './lib/env.mjs';
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
-import { BASE } from './lib/env.mjs';
+import { BASE, REPORTS } from './lib/env.mjs';
 import { chromeHostRules, resolvePin } from './lib/pin.mjs';
 import { findChrome } from './lib/chrome.mjs';
 
@@ -24,8 +24,8 @@ const DEFAULT_LOCALE = (process.env.LOCALES || 'en').split(',')[0].trim();
 function targets() {
   if (process.env.LH_URLS) return process.env.LH_URLS.split(',').map((s) => s.trim()).filter(Boolean);
 
-  if (existsSync('reports/crawl.json')) {
-    const crawl = JSON.parse(readFileSync('reports/crawl.json', 'utf8'));
+  if (existsSync(`${REPORTS}/crawl.json`)) {
+    const crawl = JSON.parse(readFileSync(`${REPORTS}/crawl.json`, 'utf8'));
     const ok = crawl.pages.filter((p) => p.status === 200 && /html/i.test(p.contentType || ''));
     const preferred = ok.filter((p) => p.locale === DEFAULT_LOCALE);
     const pool = preferred.length ? preferred : ok;
@@ -36,13 +36,13 @@ function targets() {
     const picked = [...bySection.values()].slice(0, MAX);
     if (picked.length) return picked.map((u) => new URL(u).pathname + new URL(u).search);
   }
-  console.warn('[lh] нет reports/crawl.json и LH_URLS — беру только корень');
+  console.warn(`[lh] нет ${REPORTS}/crawl.json и LH_URLS — беру только корень`);
   return ['/'];
 }
 
 const main = async () => {
   const URLS = targets();
-  mkdirSync('reports/lighthouse', { recursive: true });
+  mkdirSync(`${REPORTS}/lighthouse`, { recursive: true });
 
   const chromePath = findChrome();
   if (!chromePath) {
@@ -74,8 +74,8 @@ const main = async () => {
       });
       const lhr = runnerResult.lhr;
       const slug = path_.replace(/[^\w]+/g, '_').replace(/^_|_$/g, '') || 'root';
-      writeFileSync(`reports/lighthouse/${slug}.json`, runnerResult.report[0]);
-      writeFileSync(`reports/lighthouse/${slug}.html`, runnerResult.report[1]);
+      writeFileSync(`${REPORTS}/lighthouse/${slug}.json`, runnerResult.report[0]);
+      writeFileSync(`${REPORTS}/lighthouse/${slug}.html`, runnerResult.report[1]);
 
       const s = (c) => Math.round((lhr.categories[c]?.score ?? 0) * 100);
       const row = {
@@ -97,8 +97,8 @@ const main = async () => {
   }
 
   await chrome.kill();
-  writeFileSync('reports/lighthouse/summary.json', JSON.stringify(summary, null, 2));
-  console.log('[lh] → reports/lighthouse/summary.json');
+  writeFileSync(`${REPORTS}/lighthouse/summary.json`, JSON.stringify(summary, null, 2));
+  console.log(`[lh] → ${REPORTS}/lighthouse/summary.json`);
   console.table(summary);
 };
 

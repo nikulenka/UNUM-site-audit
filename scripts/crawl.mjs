@@ -6,13 +6,13 @@
  * маршрутов, а обход ссылок из HTML только дополняет его. Выборка из сайтмапов
  * равномерная по локалям и секциям, чтобы лимит страниц не съел одни новости.
  *
- * Выход: reports/crawl.json
+ * Выход: <REPORTS>/crawl.json
  */
 import './lib/env.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import * as cheerio from 'cheerio';
 import pLimit from 'p-limit';
-import { BASE, ORIGIN, HOST } from './lib/env.mjs';
+import { BASE, ORIGIN, HOST, REPORTS } from './lib/env.mjs';
 import { getText, head } from './lib/net.mjs';
 import { resolvePin } from './lib/pin.mjs';
 
@@ -119,7 +119,7 @@ async function visit(url) {
 }
 
 const main = async () => {
-  mkdirSync('reports', { recursive: true });
+  mkdirSync(REPORTS, { recursive: true });
   const pin = await resolvePin();
   console.log(`[crawl] base=${BASE} pin=${pin.ip} (${pin.source}) max=${MAX} conc=${CONC}`);
 
@@ -185,8 +185,8 @@ const main = async () => {
     pages: entries,
   };
 
-  writeFileSync('reports/crawl.json', JSON.stringify(out, null, 2));
-  console.log('[crawl] → reports/crawl.json');
+  writeFileSync(`${REPORTS}/crawl.json`, JSON.stringify(out, null, 2));
+  console.log(`[crawl] → ${REPORTS}/crawl.json`);
   console.table(out.summary);
 };
 

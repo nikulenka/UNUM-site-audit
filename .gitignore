@@ -1,5 +1,6 @@
 node_modules/
-# Только в корне: docs/reports/ — это опубликованная выборка, она в git нужна.
+# reports/<site>/ — сырые локальные отчёты (150+ МБ трейсов и видео), не в git.
+# docs/<site>/ — опубликованная выборка из них, она в git нужна.
 /reports/
 /test-results/
 /playwright-report/

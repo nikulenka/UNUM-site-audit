@@ -8,23 +8,30 @@
  *
  * Отсутствующий отчёт — это «не проверяли», а не «проблем нет»; на странице
  * такие шаги помечены явно.
+ *
+ * Страница — часть самодостаточного бандла reports/<slug>/ (или docs/<slug>/ при
+ * публикации): index.html и все reports/*.json лежат рядом, плоско, без вложенной
+ * reports/-папки внутри. Корневой index.html над этой папкой — не то же самое:
+ * это список сайтов, см. scripts/site_picker.mjs.
  */
 import './lib/env.mjs';
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BASE } from './lib/env.mjs';
+import { BASE, REPORTS } from './lib/env.mjs';
 
 /**
- * База, относительно которой ищутся отчёты и куда пишется страница. Для публикации
- * на Pages генератор запускается с INDEX_BASE=docs, чтобы набор плашек совпал с тем,
- * что реально скопировано в docs/ — иначе на Pages появятся ссылки в никуда.
+ * Папка, в которой лежат отчёты этого сайта и куда пишется страница. Это
+ * самодостаточный «бандл»: index.html и все reports/*.json — плоские соседи,
+ * без вложенной reports/-папки внутри. Для публикации на Pages генератор
+ * запускается с INDEX_BASE=docs/<slug>, чтобы набор плашек совпал с тем, что
+ * реально скопировано туда — иначе на Pages появятся ссылки в никуда.
  */
-const ROOT = process.env.INDEX_BASE || '.';
+const ROOT = process.env.INDEX_BASE || REPORTS;
 const at = (p) => `${ROOT}/${p}`;
 
 const load = (p) => {
-  if (!existsSync(at(`reports/${p}`))) return null;
-  try { return JSON.parse(readFileSync(at(`reports/${p}`), 'utf8')); } catch { return null; }
+  if (!existsSync(at(p))) return null;
+  try { return JSON.parse(readFileSync(at(p), 'utf8')); } catch { return null; }
 };
 const has = (p) => existsSync(at(p));
 
@@ -86,7 +93,7 @@ if (crawl) {
     add('P0', 'Ссылки', `Битые страницы: ${broken.length} из ${crawl.summary.crawled} обойдённых`,
       `Все ${crawl.summary.brokenInSitemap} заявлены в sitemap. Чаще всего: ` +
       top.map(([k, v]) => `${k} (${v})`).join(', '),
-      'npm run crawl → reports/crawl.json, поле brokenInternal',
+      'npm run crawl → crawl.json, поле brokenInternal',
       'Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.');
   }
   const locRedirects = (crawl.redirects || []).filter((r) => {
@@ -97,12 +104,12 @@ if (crawl) {
     const langs = [...new Set(locRedirects.map((r) => new URL(r.url).pathname.split('/')[1]))].sort();
     add('P1', 'i18n', `Локали без своего контента: ${langs.join(', ')}`,
       `${locRedirects.length} URL меняют локаль при редиректе. Пример: ${locRedirects[0].url} → ${locRedirects[0].to}`,
-      'npm run crawl → reports/crawl.json, поле redirects',
+      'npm run crawl → crawl.json, поле redirects',
       'Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.');
   }
   for (const e of crawl.brokenExternal || []) {
     add('P2', 'Ссылки', `Битая внешняя ссылка: ${e.url}`,
-      `Код ответа: ${e.status || 'нет соединения'}`, 'reports/crawl.json, поле brokenExternal',
+      `Код ответа: ${e.status || 'нет соединения'}`, 'crawl.json, поле brokenExternal',
       'Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.');
   }
 }
@@ -131,7 +138,7 @@ const RULE_TEXT = {
 for (const [rule, count] of Object.entries(seoByRule)) {
   const [priority, title, why] = RULE_TEXT[rule] || ['P2', rule, ''];
   add(priority, 'SEO', `${title} — ${count}`, `Правило «${rule}», затронуто страниц: ${count}`,
-    'npm run seo → reports/seo.json, поле findings', why);
+    'npm run seo → seo.json, поле findings', why);
 }
 
 for (const f of tests?.failures || []) {
@@ -162,8 +169,8 @@ const steps = [
 ];
 
 /* ---------- ссылки на артефакты ---------- */
-const lhFiles = has('reports/lighthouse')
-  ? readdirSync(at('reports/lighthouse')).filter((f) => f.endsWith('.html')).sort()
+const lhFiles = has('lighthouse')
+  ? readdirSync(at('lighthouse')).filter((f) => f.endsWith('.html')).sort()
   : [];
 
 const projectPath = resolve(at('index.html'));
@@ -237,8 +244,9 @@ const html = `<title>UNUM — отчёт аудита</title>
 </style>
 
 <div class="wrap">
+  <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Технический аудит ${esc(new URL(BASE).hostname)}</h1>
-  <p class="sub">Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a> · собрано из <code>reports/</code></p>
+  <p class="sub">Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">${counts.P0 || 0}</div><div class="l">P0 — ломает продукт</div></div>
@@ -274,7 +282,7 @@ const html = `<title>UNUM — отчёт аудита</title>
 
   <h2>Находки</h2>
   <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — ${findings.length} ${plural(findings.length, 'строка', 'строки', 'строк')}.
-  В <code>reports/audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
+  В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
   <div class="scroll"><table>
     <tr><th>Приоритет</th><th>Область</th><th>Что</th><th>Как воспроизвести</th></tr>
@@ -328,13 +336,13 @@ const html = `<title>UNUM — отчёт аудита</title>
   </div>
   <div class="links" id="artifacts">
     ${[
-      ['reports/audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('reports/audit.xlsx')],
-      ['reports/playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('reports/playwright/index.html')],
-      ['reports/playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('reports/playwright-results.json') && !has('reports/playwright/index.html')],
-      ['reports/crawl.json', 'Обход сайта', 'коды ответов, редиректы, битые ссылки', !!crawl],
-      ['reports/seo.json', 'SEO-снапшот', 'мета, hreflang, JSON-LD по каждой странице', !!seo],
-      ['reports/dns.json', 'Состояние DNS', 'адреса, доступность, распределение по резолверам', !!dns],
-      ['reports/captured-rates.json', 'Снятые курсы', 'вход для независимого эталона', has('reports/captured-rates.json')],
+      ['audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('audit.xlsx')],
+      ['playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('playwright/index.html')],
+      ['playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('playwright-results.json') && !has('playwright/index.html')],
+      ['crawl.json', 'Обход сайта', 'коды ответов, редиректы, битые ссылки', !!crawl],
+      ['seo.json', 'SEO-снапшот', 'мета, hreflang, JSON-LD по каждой странице', !!seo],
+      ['dns.json', 'Состояние DNS', 'адреса, доступность, распределение по резолверам', !!dns],
+      ['captured-rates.json', 'Снятые курсы', 'вход для независимого эталона', has('captured-rates.json')],
     ].filter(([, , , present]) => present).map(([href, title, desc]) => `
     <a href="${esc(href)}"><div class="t">${esc(title)}</div><div class="d">${esc(desc)}</div>
       <div class="path"><code>${esc(href)}</code></div></a>`).join('')}
@@ -344,7 +352,7 @@ const html = `<title>UNUM — отчёт аудита</title>
   <details>
     <summary>Отчёты Lighthouse по страницам (${lhFiles.length})</summary>
     <ul class="plain">
-      ${lhFiles.map((f) => `<li><a href="reports/lighthouse/${esc(f)}">${esc(f.replace(/\.html$/, ''))}</a></li>`).join('')}
+      ${lhFiles.map((f) => `<li><a href="lighthouse/${esc(f)}">${esc(f.replace(/\.html$/, ''))}</a></li>`).join('')}
     </ul>
   </details>` : ''}
 
@@ -357,7 +365,7 @@ const html = `<title>UNUM — отчёт аудита</title>
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 
-  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit:all</code>.<br>
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit -- ${esc(new URL(BASE).hostname)}</code>.<br>
   Исходник: <code>${esc(projectPath)}</code></p>
 </div>
 

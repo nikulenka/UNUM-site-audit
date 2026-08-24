@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-08-24T09:09:47.041Z",
+  "hosts": [
+    "theunum.io",
+    "www.theunum.io",
+    "api.theunum.io"
+  ],
+  "perHost": {
+    "theunum.io": {
+      "addresses": [
+        "79.132.142.7"
+      ],
+      "alive": [
+        "79.132.142.7"
+      ],
+      "dead": [],
+      "perNs": {
+        "ns1.dyna-ns.net": [
+          "79.132.142.7"
+        ],
+        "ns2.dyna-ns.net": [
+          "79.132.142.7"
+        ]
+      },
+      "nsNames": [
+        "ns1.dyna-ns.net",
+        "ns2.dyna-ns.net"
+      ],
+      "nsDisagree": false
+    },
+    "www.theunum.io": {
+      "addresses": [
+        "79.132.142.7"
+      ],
+      "alive": [
+        "79.132.142.7"
+      ],
+      "dead": [],
+      "perNs": {
+        "ns1.dyna-ns.net": [
+          "79.132.142.7"
+        ],
+        "ns2.dyna-ns.net": [
+          "79.132.142.7"
+        ]
+      },
+      "nsNames": [
+        "ns1.dyna-ns.net",
+        "ns2.dyna-ns.net"
+      ],
+      "nsDisagree": false
+    },
+    "api.theunum.io": {
+      "addresses": [
+        "79.132.142.7"
+      ],
+      "alive": [
+        "79.132.142.7"
+      ],
+      "dead": [],
+      "perNs": {
+        "ns1.dyna-ns.net": [
+          "79.132.142.7"
+        ],
+        "ns2.dyna-ns.net": [
+          "79.132.142.7"
+        ]
+      },
+      "nsNames": [
+        "ns1.dyna-ns.net",
+        "ns2.dyna-ns.net"
+      ],
+      "nsDisagree": false
+    }
+  },
+  "reachability": {
+    "79.132.142.7": {
+      "tcp443": true,
+      "tcp80": true
+    }
+  },
+  "alive": [
+    "79.132.142.7"
+  ],
+  "dead": [],
+  "pinMap": {
+    "theunum.io": "79.132.142.7",
+    "www.theunum.io": "79.132.142.7",
+    "api.theunum.io": "79.132.142.7"
+  },
+  "resolvers": {
+    "system": {
+      "counts": {
+        "79.132.142.7": 20
+      },
+      "failures": 0,
+      "samples": 20
+    },
+    "google": {
+      "counts": {
+        "79.132.142.7": 10
+      },
+      "failures": 0,
+      "samples": 10
+    },
+    "cloudflare": {
+      "counts": {
+        "79.132.142.7": 10
+      },
+      "failures": 0,
+      "samples": 10
+    },
+    "quad9": {
+      "counts": {
+        "79.132.142.7": 10
+      },
+      "failures": 0,
+      "samples": 10
+    }
+  },
+  "deadShareSystemResolver": 0,
+  "findings": []
+}

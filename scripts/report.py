@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Сводит результаты всех прогонов в одну таблицу: reports/audit.xlsx.
+Сводит результаты всех прогонов в одну таблицу: <REPORTS>/audit.xlsx.
 
 Читает то, что есть, и честно помечает недостающее — отсутствие файла означает
 «не проверяли», а не «проблем нет». Листы:
@@ -9,17 +9,29 @@
     DNS        — распределение адресов и доступность
     Lighthouse — метрики по страницам
     Покрытие   — какие шаги прогонялись, а какие нет
+
+REPORTS — своя папка на каждый сайт (reports/<slug>/), тот же slug, что вычисляют
+JS-скрипты в scripts/lib/env.mjs: хост без www, всё небуквенно-цифровое — в дефис.
 """
 import json
 import os
 import re
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-REPORTS = "reports"
+
+def slugify(host):
+    return re.sub(r"^-+|-+$", "", re.sub(r"[^a-z0-9]+", "-", host.lower()))
+
+
+_base = os.environ.get("BASE_URL", "https://theunum.io")
+_host = re.sub(r"^www\.", "", urlparse(_base).hostname or "theunum.io")
+SLUG = os.environ.get("SITE_SLUG") or slugify(_host)
+REPORTS = os.environ.get("REPORTS_DIR") or os.path.join("reports", SLUG)
 OUT = os.path.join(REPORTS, "audit.xlsx")
 
 PRIORITY_ORDER = {"P0": 0, "P1": 1, "P2": 2, "P3": 3}
@@ -88,7 +100,7 @@ def collect_findings(dns, crawl, seo, pw):
             out.append([
                 "P0", "Ссылки", f"Битые внутренние страницы: {len(broken)}",
                 f"Из них заявлены в sitemap: {len(in_sitemap)}. Примеры: {sample}",
-                "npm run crawl → reports/crawl.json, поле brokenInternal",
+                "npm run crawl → crawl.json, поле brokenInternal",
                 "Поисковик обходит sitemap и получает 404 — страницы вылетают из индекса, "
                 "а пользователь по внутренней ссылке попадает в тупик.",
             ])
@@ -100,7 +112,7 @@ def collect_findings(dns, crawl, seo, pw):
                 "P1", "i18n", f"Локали молча уводят на другую: {', '.join(langs)}",
                 f"{len(locale_redirects)} URL из {len(redirects)} редиректов меняют локаль. "
                 f"Пример: {locale_redirects[0]['url']} → {locale_redirects[0]['to']}",
-                "npm run crawl → reports/crawl.json, поле redirects",
+                "npm run crawl → crawl.json, поле redirects",
                 "Локаль заявлена в sitemap, но своего контента не отдаёт. Для поисковика это "
                 "дубли и ложные сигналы, для пользователя — язык, которого он не просил.",
             ])
@@ -109,7 +121,7 @@ def collect_findings(dns, crawl, seo, pw):
             out.append([
                 "P2", "Ссылки", f"Битые внешние ссылки: {len(ext)}",
                 ", ".join(e["url"] for e in ext[:5]),
-                "npm run crawl → reports/crawl.json, поле brokenExternal",
+                "npm run crawl → crawl.json, поле brokenExternal",
                 "Ссылки в никуда портят впечатление и утекающий вес ссылок.",
             ])
 
@@ -213,6 +225,7 @@ def main():
     counts = {}
     for f in findings:
         counts[f[0]] = counts.get(f[0], 0) + 1
+    os.makedirs(REPORTS, exist_ok=True)
     wb.save(OUT)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     print(f"[report] → {OUT}  ({stamp})")

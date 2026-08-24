@@ -14,8 +14,21 @@ if (existsSync('.env')) {
 export const BASE = process.env.BASE_URL || 'https://theunum.io';
 export const HOST = new URL(BASE).hostname;
 export const ORIGIN = new URL(BASE).origin;
-export const UA = 'unum-audit/2.0 (+technical site audit)';
+export const UA = 'site-audit/3.0 (+technical site audit)';
 export const TIMEOUT = Number(process.env.CRAWL_TIMEOUT_MS || 20000);
+
+/** Имя папки с отчётами сайта: хост без www, всё небуквенно-цифровое — в дефис. */
+export function slugify(host) {
+  return host.replace(/^www\./, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Каждый сайт пишет отчёты в свою папку — reports/<slug>/, чтобы прогон одного
+ * сайта не затирал другой и чтобы можно было аудировать произвольный домен, а не
+ * только тот, что зашит по умолчанию.
+ */
+export const SLUG = process.env.SITE_SLUG || slugify(HOST);
+export const REPORTS = process.env.REPORTS_DIR || `reports/${SLUG}`;
 
 /**
  * Хосты, которые обслуживают сайт. Расщеплённый DNS у зоны затрагивает не только

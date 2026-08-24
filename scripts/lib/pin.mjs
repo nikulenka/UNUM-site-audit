@@ -1,20 +1,22 @@
 /**
  * Пиннинг адресов.
  *
- * У зоны theunum.io рассинхронизированы авторитетные NS: один отдаёт живой адрес,
- * другой — неотвечающий, и так для каждого хоста, включая api. Без пиннинга
- * краулер, Playwright и Lighthouse падают по таймауту случайным образом, а на
- * странице это выглядит как «данные не загрузились», а не как поломка DNS.
+ * У некоторых зон (исторически — theunum.io) рассинхронизированы авторитетные
+ * NS: один отдаёт живой адрес, другой — неотвечающий, и так для каждого хоста,
+ * включая api. Без пиннинга краулер, Playwright и Lighthouse падают по таймауту
+ * случайным образом, а на странице это выглядит как «данные не загрузились»,
+ * а не как поломка DNS.
  *
- * Порядок выбора: PIN_IP → reports/dns.json → собственная проба.
- * Если DNS починят, ничего не сломается: проба просто подтвердит любой адрес.
+ * Порядок выбора: PIN_IP → <REPORTS>/dns.json → собственная проба.
+ * Если у сайта нет расщепления, ничего не сломается: проба просто подтвердит
+ * единственный адрес.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { Resolver } from 'node:dns/promises';
 import { lookup as systemLookup } from 'node:dns';
 import net from 'node:net';
 import { Agent } from 'undici';
-import { HOST, HOSTS } from './env.mjs';
+import { HOST, HOSTS, REPORTS } from './env.mjs';
 
 export function probe(ip, port = 443, timeoutMs = 6000) {
   return new Promise((resolve) => {
@@ -68,11 +70,11 @@ export async function resolvePin() {
     return cached;
   }
 
-  if (existsSync('reports/dns.json')) {
+  if (existsSync(`${REPORTS}/dns.json`)) {
     try {
-      const d = JSON.parse(readFileSync('reports/dns.json', 'utf8'));
+      const d = JSON.parse(readFileSync(`${REPORTS}/dns.json`, 'utf8'));
       if (d.pinMap && Object.keys(d.pinMap).length) {
-        cached = { map: d.pinMap, ip: Object.values(d.pinMap)[0], alive: d.alive || [], dead: d.dead || [], source: 'reports/dns.json' };
+        cached = { map: d.pinMap, ip: Object.values(d.pinMap)[0], alive: d.alive || [], dead: d.dead || [], source: `${REPORTS}/dns.json` };
         return cached;
       }
     } catch { /* битый отчёт — пробуем сами */ }

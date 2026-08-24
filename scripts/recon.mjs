@@ -4,19 +4,19 @@
  * из живой разметки, а не выдумывались.
  *
  * Запуск: node scripts/recon.mjs /en/tools/converter
- * Выход:  reports/recon/<slug>.json + .html
+ * Выход:  <REPORTS>/recon/<slug>.json + .html
  */
 import './lib/env.mjs';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
-import { BASE } from './lib/env.mjs';
+import { BASE, REPORTS } from './lib/env.mjs';
 import { chromeHostRules } from './lib/pin.mjs';
 
 const target = process.argv[2] || '/en';
 const slug = target.replace(/[^\w]+/g, '_').replace(/^_|_$/g, '') || 'root';
 
 const main = async () => {
-  mkdirSync('reports/recon', { recursive: true });
+  mkdirSync(`${REPORTS}/recon`, { recursive: true });
   const rules = await chromeHostRules();
   const browser = await chromium.launch({ args: [`--host-resolver-rules=${rules}`] });
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -71,13 +71,13 @@ const main = async () => {
   });
 
   const html = await page.content();
-  writeFileSync(`reports/recon/${slug}.html`, html);
-  writeFileSync(`reports/recon/${slug}.json`, JSON.stringify({ target, dom, requests, consoleErrors }, null, 2));
+  writeFileSync(`${REPORTS}/recon/${slug}.html`, html);
+  writeFileSync(`${REPORTS}/recon/${slug}.json`, JSON.stringify({ target, dom, requests, consoleErrors }, null, 2));
 
   console.log(`[recon] inputs=${dom.inputs.length} selects=${dom.selects.length} buttons=${dom.buttons.length} testids=${dom.testids.length}`);
   console.log(`[recon] json-запросов: ${requests.length}, ошибок в консоли: ${consoleErrors.length}`);
   for (const r of requests.slice(0, 15)) console.log(`  ${r.status} ${r.url.slice(0, 130)}`);
-  console.log(`[recon] → reports/recon/${slug}.json`);
+  console.log(`[recon] → ${REPORTS}/recon/${slug}.json`);
 
   await browser.close();
 };
