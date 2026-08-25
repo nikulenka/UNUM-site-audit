@@ -1,0 +1,589 @@
+{
+  "generatedAt": "2026-08-24T09:47:59.141Z",
+  "base": "https://tyranno.network",
+  "analyzed": 9,
+  "summary": {
+    "findings": 37,
+    "byPriority": {
+      "P0": 9,
+      "P1": 18,
+      "P2": 10
+    },
+    "byRule": {
+      "noindex-header": 9,
+      "no-canonical": 9,
+      "h1": 8,
+      "no-og-image": 9,
+      "duplicate-title": 1,
+      "duplicate-description": 1
+    }
+  },
+  "findings": [
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/about",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/about",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/about",
+      "detail": "H1 на странице: 0"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/about",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/ico",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/ico",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/ico",
+      "detail": "H1 на странице: 7"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/ico",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/roadmap",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/roadmap",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/roadmap",
+      "detail": "H1 на странице: 2"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/roadmap",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/",
+      "detail": "H1 на странице: 2"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/team",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/team",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/team",
+      "detail": "H1 на странице: 0"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/team",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/cookie-policy",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/cookie-policy",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/cookie-policy",
+      "detail": "H1 на странице: 0"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/cookie-policy",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/support",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/support",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/support",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/terms-of-service",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/terms-of-service",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/terms-of-service",
+      "detail": "H1 на странице: 0"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/terms-of-service",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P0",
+      "rule": "noindex-header",
+      "url": "https://tyranno.network/privacy-policy",
+      "detail": "HTTP-заголовок X-Robots-Tag: noindex, nofollow, nosnippet, noarchive"
+    },
+    {
+      "priority": "P1",
+      "rule": "no-canonical",
+      "url": "https://tyranno.network/privacy-policy",
+      "detail": "Нет rel=canonical"
+    },
+    {
+      "priority": "P1",
+      "rule": "h1",
+      "url": "https://tyranno.network/privacy-policy",
+      "detail": "H1 на странице: 0"
+    },
+    {
+      "priority": "P2",
+      "rule": "no-og-image",
+      "url": "https://tyranno.network/privacy-policy",
+      "detail": "Нет og:image"
+    },
+    {
+      "priority": "P1",
+      "rule": "duplicate-title",
+      "url": "https://tyranno.network/about",
+      "detail": "9 страниц с title «Tyro - Building the Future»: https://tyranno.network/about, https://tyranno.network/ico, https://tyranno.network/roadmap, https://tyranno.network/"
+    },
+    {
+      "priority": "P2",
+      "rule": "duplicate-description",
+      "url": "https://tyranno.network/about",
+      "detail": "9 страниц с одинаковым description: https://tyranno.network/about, https://tyranno.network/ico, https://tyranno.network/roadmap, https://tyranno.network/"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://tyranno.network/about",
+      "locale": "about",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 0,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": null,
+      "jsonld": [],
+      "images": {
+        "total": 3,
+        "withoutAlt": 0
+      },
+      "bytes": 15704
+    },
+    {
+      "url": "https://tyranno.network/ico",
+      "locale": "ico",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 7,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": "Join the TYRO",
+      "jsonld": [],
+      "images": {
+        "total": 5,
+        "withoutAlt": 0
+      },
+      "bytes": 40621
+    },
+    {
+      "url": "https://tyranno.network/roadmap",
+      "locale": "roadmap",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 2,
+        "h2": 2,
+        "h3": 17
+      },
+      "h1Text": "ROADMAP",
+      "jsonld": [],
+      "images": {
+        "total": 5,
+        "withoutAlt": 0
+      },
+      "bytes": 70849
+    },
+    {
+      "url": "https://tyranno.network/",
+      "locale": "(root)",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 2,
+        "h2": 3,
+        "h3": 9
+      },
+      "h1Text": "TYRO",
+      "jsonld": [],
+      "images": {
+        "total": 14,
+        "withoutAlt": 0
+      },
+      "bytes": 55601
+    },
+    {
+      "url": "https://tyranno.network/team",
+      "locale": "team",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 0,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": null,
+      "jsonld": [],
+      "images": {
+        "total": 3,
+        "withoutAlt": 0
+      },
+      "bytes": 15702
+    },
+    {
+      "url": "https://tyranno.network/cookie-policy",
+      "locale": "cookie-policy",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 0,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": null,
+      "jsonld": [],
+      "images": {
+        "total": 3,
+        "withoutAlt": 0
+      },
+      "bytes": 16477
+    },
+    {
+      "url": "https://tyranno.network/support",
+      "locale": "support",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 1,
+        "h2": 0,
+        "h3": 11
+      },
+      "h1Text": "Support Service",
+      "jsonld": [],
+      "images": {
+        "total": 4,
+        "withoutAlt": 0
+      },
+      "bytes": 19770
+    },
+    {
+      "url": "https://tyranno.network/terms-of-service",
+      "locale": "terms-of-service",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 0,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": null,
+      "jsonld": [],
+      "images": {
+        "total": 3,
+        "withoutAlt": 0
+      },
+      "bytes": 16483
+    },
+    {
+      "url": "https://tyranno.network/privacy-policy",
+      "locale": "privacy-policy",
+      "lang": "en",
+      "dir": null,
+      "title": "Tyro - Building the Future",
+      "titleLength": 26,
+      "description": "Building the future of digital experiences",
+      "descriptionLength": 42,
+      "canonical": null,
+      "robots": null,
+      "robotsHeader": "noindex, nofollow, nosnippet, noarchive",
+      "hreflang": [],
+      "og": {
+        "title": null,
+        "description": null,
+        "image": null,
+        "url": null,
+        "type": null
+      },
+      "twitter": {
+        "card": null,
+        "title": null,
+        "image": null
+      },
+      "headings": {
+        "h1": 0,
+        "h2": 0,
+        "h3": 5
+      },
+      "h1Text": null,
+      "jsonld": [],
+      "images": {
+        "total": 3,
+        "withoutAlt": 0
+      },
+      "bytes": 16479
+    }
+  ]
+}

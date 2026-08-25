@@ -1,0 +1,205 @@
+{
+  "generatedAt": "2026-08-24T09:42:26.419Z",
+  "base": "https://tyranno.network",
+  "pinnedIp": "172.67.159.7",
+  "sitemap": {
+    "files": [],
+    "total": 0,
+    "perFile": {}
+  },
+  "summary": {
+    "crawled": 10,
+    "broken": 0,
+    "brokenInSitemap": 0,
+    "redirects": 0,
+    "externalChecked": 1,
+    "externalBroken": 0,
+    "missingTitle": 0,
+    "missingH1": 5
+  },
+  "byLocale": {
+    "(root)": {
+      "pages": 1,
+      "broken": 0
+    },
+    "about": {
+      "pages": 1,
+      "broken": 0
+    },
+    "ico": {
+      "pages": 1,
+      "broken": 0
+    },
+    "roadmap": {
+      "pages": 1,
+      "broken": 0
+    },
+    "team": {
+      "pages": 1,
+      "broken": 0
+    },
+    "documents": {
+      "pages": 1,
+      "broken": 0
+    },
+    "support": {
+      "pages": 1,
+      "broken": 0
+    },
+    "terms-of-service": {
+      "pages": 1,
+      "broken": 0
+    },
+    "privacy-policy": {
+      "pages": 1,
+      "broken": 0
+    },
+    "cookie-policy": {
+      "pages": 1,
+      "broken": 0
+    }
+  },
+  "brokenInternal": [],
+  "brokenInSitemap": [],
+  "redirects": [],
+  "brokenExternal": [],
+  "inSitemapNotCrawled": [],
+  "crawledNotInSitemap": [],
+  "pages": [
+    {
+      "url": "https://tyranno.network/",
+      "status": 200,
+      "ms": 56,
+      "attempts": 1,
+      "locale": "(root)",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": "TYRO",
+      "bytes": 55601,
+      "internalLinks": 16,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/about",
+      "status": 200,
+      "ms": 53,
+      "attempts": 1,
+      "locale": "about",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": null,
+      "bytes": 15704,
+      "internalLinks": 15,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/ico",
+      "status": 200,
+      "ms": 169,
+      "attempts": 1,
+      "locale": "ico",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": "Join the TYRO",
+      "bytes": 40621,
+      "internalLinks": 17,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/roadmap",
+      "status": 200,
+      "ms": 145,
+      "attempts": 1,
+      "locale": "roadmap",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": "ROADMAP",
+      "bytes": 70849,
+      "internalLinks": 16,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/team",
+      "status": 200,
+      "ms": 120,
+      "attempts": 1,
+      "locale": "team",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": null,
+      "bytes": 15702,
+      "internalLinks": 15,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/documents/WHITEPAPER.pdf",
+      "status": 200,
+      "ms": 78,
+      "attempts": 1,
+      "locale": "documents",
+      "section": "WHITEPAPER.pdf",
+      "contentType": "application/pdf"
+    },
+    {
+      "url": "https://tyranno.network/support",
+      "status": 200,
+      "ms": 55,
+      "attempts": 1,
+      "locale": "support",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": "Support Service",
+      "bytes": 19770,
+      "internalLinks": 15,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/terms-of-service",
+      "status": 200,
+      "ms": 69,
+      "attempts": 1,
+      "locale": "terms-of-service",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": null,
+      "bytes": 16483,
+      "internalLinks": 15,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/privacy-policy",
+      "status": 200,
+      "ms": 60,
+      "attempts": 1,
+      "locale": "privacy-policy",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": null,
+      "bytes": 16479,
+      "internalLinks": 15,
+      "externalLinks": 1
+    },
+    {
+      "url": "https://tyranno.network/cookie-policy",
+      "status": 200,
+      "ms": 45,
+      "attempts": 1,
+      "locale": "cookie-policy",
+      "section": "(index)",
+      "contentType": "text/html; charset=utf-8",
+      "title": "Tyro - Building the Future",
+      "h1": null,
+      "bytes": 16477,
+      "internalLinks": 15,
+      "externalLinks": 1
+    }
+  ]
+}
