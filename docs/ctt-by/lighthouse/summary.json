@@ -1,0 +1,62 @@
+[
+  {
+    "url": "/",
+    "perf": 6,
+    "a11y": 84,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "9.8 s",
+    "CLS": "0.749",
+    "TBT": "660 ms"
+  },
+  {
+    "url": "/category/news/actions",
+    "perf": 42,
+    "a11y": 98,
+    "bp": 100,
+    "seo": 85,
+    "LCP": "10.0 s",
+    "CLS": "0.224",
+    "TBT": "130 ms"
+  },
+  {
+    "url": "/category/uncategorized",
+    "perf": 47,
+    "a11y": 98,
+    "bp": 100,
+    "seo": 85,
+    "LCP": "9.1 s",
+    "CLS": "0.144",
+    "TBT": "130 ms"
+  },
+  {
+    "url": "/category/cases",
+    "perf": 49,
+    "a11y": 98,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "9.4 s",
+    "CLS": "0.121",
+    "TBT": "130 ms"
+  },
+  {
+    "url": "/integracija-edi-sistemy-stt/integracija-s-edi-sistemoj-stt-cherez-rest-api-i-soap-api",
+    "perf": 44,
+    "a11y": 93,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "4.6 s",
+    "CLS": "0.166",
+    "TBT": "210 ms"
+  },
+  {
+    "url": "/services/elektronnye-dokumenty",
+    "perf": 47,
+    "a11y": 82,
+    "bp": 100,
+    "seo": 92,
+    "LCP": "9.1 s",
+    "CLS": "0.066",
+    "TBT": "230 ms"
+  }
+]

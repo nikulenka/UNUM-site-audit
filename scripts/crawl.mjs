@@ -34,6 +34,13 @@ function normalize(href, from) {
 }
 
 const isInternal = (u) => { try { return new URL(u).hostname.replace(/^www\./, '') === HOST.replace(/^www\./, ''); } catch { return false; } };
+// Поддомен того же сайта (edi.ctt.by при HOST=ctt.by) технически другой origin —
+// isInternal() его не признаёт, — но в отчёте это не «внешняя ссылка» на
+// сторонний сайт, а часть того же продукта. Сравнение по двум последним
+// лейблам хоста — грубое (сломается на eTLD+1 вида co.uk), но для ccTLD вида
+// .by этого достаточно и не хуже остального пиннинга/классификации в тулките.
+const ROOT_DOMAIN = HOST.replace(/^www\./, '').split('.').slice(-2).join('.');
+const isSameSite = (u) => { try { const h = new URL(u).hostname; return h === ROOT_DOMAIN || h.endsWith(`.${ROOT_DOMAIN}`); } catch { return false; } };
 const localeOf = (u) => { try { return new URL(u).pathname.split('/')[1] || '(root)'; } catch { return '?'; } };
 const sectionOf = (u) => { try { const p = new URL(u).pathname.split('/').filter(Boolean); return p[1] || '(index)'; } catch { return '?'; } };
 
@@ -179,7 +186,7 @@ const main = async () => {
     brokenInternal,
     brokenInSitemap: sitemapBroken,
     redirects: entries.filter((p) => p.finalUrl).map((p) => ({ url: p.url, to: p.finalUrl, status: p.status })),
-    brokenExternal: [...external.entries()].filter(([, v]) => v.status >= 400 || v.status === 0).map(([url, v]) => ({ url, ...v })),
+    brokenExternal: [...external.entries()].filter(([, v]) => v.status >= 400 || v.status === 0).map(([url, v]) => ({ url, sameSite: isSameSite(url), ...v })),
     inSitemapNotCrawled: [...sitemapSet].filter((u) => !crawled.has(u)).slice(0, 200),
     crawledNotInSitemap: [...crawled].filter((u) => sitemapSet.size && !sitemapSet.has(u)),
     pages: entries,

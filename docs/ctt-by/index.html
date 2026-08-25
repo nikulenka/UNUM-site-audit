@@ -1,0 +1,442 @@
+<title>UNUM — отчёт аудита</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p0bg: #fee4e2; --p1: #b54708; --p1bg: #fef0c7; --p2: #175cd3; --p2bg: #d1e9ff;
+    --ok: #067647; --okbg: #d3f8df; --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+      --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+    --p0: #ff9c93; --p0bg: #4a1512; --p1: #f6c66a; --p1bg: #43290a; --p2: #8ec2ff; --p2bg: #10305e;
+    --ok: #7ee2a8; --okbg: #0e3b25; --link: #8ab4ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 19px; margin: 44px 0 14px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+  .sub a { color: var(--link); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .n { font-size: 27px; font-weight: 620; letter-spacing: -.02em; }
+  .card .l { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .card.p0 .n { color: var(--p0); } .card.p1 .n { color: var(--p1); } .card.p2 .n { color: var(--p2); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 650; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+  .badge.p0 { color: var(--p0); background: var(--p0bg); }
+  .badge.p1 { color: var(--p1); background: var(--p1bg); }
+  .badge.p2 { color: var(--p2); background: var(--p2bg); }
+  .badge.ok { color: var(--ok); background: var(--okbg); }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  a { color: var(--link); }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+             padding: 13px 16px; text-decoration: none; color: var(--ink); }
+  .links a:hover { border-color: var(--link); }
+  .links .t { font-weight: 600; font-size: 14.5px; }
+  .links .d { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .links .path { margin-top: 8px; }
+  .links .path code { font-size: 11.5px; color: var(--muted); }
+  .links a.dead { opacity: .55; pointer-events: none; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--p1);
+          border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px; }
+  .lhbar { display: inline-block; min-width: 34px; text-align: center; border-radius: 5px; padding: 1px 6px; font-weight: 600; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; padding: 6px 0; }
+  ul.plain { padding-left: 18px; margin: 8px 0; }
+  ul.plain li { margin: 4px 0; }
+</style>
+
+<div class="wrap">
+  <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
+  <h1>Технический аудит ctt.by</h1>
+  <p class="sub">Прогон 2026-08-25 06:50 UTC · <a href="https://ctt.by">https://ctt.by</a></p>
+
+  <div class="cards">
+    <div class="card p0"><div class="n">0</div><div class="l">P0 — ломает продукт</div></div>
+    <div class="card p1"><div class="n">6</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">16</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">0/200</div><div class="l">страниц отдают 404</div></div>
+    <div class="card"><div class="n">2/11</div><div class="l">тестов упало</div></div>
+  </div>
+
+  
+
+  <h2>Покрытие</h2>
+  <p class="sub" style="margin-bottom:14px">Отсутствие шага — это «не проверяли», а не «проблем нет».</p>
+  <div class="scroll"><table>
+    <tr><th>Шаг</th><th>Статус</th><th>Результат</th><th>Команда</th></tr>
+    
+    <tr>
+      <td>DNS зоны</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>хостов: 3, живых адресов: 1, мёртвых: 0</td>
+      <td><code>npm run dns</code></td>
+    </tr>
+    <tr>
+      <td>Обход ссылок</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 200 из 634 в sitemap</td>
+      <td><code>npm run crawl</code></td>
+    </tr>
+    <tr>
+      <td>SEO-снапшот</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 200, находок: 192</td>
+      <td><code>npm run seo</code></td>
+    </tr>
+    <tr>
+      <td>Playwright</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>прошло 9, упало 2, нестабильных 0</td>
+      <td><code>npm run test:e2e</code></td>
+    </tr>
+    <tr>
+      <td>Lighthouse</td>
+      <td><span class="badge ok">прогнан</span></td>
+      <td>страниц: 6</td>
+      <td><code>npm run lh</code></td>
+    </tr>
+  </table></div>
+
+  <h2>Находки</h2>
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 22 строки.
+  В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
+  затронутую страницу, поэтому там счёт идёт на сотни.</p>
+  <div class="scroll"><table>
+    <tr><th>Приоритет</th><th>Область</th><th>Что</th><th>Как воспроизвести</th></tr>
+    
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>i18n</td>
+      <td>
+        <strong>Локали без своего контента: poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh</strong>
+        <div class="why">1 URL меняют локаль при редиректе. Пример: https://ctt.by/poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh → https://ctt.by/kak-podkljuchitsja-k-attestovannomu-edi-provajderu-stt/</div>
+        <div class="why"><em>Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.</em></div>
+      </td>
+      <td><code>npm run crawl → crawl.json, поле redirects</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Нет description — 7</strong>
+        <div class="why">Правило «no-description», затронуто страниц: 7</div>
+        <div class="why"><em>Сниппет в выдаче собирается наугад.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>H1 не единственный — 3</strong>
+        <div class="why">Правило «h1», затронуто страниц: 3</div>
+        <div class="why"><em>Структура документа сломана.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Дубли title — 1</strong>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 1</div>
+        <div class="why"><em>Страницы конкурируют друг с другом в выдаче.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: / без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: / без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>a11y: /news10 без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /news10</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;a11y: /news10 без нарушений уровня A и AA&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Картинки без alt — 123</strong>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 123</div>
+        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Длинный description — 27</strong>
+        <div class="why">Правило «description-long», затронуто страниц: 27</div>
+        <div class="why"><em>Обрежется в выдаче.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Длинный title — 30</strong>
+        <div class="why">Правило «title-long», затронуто страниц: 30</div>
+        <div class="why"><em>Обрежется в выдаче.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>canonical на другой URL — 1</strong>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 1</div>
+        <div class="why"><em>Проверить, намеренно ли.</em></div>
+      </td>
+      <td><code>npm run seo → seo.json, поле findings</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/login</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://edi.ctt.by/registration</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://ids.by/index.php/Barcoding-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B/elektronnye-nakladnye-i-edi-provajdery.html</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41FEA619DCDCC5098C2DDB9F91DD646A4B214863ED42D25024D490657A68B2832F583C361E73736g919O</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41BEF6D9ACFCC5098C2DDB9F91DD646A4B214863ED42D21064D490657A68B2832F583C361E73736g919O</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/help/partnerskie-svjazi</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/help/rabota-s-zajavkami-na-rouming</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://info-center.by/napravlenie-deyatelnosti/-u-ts</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://park.by/residents/sovremennye-tekhnologii-torgovli</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.nalog.gov.by/news/34376?sphrase_id=67004388</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://edi.ctt.by/</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://nalog.gov.by/news/19368</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+  </table></div>
+
+  
+  <h2>Lighthouse</h2>
+  <div class="scroll"><table>
+    <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
+    <tr><td><code>/</code></td><td><span class="lhbar badge p0">6</span></td><td><span class="lhbar badge p1">84</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>9.8 s</td><td>0.749</td><td>660 ms</td></tr><tr><td><code>/category/news/actions</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">98</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">85</span></td>
+        <td>10.0 s</td><td>0.224</td><td>130 ms</td></tr><tr><td><code>/category/uncategorized</code></td><td><span class="lhbar badge p0">47</span></td><td><span class="lhbar badge ok">98</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">85</span></td>
+        <td>9.1 s</td><td>0.144</td><td>130 ms</td></tr><tr><td><code>/category/cases</code></td><td><span class="lhbar badge p0">49</span></td><td><span class="lhbar badge ok">98</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>9.4 s</td><td>0.121</td><td>130 ms</td></tr><tr><td><code>/integracija-edi-sistemy-stt/integracija-s-edi-sistemoj-stt-cherez-rest-api-i-soap-api</code></td><td><span class="lhbar badge p0">44</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>4.6 s</td><td>0.166</td><td>210 ms</td></tr><tr><td><code>/services/elektronnye-dokumenty</code></td><td><span class="lhbar badge p0">47</span></td><td><span class="lhbar badge p1">82</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>9.1 s</td><td>0.066</td><td>230 ms</td></tr>
+  </table></div>
+
+  
+  <h2>DNS зоны</h2>
+  <div class="scroll"><table>
+    <tr><th>Хост</th><th>Адрес</th><th>443</th><th>80</th><th>NS расходятся</th></tr>
+    <tr><td><code>ctt.by</code></td><td><code>93.125.99.134</code></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td>нет</td></tr><tr><td><code>www.ctt.by</code></td><td><code>93.125.99.134</code></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td><span class="badge ok">отвечает</span></td>
+          <td>нет</td></tr>
+  </table></div>
+
+  <h2>Подробные отчёты</h2>
+  <div id="artifacts-warning" hidden class="note">
+    <strong>Эти ссылки работают только из папки проекта.</strong> Страница сейчас открыта не с диска,
+    а по <code id="proto"></code>, и файлы рядом с ней недоступны — клик даст 404. Открыть исходник:
+    <code>/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/docs/ctt-by/index.html</code>
+  </div>
+  <div class="links" id="artifacts">
+    
+    <a href="audit.xlsx"><div class="t">Сводная таблица</div><div class="d">находки, страницы, DNS, Lighthouse, покрытие</div>
+      <div class="path"><code>audit.xlsx</code></div></a>
+    <a href="playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div>
+      <div class="path"><code>playwright/index.html</code></div></a>
+    <a href="crawl.json"><div class="t">Обход сайта</div><div class="d">коды ответов, редиректы, битые ссылки</div>
+      <div class="path"><code>crawl.json</code></div></a>
+    <a href="seo.json"><div class="t">SEO-снапшот</div><div class="d">мета, hreflang, JSON-LD по каждой странице</div>
+      <div class="path"><code>seo.json</code></div></a>
+    <a href="dns.json"><div class="t">Состояние DNS</div><div class="d">адреса, доступность, распределение по резолверам</div>
+      <div class="path"><code>dns.json</code></div></a>
+  </div>
+
+  
+  <details>
+    <summary>Отчёты Lighthouse по страницам (6)</summary>
+    <ul class="plain">
+      <li><a href="lighthouse/category_cases.html">category_cases</a></li><li><a href="lighthouse/category_news_actions.html">category_news_actions</a></li><li><a href="lighthouse/category_uncategorized.html">category_uncategorized</a></li><li><a href="lighthouse/integracija_edi_sistemy_stt_integracija_s_edi_sistemoj_stt_cherez_rest_api_i_soap_api.html">integracija_edi_sistemy_stt_integracija_s_edi_sistemoj_stt_cherez_rest_api_i_soap_api</a></li><li><a href="lighthouse/root.html">root</a></li><li><a href="lighthouse/services_elektronnye_dokumenty.html">services_elektronnye_dokumenty</a></li>
+    </ul>
+  </details>
+
+  <h2>Границы этого отчёта</h2>
+  <ul class="plain">
+    <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
+    <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
+    <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
+    <li>Обойдено 200 страниц из 634 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
+  </ul>
+
+  <p class="sub" style="margin-top:36px">Пересобрать страницу: <code>npm run index</code>. Полный цикл: <code>npm run audit -- ctt.by</code>.<br>
+  Исходник: <code>/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/docs/ctt-by/index.html</code></p>
+</div>
+
+<script>
+  // Файлы отчётов лежат рядом с index.html. Проверяем это фактически, а не по
+  // протоколу: страница может быть и на диске, и на GitHub Pages рядом со своими
+  // артефактами, и в предпросмотре без них. Гасим плашки только там, где файлов
+  // действительно нет, иначе рабочие ссылки объявляются мёртвыми зря.
+  (function () {
+    var box = document.getElementById('artifacts');
+    if (!box) return;
+    var first = box.querySelector('a');
+    if (!first) return;
+
+    function markUnavailable() {
+      var warn = document.getElementById('artifacts-warning');
+      var where = document.getElementById('proto');
+      if (where) where.textContent = location.protocol + '//' + location.host;
+      if (warn) warn.hidden = false;
+      [].forEach.call(box.querySelectorAll('a'), function (a) { a.classList.add('dead'); });
+      [].forEach.call(document.querySelectorAll('details a'), function (a) { a.classList.add('dead'); });
+    }
+
+    // По file:// fetch запрещён политикой браузера, а файлы при этом на месте —
+    // проверять там нечего и незачем.
+    if (location.protocol === 'file:') return;
+
+    fetch(first.getAttribute('href'), { method: 'HEAD' })
+      .then(function (r) { if (!r.ok) markUnavailable(); })
+      .catch(markUnavailable);
+  })();
+</script>

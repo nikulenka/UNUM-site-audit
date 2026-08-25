@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2026-08-25T06:15:30.693Z",
+  "hosts": [
+    "ctt.by",
+    "www.ctt.by",
+    "api.ctt.by"
+  ],
+  "perHost": {
+    "ctt.by": {
+      "addresses": [
+        "93.125.99.134"
+      ],
+      "alive": [
+        "93.125.99.134"
+      ],
+      "dead": [],
+      "perNs": {
+        "u1.hoster.by": [
+          "93.125.99.134"
+        ],
+        "u2.hoster.by": [
+          "93.125.99.134"
+        ]
+      },
+      "nsNames": [
+        "u1.hoster.by",
+        "u2.hoster.by"
+      ],
+      "nsDisagree": false
+    },
+    "www.ctt.by": {
+      "addresses": [
+        "93.125.99.134"
+      ],
+      "alive": [
+        "93.125.99.134"
+      ],
+      "dead": [],
+      "perNs": {
+        "u1.hoster.by": [
+          "93.125.99.134"
+        ],
+        "u2.hoster.by": [
+          "93.125.99.134"
+        ]
+      },
+      "nsNames": [
+        "u1.hoster.by",
+        "u2.hoster.by"
+      ],
+      "nsDisagree": false
+    },
+    "api.ctt.by": {
+      "addresses": [],
+      "alive": [],
+      "dead": [],
+      "perNs": {
+        "u1.hoster.by": [],
+        "u2.hoster.by": []
+      },
+      "nsNames": [
+        "u1.hoster.by",
+        "u2.hoster.by"
+      ],
+      "nsDisagree": false
+    }
+  },
+  "reachability": {
+    "93.125.99.134": {
+      "tcp443": true,
+      "tcp80": true
+    }
+  },
+  "alive": [
+    "93.125.99.134"
+  ],
+  "dead": [],
+  "pinMap": {
+    "ctt.by": "93.125.99.134",
+    "www.ctt.by": "93.125.99.134"
+  },
+  "resolvers": {
+    "system": {
+      "counts": {
+        "93.125.99.134": 20
+      },
+      "failures": 0,
+      "samples": 20
+    },
+    "google": {
+      "counts": {
+        "93.125.99.134": 10
+      },
+      "failures": 0,
+      "samples": 10
+    },
+    "cloudflare": {
+      "counts": {
+        "93.125.99.134": 10
+      },
+      "failures": 0,
+      "samples": 10
+    },
+    "quad9": {
+      "counts": {
+        "93.125.99.134": 10
+      },
+      "failures": 0,
+      "samples": 10
+    }
+  },
+  "deadShareSystemResolver": 0,
+  "findings": []
+}

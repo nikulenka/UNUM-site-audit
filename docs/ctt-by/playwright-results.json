@@ -1,0 +1,726 @@
+{
+  "config": {
+    "argv": [
+      "/Users/vitalyn/.nvm/versions/node/v22.18.0/bin/node",
+      "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/node_modules/.bin/playwright",
+      "test",
+      "tests/generic",
+      "--project=chromium"
+    ],
+    "configFile": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/playwright.config.ts",
+    "rootDir": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      },
+      {
+        "outputDir": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results",
+        "repeatEach": 1,
+        "retries": 1,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/ctt-by/playwright-light",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/ctt-by/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.62.1",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "generic/a11y.spec.ts",
+      "file": "generic/a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "a11y: / без нарушений уровня A и AA",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38299,
+                  "error": {
+                    "message": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96",
+                    "location": {
+                      "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                      "column": 96,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                        "column": 96,
+                        "line": 26
+                      },
+                      "message": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:38.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6ICJidXR0b24tbmFtZSIsCiAgICAiaW1wYWN0IjogImNyaXRpY2FsIiwKICAgICJoZWxwIjogIkJ1dHRvbnMgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogNCwKICAgICJzYW1wbGUiOiAiPGJ1dHRvbiByb2xlPVwiYnV0dG9uXCIgY2xhc3M9XCJvd2wtZG90IGFjdGl2ZVwiPjxzcGFuPjwvc3Bhbj48L2J1dHRvbj4iCiAgfSwKICB7CiAgICAiaWQiOiAiY29sb3ItY29udHJhc3QiLAogICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgIm5vZGVzIjogMTAsCiAgICAic2FtcGxlIjogIjxzcGFuPtCa0LDQuiDQv9C+0LTQutC70Y7Rh9C40YLRjCDRjdCi0KLQnT88L3NwYW4+IgogIH0sCiAgewogICAgImlkIjogImxpbmstbmFtZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgImhlbHAiOiAiTGlua3MgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogMTQsCiAgICAic2FtcGxlIjogIjxhIGhyZWY9XCJodHRwczovL2N0dC5ieS9ub3Z5eS1zZXJ2aXMtc3R0LXpheWF2a2ktbmEtdHJhbnNwb3J0LXYtb2Rub20tb2tuZS1zLWV0dG4vXCIgdGFyZ2V0PVwiX3NlbGZcIiBjbGFzcz1cImNlbnRlclwiPiIKICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-без-нарушений-уровня-A-и-AA-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-без-нарушений-уровня-A-и-AA-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                    "column": 96,
+                    "line": 26
+                  }
+                },
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 39294,
+                  "error": {
+                    "message": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96",
+                    "location": {
+                      "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                      "column": 96,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                        "column": 96,
+                        "line": 26
+                      },
+                      "message": "Error: критичные нарушения на /\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"button-name (4)\",\u001b[39m\n\u001b[31m+   \"color-contrast (10)\",\u001b[39m\n\u001b[31m+   \"link-name (14)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-08-25T06:49:19.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6ICJidXR0b24tbmFtZSIsCiAgICAiaW1wYWN0IjogImNyaXRpY2FsIiwKICAgICJoZWxwIjogIkJ1dHRvbnMgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogNCwKICAgICJzYW1wbGUiOiAiPGJ1dHRvbiByb2xlPVwiYnV0dG9uXCIgY2xhc3M9XCJvd2wtZG90IGFjdGl2ZVwiPjxzcGFuPjwvc3Bhbj48L2J1dHRvbj4iCiAgfSwKICB7CiAgICAiaWQiOiAiY29sb3ItY29udHJhc3QiLAogICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICJoZWxwIjogIkVsZW1lbnRzIG11c3QgbWVldCBtaW5pbXVtIGNvbG9yIGNvbnRyYXN0IHJhdGlvIHRocmVzaG9sZHMiLAogICAgIm5vZGVzIjogMTAsCiAgICAic2FtcGxlIjogIjxzcGFuPtCa0LDQuiDQv9C+0LTQutC70Y7Rh9C40YLRjCDRjdCi0KLQnT88L3NwYW4+IgogIH0sCiAgewogICAgImlkIjogImxpbmstbmFtZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgImhlbHAiOiAiTGlua3MgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogMTQsCiAgICAic2FtcGxlIjogIjxhIGhyZWY9XCJodHRwczovL2N0dC5ieS9ub3Z5eS1zZXJ2aXMtc3R0LXpheWF2a2ktbmEtdHJhbnNwb3J0LXYtb2Rub20tb2tuZS1zLWV0dG4vXCIgdGFyZ2V0PVwiX3NlbGZcIiBjbGFzcz1cImNlbnRlclwiPiIKICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-без-нарушений-уровня-A-и-AA-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-без-нарушений-уровня-A-и-AA-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                    "column": 96,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8316d4b089dfcd8ad6b3-7cdb83a23b7c64456614",
+          "file": "generic/a11y.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "a11y: /news10 без нарушений уровня A и AA",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 15854,
+                  "error": {
+                    "message": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96",
+                    "location": {
+                      "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                      "column": 96,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                        "column": 96,
+                        "line": 26
+                      },
+                      "message": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:38.610Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6ICJsaW5rLWluLXRleHQtYmxvY2siLAogICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICJoZWxwIjogIkxpbmtzIG11c3QgYmUgZGlzdGluZ3Vpc2hhYmxlIHdpdGhvdXQgcmVseWluZyBvbiBjb2xvciIsCiAgICAibm9kZXMiOiAzLAogICAgInNhbXBsZSI6ICI8YSBocmVmPVwiaHR0cHM6Ly9jdHQuYnkvXCI+0JPQu9Cw0LLQvdCw0Y88L2E+IgogIH0sCiAgewogICAgImlkIjogImxpbmstbmFtZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgImhlbHAiOiAiTGlua3MgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogMSwKICAgICJzYW1wbGUiOiAiPGEgaHJlZj1cIiNcIj48aSBjbGFzcz1cImljb24tZGVmYXVsdC1zdHlsZSBzdGVhZHlzZXRzLWljb24tc2hhcmVcIj48L2k+PC9hPiIKICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-news10-без-нарушений-уровня-A-и-AA-chromium/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-news10-без-нарушений-уровня-A-и-AA-chromium/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                    "column": 96,
+                    "line": 26
+                  }
+                },
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 1,
+                  "status": "failed",
+                  "duration": 10975,
+                  "error": {
+                    "message": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96",
+                    "location": {
+                      "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                      "column": 96,
+                      "line": 26
+                    },
+                    "snippet": "  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                        "column": 96,
+                        "line": 26
+                      },
+                      "message": "Error: критичные нарушения на /news10\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"link-in-text-block (3)\",\u001b[39m\n\u001b[31m+   \"link-name (1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  24 |     })));\n  25 |\n> 26 |     expect(serious.map((v) => `${v.id} (${v.nodes.length})`), `критичные нарушения на ${url}`).toEqual([]);\n     |                                                                                                ^\n  27 |   });\n  28 | }\n  29 |\n    at /Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts:26:96"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 1,
+                  "startTime": "2026-08-25T06:48:56.981Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "WwogIHsKICAgICJpZCI6ICJsaW5rLWluLXRleHQtYmxvY2siLAogICAgImltcGFjdCI6ICJzZXJpb3VzIiwKICAgICJoZWxwIjogIkxpbmtzIG11c3QgYmUgZGlzdGluZ3Vpc2hhYmxlIHdpdGhvdXQgcmVseWluZyBvbiBjb2xvciIsCiAgICAibm9kZXMiOiAzLAogICAgInNhbXBsZSI6ICI8YSBocmVmPVwiaHR0cHM6Ly9jdHQuYnkvXCI+0JPQu9Cw0LLQvdCw0Y88L2E+IgogIH0sCiAgewogICAgImlkIjogImxpbmstbmFtZSIsCiAgICAiaW1wYWN0IjogInNlcmlvdXMiLAogICAgImhlbHAiOiAiTGlua3MgbXVzdCBoYXZlIGRpc2Nlcm5pYmxlIHRleHQiLAogICAgIm5vZGVzIjogMSwKICAgICJzYW1wbGUiOiAiPGEgaHJlZj1cIiNcIj48aSBjbGFzcz1cImljb24tZGVmYXVsdC1zdHlsZSBzdGVhZHlzZXRzLWljb24tc2hhcmVcIj48L2k+PC9hPiIKICB9Cl0="
+                    },
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-news10-без-нарушений-уровня-A-и-AA-chromium-retry1/test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/test-results/generic-a11y-a11y-news10-без-нарушений-уровня-A-и-AA-chromium-retry1/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/vitalyn/MyDocuments/00 My Projects/UNUM-site-audit/tests/generic/a11y.spec.ts",
+                    "column": 96,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "8316d4b089dfcd8ad6b3-fd36a73b69afa332ae5a",
+          "file": "generic/a11y.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "a11y: /category/news/actions без нарушений уровня A и AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 15533,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:38.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8316d4b089dfcd8ad6b3-b237f02741e8bf5d146d",
+          "file": "generic/a11y.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "a11y: /category/uncategorized без нарушений уровня A и AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 15498,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:38.616Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8316d4b089dfcd8ad6b3-de301af073602fd5a894",
+          "file": "generic/a11y.spec.ts",
+          "line": 12,
+          "column": 3
+        },
+        {
+          "title": "a11y: /category/cases без нарушений уровня A и AA",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 11084,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:55.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "axe",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "8316d4b089dfcd8ad6b3-2a9e693a72d6a4862c26",
+          "file": "generic/a11y.spec.ts",
+          "line": 12,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "generic/smoke.spec.ts",
+      "file": "generic/smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "смоук: / открывается без ошибок",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 2,
+                  "status": "passed",
+                  "duration": 30891,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:48:55.172Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "application/json",
+                      "body": "ewogICJlcnJvcnMiOiBbXSwKICAiZmFpbGVkIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-20ed16c984dcb854394c",
+          "file": "generic/smoke.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "смоук: /news10 открывается без ошибок",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 5699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:49:06.276Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "application/json",
+                      "body": "ewogICJlcnJvcnMiOiBbXSwKICAiZmFpbGVkIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-b5ffb1dd9d309623cbd7",
+          "file": "generic/smoke.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "смоук: /category/news/actions открывается без ошибок",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 7804,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:49:09.736Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "application/json",
+                      "body": "ewogICJlcnJvcnMiOiBbXSwKICAiZmFpbGVkIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-c138ecf360373b3055e1",
+          "file": "generic/smoke.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "смоук: /category/uncategorized открывается без ошибок",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 7586,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:49:11.997Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "application/json",
+                      "body": "ewogICJlcnJvcnMiOiBbXSwKICAiZmFpbGVkIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-67d70be9c9a51cd7d051",
+          "file": "generic/smoke.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "смоук: /category/cases открывается без ошибок",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 1,
+                  "status": "passed",
+                  "duration": 8969,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:49:18.399Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "console",
+                      "contentType": "application/json",
+                      "body": "ewogICJlcnJvcnMiOiBbXSwKICAiZmFpbGVkIjogW10KfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-cca944ac9d4aa244f5e7",
+          "file": "generic/smoke.spec.ts",
+          "line": 13,
+          "column": 3
+        },
+        {
+          "title": "несуществующая страница отдаёт 404, а не мягкую заглушку",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 3,
+                  "status": "passed",
+                  "duration": 5259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-08-25T06:49:19.605Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "63d6012f6e292bd3fe5c-7d754a1806d3c57ef3f2",
+          "file": "generic/smoke.spec.ts",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-08-25T06:48:37.204Z",
+    "duration": 81547.822,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}
