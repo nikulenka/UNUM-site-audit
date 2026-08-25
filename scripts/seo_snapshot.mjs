@@ -101,7 +101,7 @@ function audit(pages) {
     // Ставится на уровне сервера/CDN и перекрывает любую разметку в <head>.
     if (/noindex/i.test(p.robotsHeader || '')) add('P0', 'noindex-header', p.url, `HTTP-заголовок X-Robots-Tag: ${p.robotsHeader}`);
     if (!p.canonical) add('P1', 'no-canonical', p.url, 'Нет rel=canonical');
-    else if (p.canonical !== p.url && p.canonical !== p.url.replace(/\/$/, '')) {
+    else if (p.canonical.replace(/\/$/, '') !== p.url.replace(/\/$/, '')) {
       add('P2', 'canonical-mismatch', p.url, `canonical указывает на ${p.canonical}`);
     }
     if (!p.description) add('P1', 'no-description', p.url, 'Нет meta description');

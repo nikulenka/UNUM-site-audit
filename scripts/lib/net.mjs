@@ -39,7 +39,15 @@ export async function getText(url, opts) {
   const r = await request(url, opts);
   if (!r.ok) return r;
   let body = '';
-  try { body = await r.res.text(); } catch (e) { return { ...r, ok: false, error: String(e) }; }
+  try {
+    body = await Promise.race([
+      r.res.text(),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('таймаут чтения тела ответа')), TIMEOUT)),
+    ]);
+  } catch (e) {
+    try { r.res.body?.cancel?.(); } catch { /* сокет всё равно закрывать не критично */ }
+    return { ...r, ok: false, status: 0, error: String(e.message || e) };
+  }
   return { ...r, body, contentType: r.headers.get('content-type') || '' };
 }
 
