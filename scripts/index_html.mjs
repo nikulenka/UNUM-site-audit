@@ -96,9 +96,18 @@ if (crawl) {
       'npm run crawl → crawl.json, поле brokenInternal',
       'Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.');
   }
+  // Первый сегмент пути — локаль только на сайтах с /{loc}/... роутингом
+  // (как theunum.io). На плоских сайтах (как ctt.by, WordPress-слаг сразу
+  // после домена) первый сегмент — это сам слаг страницы, и любой обычный
+  // редирект при переименовании поста (слаг A → слаг B) иначе ложно
+  // прочитывается как «локаль A потеряла контент и отдаёт локаль B».
+  const looksLikeLocale = (s) => /^[a-z]{2}(-[a-z]{2})?$/i.test(s || '');
   const locRedirects = (crawl.redirects || []).filter((r) => {
-    try { return new URL(r.url).pathname.split('/')[1] !== new URL(r.to).pathname.split('/')[1]; }
-    catch { return false; }
+    try {
+      const from = new URL(r.url).pathname.split('/')[1];
+      const to = new URL(r.to).pathname.split('/')[1];
+      return from !== to && looksLikeLocale(from) && looksLikeLocale(to);
+    } catch { return false; }
   });
   if (locRedirects.length) {
     const langs = [...new Set(locRedirects.map((r) => new URL(r.url).pathname.split('/')[1]))].sort();
@@ -119,31 +128,38 @@ if (crawl) {
 }
 
 const seoByRule = seo?.summary?.byRule || {};
+// [приоритет, заголовок, «почему важно», «как исправить»]
 const RULE_TEXT = {
-  'no-title': ['P0', 'Нет <title>', 'Страница без заголовка не ранжируется.'],
-  'noindex': ['P0', 'Страница в noindex', 'Исключена из индекса — возможно, по ошибке.'],
-  'noindex-header': ['P0', 'X-Robots-Tag: noindex', 'Заголовок ответа сервера запрещает индексацию — незаметно в HTML, перекрывает любую разметку в <head>.'],
-  'no-canonical': ['P1', 'Нет canonical', 'Дубли не склеиваются.'],
-  'no-description': ['P1', 'Нет description', 'Сниппет в выдаче собирается наугад.'],
-  'no-hreflang': ['P1', 'Нет hreflang', 'Языковые версии не связаны.'],
-  'hreflang-self-only': ['P1', 'hreflang только на себя', 'Связи с другими локалями нет — сигнал бесполезен.'],
-  'hreflang-not-reciprocal': ['P1', 'hreflang без взаимности', 'Односторонние ссылки поисковик игнорирует целиком.'],
-  'hreflang-xdefault': ['P2', 'x-default не на ту локаль', 'Пользователь без совпадения языка попадёт не туда.'],
-  'lang-mismatch': ['P1', '<html lang> ≠ локаль в URL', 'Браузер и скринридер получают неверный язык.'],
-  'h1': ['P1', 'H1 не единственный', 'Структура документа сломана.'],
-  'duplicate-title': ['P1', 'Дубли title', 'Страницы конкурируют друг с другом в выдаче.'],
-  'jsonld-broken': ['P1', 'JSON-LD не парсится', 'Разметка не читается — расширенные сниппеты не появятся.'],
-  'duplicate-description': ['P2', 'Дубли description', 'Сниппеты одинаковые.'],
-  'canonical-mismatch': ['P2', 'canonical на другой URL', 'Проверить, намеренно ли.'],
-  'no-og-image': ['P2', 'Нет og:image', 'Ссылка в соцсетях без картинки.'],
-  'img-no-alt': ['P2', 'Картинки без alt', 'Недоступно скринридеру, теряется поиск по картинкам.'],
-  'title-long': ['P2', 'Длинный title', 'Обрежется в выдаче.'],
-  'description-long': ['P2', 'Длинный description', 'Обрежется в выдаче.'],
+  'no-title': ['P0', 'Нет <title>', 'Страница без заголовка не ранжируется.', 'Добавить <title> в шаблон/CMS для этой страницы.'],
+  'noindex': ['P0', 'Страница в noindex', 'Исключена из индекса — возможно, по ошибке.', 'Убрать <meta name="robots" content="noindex"> из <head>, если это не осознанное скрытие.'],
+  'noindex-header': ['P0', 'X-Robots-Tag: noindex', 'Заголовок ответа сервера запрещает индексацию — незаметно в HTML, перекрывает любую разметку в <head>.', 'Убрать X-Robots-Tag: noindex на уровне сервера/CDN/хостинга.'],
+  'no-canonical': ['P1', 'Нет canonical', 'Дубли не склеиваются.', 'Добавить <link rel="canonical" href="..."> в шаблон.'],
+  'no-description': ['P1', 'Нет description', 'Сниппет в выдаче собирается наугад.', 'Заполнить meta description для перечисленных страниц (поле в CMS/SEO-плагине).'],
+  'no-hreflang': ['P1', 'Нет hreflang', 'Языковые версии не связаны.', 'Добавить <link rel="alternate" hreflang="..."> с перекрёстными ссылками на остальные локали.'],
+  'hreflang-self-only': ['P1', 'hreflang только на себя', 'Связи с другими локалями нет — сигнал бесполезен.', 'Добавить hreflang-ссылки на остальные языковые версии, не только на саму страницу.'],
+  'hreflang-not-reciprocal': ['P1', 'hreflang без взаимности', 'Односторонние ссылки поисковик игнорирует целиком.', 'Добавить обратную hreflang-ссылку на странице-цели.'],
+  'hreflang-xdefault': ['P2', 'x-default не на ту локаль', 'Пользователь без совпадения языка попадёт не туда.', 'Указать x-default на страницу локали по умолчанию.'],
+  'lang-mismatch': ['P1', '<html lang> ≠ локаль в URL', 'Браузер и скринридер получают неверный язык.', 'Привести атрибут <html lang> в соответствие с локалью в URL.'],
+  'h1': ['P1', 'H1 не единственный', 'Структура документа сломана.', 'Оставить один <h1> на странице: лишние понизить до <h2>/<h3>, отсутствующий — добавить.'],
+  'duplicate-title': ['P1', 'Дубли title', 'Страницы конкурируют друг с другом в выдаче.', 'Прописать уникальный <title> для каждой из перечисленных страниц.'],
+  'jsonld-broken': ['P1', 'JSON-LD не парсится', 'Разметка не читается — расширенные сниппеты не появятся.', 'Починить синтаксис JSON-LD (проверить в Google Rich Results Test).'],
+  'duplicate-description': ['P2', 'Дубли description', 'Сниппеты одинаковые.', 'Прописать уникальный description для каждой из перечисленных страниц.'],
+  'canonical-mismatch': ['P2', 'canonical на другой URL', 'Проверить, намеренно ли.', 'Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.'],
+  'no-og-image': ['P2', 'Нет og:image', 'Ссылка в соцсетях без картинки.', 'Добавить <meta property="og:image" content="...">.'],
+  'img-no-alt': ['P2', 'Картинки без alt', 'Недоступно скринридеру, теряется поиск по картинкам.', 'Добавить атрибут alt к <img> — в шаблоне, если картинки генерируются им, иначе вручную по страницам.'],
+  'title-long': ['P2', 'Длинный title', 'Обрежется в выдаче.', 'Сократить <title> примерно до 60 символов.'],
+  'description-long': ['P2', 'Длинный description', 'Обрежется в выдаче.', 'Сократить description примерно до 155–160 символов.'],
 };
+const seoUrlsByRule = {};
+for (const f of seo?.findings || []) (seoUrlsByRule[f.rule] ??= []).push(f.url);
 for (const [rule, count] of Object.entries(seoByRule)) {
-  const [priority, title, why] = RULE_TEXT[rule] || ['P2', rule, ''];
-  add(priority, 'SEO', `${title} — ${count}`, `Правило «${rule}», затронуто страниц: ${count}`,
-    'npm run seo → seo.json, поле findings', why);
+  const [priority, title, why, howToFix] = RULE_TEXT[rule] || ['P2', rule, '', ''];
+  const urls = seoUrlsByRule[rule] || [];
+  const sample = urls.slice(0, 5).join('\n') + (urls.length > 5 ? `\n…и ещё ${urls.length - 5}` : '');
+  add(priority, 'SEO', `${title} — ${count}`,
+    `Правило «${rule}», затронуто страниц: ${count}. Где именно:\n${sample}`,
+    `seo.json → findings, где rule="${rule}" (полный список с деталями — audit.xlsx, лист «Находки»)`,
+    [why, howToFix].filter(Boolean).join(' '));
 }
 
 for (const f of tests?.failures || []) {
@@ -229,7 +245,7 @@ const html = `<title>UNUM — отчёт аудита</title>
   .badge.p1 { color: var(--p1); background: var(--p1bg); }
   .badge.p2 { color: var(--p2); background: var(--p2bg); }
   .badge.ok { color: var(--ok); background: var(--okbg); }
-  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; white-space: pre-wrap; }
   a { color: var(--link); }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;

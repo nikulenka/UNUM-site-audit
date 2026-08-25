@@ -44,7 +44,7 @@
   .badge.p1 { color: var(--p1); background: var(--p1bg); }
   .badge.p2 { color: var(--p2); background: var(--p2bg); }
   .badge.ok { color: var(--ok); background: var(--okbg); }
-  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; white-space: pre-wrap; }
   a { color: var(--link); }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -66,7 +66,7 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-08-24 09:23 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+  <p class="sub">Прогон 2026-08-25 08:54 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">1</div><div class="l">P0 — ломает продукт</div></div>
@@ -98,7 +98,7 @@
     <tr>
       <td>SEO-снапшот</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 120, находок: 381</td>
+      <td>страниц: 120, находок: 382</td>
       <td><code>npm run seo</code></td>
     </tr>
     <tr>
@@ -136,8 +136,8 @@
       <td><span class="badge p1">P1</span></td>
       <td>i18n</td>
       <td>
-        <strong>Локали без своего контента: , ar, es, kk</strong>
-        <div class="why">95 URL меняют локаль при редиректе. Пример: https://theunum.io/ → https://theunum.io/en</div>
+        <strong>Локали без своего контента: ar, es, kk</strong>
+        <div class="why">94 URL меняют локаль при редиректе. Пример: https://theunum.io/ar/companies/plus500-company-p5001 → https://theunum.io/en/companies/plus500-company-p5001</div>
         <div class="why"><em>Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.</em></div>
       </td>
       <td><code>npm run crawl → crawl.json, поле redirects</code></td>
@@ -147,50 +147,80 @@
       <td>SEO</td>
       <td>
         <strong>H1 не единственный — 21</strong>
-        <div class="why">Правило «h1», затронуто страниц: 21</div>
-        <div class="why"><em>Структура документа сломана.</em></div>
+        <div class="why">Правило «h1», затронуто страниц: 21. Где именно:
+https://theunum.io/en/coin/bnb
+https://theunum.io/ru/coin/bnb
+https://theunum.io/en/coin/cardano
+https://theunum.io/ru/coin/cardano
+https://theunum.io/en/coin/dogecoin
+…и ещё 16</div>
+        <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>&lt;html lang&gt; ≠ локаль в URL — 57</strong>
-        <div class="why">Правило «lang-mismatch», затронуто страниц: 57</div>
-        <div class="why"><em>Браузер и скринридер получают неверный язык.</em></div>
+        <div class="why">Правило «lang-mismatch», затронуто страниц: 57. Где именно:
+https://theunum.io/ar/charts/currencies
+https://theunum.io/ar/news/read/former-openai-researcher-presents-plan-to-save-humanity-from-ai
+https://theunum.io/es/charts/currencies
+https://theunum.io/kk/news/read/anthropic-mistakenly-billed-the-user-for-166-million
+https://theunum.io/kk/charts/currencies
+…и ещё 52</div>
+        <div class="why"><em>Браузер и скринридер получают неверный язык. Привести атрибут &lt;html lang&gt; в соответствие с локалью в URL.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;lang-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>hreflang только на себя — 23</strong>
-        <div class="why">Правило «hreflang-self-only», затронуто страниц: 23</div>
-        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен.</em></div>
+        <div class="why">Правило «hreflang-self-only», затронуто страниц: 23. Где именно:
+https://theunum.io/en/news/read/scientists-warned-of-possible-collapse-of-the-ocean-current-system-amoc
+https://theunum.io/ru/news/read/in-the-uae-social-media-registration-for-children-under-15-was-banned
+https://theunum.io/en
+https://theunum.io/en/news/read/meta-launches-serial-production-of-its-own-ai-chip-iris
+https://theunum.io/ru/news/read/the-ecb-has-selected-36-banks-and-companies-to-test-digital-euro
+…и ещё 18</div>
+        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен. Добавить hreflang-ссылки на остальные языковые версии, не только на саму страницу.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-self-only&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>hreflang без взаимности — 53</strong>
-        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 53</div>
-        <div class="why"><em>Односторонние ссылки поисковик игнорирует целиком.</em></div>
+        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 53. Где именно:
+https://theunum.io
+https://theunum.io/en/coin/bnb
+https://theunum.io/en/coin/bnb
+https://theunum.io/ru/coin/bnb
+https://theunum.io/ru/coin/bnb
+…и ещё 48</div>
+        <div class="why"><em>Односторонние ссылки поисковик игнорирует целиком. Добавить обратную hreflang-ссылку на странице-цели.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-not-reciprocal&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Дубли title — 23</strong>
-        <div class="why">Правило «duplicate-title», затронуто страниц: 23</div>
-        <div class="why"><em>Страницы конкурируют друг с другом в выдаче.</em></div>
+        <strong>Дубли title — 24</strong>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 24. Где именно:
+https://theunum.io/
+https://theunum.io/en/coin/bnb
+https://theunum.io/ar/charts/currencies
+https://theunum.io/en/charts/currencies
+https://theunum.io/kk/news/read/anthropic-mistakenly-billed-the-user-for-166-million
+…и ещё 19</div>
+        <div class="why"><em>Страницы конкурируют друг с другом в выдаче. Прописать уникальный &lt;title&gt; для каждой из перечисленных страниц.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;duplicate-title&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -427,60 +457,96 @@
       <td>SEO</td>
       <td>
         <strong>canonical на другой URL — 79</strong>
-        <div class="why">Правило «canonical-mismatch», затронуто страниц: 79</div>
-        <div class="why"><em>Проверить, намеренно ли.</em></div>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 79. Где именно:
+https://theunum.io/
+https://theunum.io/en/coin/bnb
+https://theunum.io/ar/charts/currencies
+https://theunum.io/ar/news/read/former-openai-researcher-presents-plan-to-save-humanity-from-ai
+https://theunum.io/es/charts/currencies
+…и ещё 74</div>
+        <div class="why"><em>Проверить, намеренно ли. Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;canonical-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Нет og:image — 52</strong>
-        <div class="why">Правило «no-og-image», затронуто страниц: 52</div>
-        <div class="why"><em>Ссылка в соцсетях без картинки.</em></div>
+        <div class="why">Правило «no-og-image», затронуто страниц: 52. Где именно:
+https://theunum.io/
+https://theunum.io/ar/charts/currencies
+https://theunum.io/en/charts/currencies
+https://theunum.io/es/charts/currencies
+https://theunum.io/kk/charts/currencies
+…и ещё 47</div>
+        <div class="why"><em>Ссылка в соцсетях без картинки. Добавить &lt;meta property=&quot;og:image&quot; content=&quot;...&quot;&gt;.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;no-og-image&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Картинки без alt — 18</strong>
-        <div class="why">Правило «img-no-alt», затронуто страниц: 18</div>
-        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам.</em></div>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 18. Где именно:
+https://theunum.io/
+https://theunum.io/ar
+https://theunum.io/en
+https://theunum.io/es
+https://theunum.io/kk
+…и ещё 13</div>
+        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам. Добавить атрибут alt к &lt;img&gt; — в шаблоне, если картинки генерируются им, иначе вручную по страницам.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;img-no-alt&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Длинный description — 21</strong>
-        <div class="why">Правило «description-long», затронуто страниц: 21</div>
-        <div class="why"><em>Обрежется в выдаче.</em></div>
+        <div class="why">Правило «description-long», затронуто страниц: 21. Где именно:
+https://theunum.io/en/coin/bnb
+https://theunum.io/ru/coin/bnb
+https://theunum.io/en/coin/cardano
+https://theunum.io/ru/coin/cardano
+https://theunum.io/en/coin/dogecoin
+…и ещё 16</div>
+        <div class="why"><em>Обрежется в выдаче. Сократить description примерно до 155–160 символов.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;description-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>x-default не на ту локаль — 11</strong>
-        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 11</div>
-        <div class="why"><em>Пользователь без совпадения языка попадёт не туда.</em></div>
+        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 11. Где именно:
+https://theunum.io/ru/news/read/in-the-uae-social-media-registration-for-children-under-15-was-banned
+https://theunum.io/ru/news/read/the-ecb-has-selected-36-banks-and-companies-to-test-digital-euro
+https://theunum.io/ru
+https://theunum.io/ru/news/read/gold-is-entering-its-strongest-season-what-statistics-and-analytics-say
+https://theunum.io/ru/news/read/strategy-has-completed-the-repurchase-of-strc-preferred-shares-in-the-amount-of-25-million
+…и ещё 6</div>
+        <div class="why"><em>Пользователь без совпадения языка попадёт не туда. Указать x-default на страницу локали по умолчанию.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-xdefault&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Дубли description — 23</strong>
-        <div class="why">Правило «duplicate-description», затронуто страниц: 23</div>
-        <div class="why"><em>Сниппеты одинаковые.</em></div>
+        <div class="why">Правило «duplicate-description», затронуто страниц: 23. Где именно:
+https://theunum.io/
+https://theunum.io/en/coin/bnb
+https://theunum.io/ar/charts/currencies
+https://theunum.io/kk/news/read/anthropic-mistakenly-billed-the-user-for-166-million
+https://theunum.io/ru/coin/bnb
+…и ещё 18</div>
+        <div class="why"><em>Сниппеты одинаковые. Прописать уникальный description для каждой из перечисленных страниц.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;duplicate-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
@@ -488,7 +554,7 @@
       <td>
         <strong>Битая внешняя ссылка: https://www.coinbase.com/</strong>
         <div class="why">Код ответа: 403</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
@@ -498,7 +564,7 @@
       <td>
         <strong>Битая внешняя ссылка: http://www.{{domain}}/</strong>
         <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>

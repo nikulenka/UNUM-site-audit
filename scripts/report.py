@@ -105,7 +105,17 @@ def collect_findings(dns, crawl, seo, pw):
                 "а пользователь по внутренней ссылке попадает в тупик.",
             ])
         redirects = crawl.get("redirects", [])
-        locale_redirects = [r for r in redirects if r["url"].split("/")[3:4] != r["to"].split("/")[3:4]]
+        # Первый сегмент пути — локаль только на сайтах с /{loc}/... роутингом.
+        # На плоских сайтах (WordPress-слаг сразу после домена, как ctt.by) это
+        # сам слаг страницы — без этой проверки обычное переименование поста
+        # ложно читается как «локаль потеряла контент».
+        looks_like_locale = lambda s: bool(re.fullmatch(r"[a-z]{2}(-[a-z]{2})?", s or "", re.I))
+        locale_redirects = [
+            r for r in redirects
+            if r["url"].split("/")[3:4] != r["to"].split("/")[3:4]
+            and looks_like_locale((r["url"].split("/")[3:4] or [None])[0])
+            and looks_like_locale((r["to"].split("/")[3:4] or [None])[0])
+        ]
         if locale_redirects:
             langs = sorted({r["url"].split("/")[3] for r in locale_redirects})
             out.append([

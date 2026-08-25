@@ -44,7 +44,7 @@
   .badge.p1 { color: var(--p1); background: var(--p1bg); }
   .badge.p2 { color: var(--p2); background: var(--p2bg); }
   .badge.ok { color: var(--ok); background: var(--okbg); }
-  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; white-space: pre-wrap; }
   a { color: var(--link); }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -66,7 +66,7 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Технический аудит tyranno.network</h1>
-  <p class="sub">Прогон 2026-08-24 09:53 UTC · <a href="https://tyranno.network">https://tyranno.network</a></p>
+  <p class="sub">Прогон 2026-08-25 08:54 UTC · <a href="https://tyranno.network">https://tyranno.network</a></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">1</div><div class="l">P0 — ломает продукт</div></div>
@@ -127,40 +127,59 @@
       <td>SEO</td>
       <td>
         <strong>X-Robots-Tag: noindex — 9</strong>
-        <div class="why">Правило «noindex-header», затронуто страниц: 9</div>
-        <div class="why"><em>Заголовок ответа сервера запрещает индексацию — незаметно в HTML, перекрывает любую разметку в &lt;head&gt;.</em></div>
+        <div class="why">Правило «noindex-header», затронуто страниц: 9. Где именно:
+https://tyranno.network/about
+https://tyranno.network/ico
+https://tyranno.network/roadmap
+https://tyranno.network/
+https://tyranno.network/team
+…и ещё 4</div>
+        <div class="why"><em>Заголовок ответа сервера запрещает индексацию — незаметно в HTML, перекрывает любую разметку в &lt;head&gt;. Убрать X-Robots-Tag: noindex на уровне сервера/CDN/хостинга.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;noindex-header&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>Нет canonical — 9</strong>
-        <div class="why">Правило «no-canonical», затронуто страниц: 9</div>
-        <div class="why"><em>Дубли не склеиваются.</em></div>
+        <div class="why">Правило «no-canonical», затронуто страниц: 9. Где именно:
+https://tyranno.network/about
+https://tyranno.network/ico
+https://tyranno.network/roadmap
+https://tyranno.network/
+https://tyranno.network/team
+…и ещё 4</div>
+        <div class="why"><em>Дубли не склеиваются. Добавить &lt;link rel=&quot;canonical&quot; href=&quot;...&quot;&gt; в шаблон.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;no-canonical&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>H1 не единственный — 8</strong>
-        <div class="why">Правило «h1», затронуто страниц: 8</div>
-        <div class="why"><em>Структура документа сломана.</em></div>
+        <div class="why">Правило «h1», затронуто страниц: 8. Где именно:
+https://tyranno.network/about
+https://tyranno.network/ico
+https://tyranno.network/roadmap
+https://tyranno.network/
+https://tyranno.network/team
+…и ещё 3</div>
+        <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>Дубли title — 1</strong>
-        <div class="why">Правило «duplicate-title», затронуто страниц: 1</div>
-        <div class="why"><em>Страницы конкурируют друг с другом в выдаче.</em></div>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 1. Где именно:
+https://tyranno.network/about</div>
+        <div class="why"><em>Страницы конкурируют друг с другом в выдаче. Прописать уникальный &lt;title&gt; для каждой из перечисленных страниц.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;duplicate-title&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -187,20 +206,27 @@
       <td>SEO</td>
       <td>
         <strong>Нет og:image — 9</strong>
-        <div class="why">Правило «no-og-image», затронуто страниц: 9</div>
-        <div class="why"><em>Ссылка в соцсетях без картинки.</em></div>
+        <div class="why">Правило «no-og-image», затронуто страниц: 9. Где именно:
+https://tyranno.network/about
+https://tyranno.network/ico
+https://tyranno.network/roadmap
+https://tyranno.network/
+https://tyranno.network/team
+…и ещё 4</div>
+        <div class="why"><em>Ссылка в соцсетях без картинки. Добавить &lt;meta property=&quot;og:image&quot; content=&quot;...&quot;&gt;.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;no-og-image&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Дубли description — 1</strong>
-        <div class="why">Правило «duplicate-description», затронуто страниц: 1</div>
-        <div class="why"><em>Сниппеты одинаковые.</em></div>
+        <div class="why">Правило «duplicate-description», затронуто страниц: 1. Где именно:
+https://tyranno.network/about</div>
+        <div class="why"><em>Сниппеты одинаковые. Прописать уникальный description для каждой из перечисленных страниц.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;duplicate-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
   </table></div>
 
@@ -247,8 +273,8 @@
     
     <a href="audit.xlsx"><div class="t">Сводная таблица</div><div class="d">находки, страницы, DNS, Lighthouse, покрытие</div>
       <div class="path"><code>audit.xlsx</code></div></a>
-    <a href="playwright-results.json"><div class="t">Результаты тестов</div><div class="d">playwright-results.json — статус каждого теста и текст падения</div>
-      <div class="path"><code>playwright-results.json</code></div></a>
+    <a href="playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div>
+      <div class="path"><code>playwright/index.html</code></div></a>
     <a href="crawl.json"><div class="t">Обход сайта</div><div class="d">коды ответов, редиректы, битые ссылки</div>
       <div class="path"><code>crawl.json</code></div></a>
     <a href="seo.json"><div class="t">SEO-снапшот</div><div class="d">мета, hreflang, JSON-LD по каждой странице</div>

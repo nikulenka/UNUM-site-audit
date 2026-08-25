@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-25T06:19:52.463Z",
+  "generatedAt": "2026-08-25T07:05:16.223Z",
   "base": "https://ctt.by",
   "pinnedIp": "93.125.99.134",
   "sitemap": {
@@ -21,7 +21,7 @@
     "brokenInSitemap": 0,
     "redirects": 1,
     "externalChecked": 92,
-    "externalBroken": 12,
+    "externalBroken": 7,
     "missingTitle": 0,
     "missingH1": 1
   },
@@ -654,115 +654,67 @@
   ],
   "brokenExternal": [
     {
-      "url": "https://edi.ctt.by/user/login",
-      "from": [
-        "https://ctt.by/",
-        "https://ctt.by/",
-        "https://ctt.by/news11",
-        "https://ctt.by/news11",
-        "https://ctt.by/category/news/actions"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
-    },
-    {
-      "url": "https://edi.ctt.by/registration",
-      "from": [
-        "https://ctt.by/",
-        "https://ctt.by/",
-        "https://ctt.by/news11",
-        "https://ctt.by/news11",
-        "https://ctt.by/category/news/actions"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
-    },
-    {
       "url": "https://ids.by/index.php/Barcoding-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B/elektronnye-nakladnye-i-edi-provajdery.html",
+      "sameSite": false,
       "from": [
         "https://ctt.by/news15"
       ],
       "status": 404,
-      "ms": 1052
-    },
-    {
-      "url": "https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41FEA619DCDCC5098C2DDB9F91DD646A4B214863ED42D25024D490657A68B2832F583C361E73736g919O",
-      "from": [
-        "https://ctt.by/services/mezhdunarodnyy-elektronnyy-dokumentooborot"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
-    },
-    {
-      "url": "https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41BEF6D9ACFCC5098C2DDB9F91DD646A4B214863ED42D21064D490657A68B2832F583C361E73736g919O",
-      "from": [
-        "https://ctt.by/services/mezhdunarodnyy-elektronnyy-dokumentooborot"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
-    },
-    {
-      "url": "https://edi.ctt.by/user/help/partnerskie-svjazi",
-      "from": [
-        "https://ctt.by/rukovodstvo-polzovatelja-edi-sistemoj-stt"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
-    },
-    {
-      "url": "https://edi.ctt.by/user/help/rabota-s-zajavkami-na-rouming",
-      "from": [
-        "https://ctt.by/rukovodstvo-polzovatelja-edi-sistemoj-stt"
-      ],
-      "status": 0,
-      "ms": 0,
-      "error": "fetch failed"
+      "ms": 894
     },
     {
       "url": "https://info-center.by/napravlenie-deyatelnosti/-u-ts",
+      "sameSite": false,
       "from": [
         "https://ctt.by/chto-takoe-ecp-i-kak-ee-poluchit"
       ],
       "status": 403,
-      "ms": 318
+      "ms": 319
     },
     {
-      "url": "https://park.by/residents/sovremennye-tekhnologii-torgovli",
+      "url": "https://nalog.gov.by/news/19368",
+      "sameSite": false,
       "from": [
-        "https://ctt.by/edi-provajder-ctt-rezident-pvt"
+        "https://ctt.by/tekhnicheskiye-raboty-v-elektronnykh-servisakh-mns"
       ],
       "status": 404,
-      "ms": 378
+      "ms": 675
     },
     {
-      "url": "https://www.nalog.gov.by/news/34376?sphrase_id=67004388",
+      "url": "https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41BEF6D9ACFCC5098C2DDB9F91DD646A4B214863ED42D21064D490657A68B2832F583C361E73736g919O",
+      "sameSite": false,
       "from": [
-        "https://ctt.by/services/markirovka-odezhdy-i-predmetov-odezhdy-iz-naturalnogo-mekha"
-      ],
-      "status": 404,
-      "ms": 832
-    },
-    {
-      "url": "https://edi.ctt.by/",
-      "from": [
-        "https://ctt.by/cboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-17-01-2023"
+        "https://ctt.by/services/mezhdunarodnyy-elektronnyy-dokumentooborot"
       ],
       "status": 0,
       "ms": 0,
       "error": "fetch failed"
     },
     {
-      "url": "https://nalog.gov.by/news/19368",
+      "url": "https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41FEA619DCDCC5098C2DDB9F91DD646A4B214863ED42D25024D490657A68B2832F583C361E73736g919O",
+      "sameSite": false,
       "from": [
-        "https://ctt.by/tekhnicheskiye-raboty-v-elektronnykh-servisakh-mns"
+        "https://ctt.by/services/mezhdunarodnyy-elektronnyy-dokumentooborot"
+      ],
+      "status": 0,
+      "ms": 0,
+      "error": "fetch failed"
+    },
+    {
+      "url": "https://park.by/residents/sovremennye-tekhnologii-torgovli",
+      "sameSite": false,
+      "status": 404,
+      "ms": 386,
+      "error": null
+    },
+    {
+      "url": "https://www.nalog.gov.by/news/34376?sphrase_id=67004388",
+      "sameSite": false,
+      "from": [
+        "https://ctt.by/services/markirovka-odezhdy-i-predmetov-odezhdy-iz-naturalnogo-mekha"
       ],
       "status": 404,
-      "ms": 651
+      "ms": 917
     }
   ],
   "inSitemapNotCrawled": [
@@ -972,7 +924,7 @@
     {
       "url": "https://ctt.by/",
       "status": 200,
-      "ms": 2993,
+      "ms": 4179,
       "attempts": 1,
       "locale": "(root)",
       "section": "(index)",
@@ -986,7 +938,7 @@
     {
       "url": "https://ctt.by/news10",
       "status": 200,
-      "ms": 5270,
+      "ms": 6201,
       "attempts": 1,
       "locale": "news10",
       "section": "(index)",
@@ -1000,7 +952,7 @@
     {
       "url": "https://ctt.by/category/news/actions",
       "status": 200,
-      "ms": 3916,
+      "ms": 6546,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1014,7 +966,7 @@
     {
       "url": "https://ctt.by/news11",
       "status": 200,
-      "ms": 3912,
+      "ms": 6497,
       "attempts": 1,
       "locale": "news11",
       "section": "(index)",
@@ -1028,7 +980,7 @@
     {
       "url": "https://ctt.by/thankyou-1",
       "status": 200,
-      "ms": 4874,
+      "ms": 5208,
       "attempts": 1,
       "locale": "thankyou-1",
       "section": "(index)",
@@ -1042,7 +994,7 @@
     {
       "url": "https://ctt.by/category/uncategorized",
       "status": 200,
-      "ms": 5969,
+      "ms": 4815,
       "attempts": 1,
       "locale": "category",
       "section": "uncategorized",
@@ -1056,7 +1008,7 @@
     {
       "url": "https://ctt.by/news12",
       "status": 200,
-      "ms": 6163,
+      "ms": 4464,
       "attempts": 1,
       "locale": "news12",
       "section": "(index)",
@@ -1070,7 +1022,7 @@
     {
       "url": "https://ctt.by/thankyou-2",
       "status": 200,
-      "ms": 4819,
+      "ms": 4461,
       "attempts": 1,
       "locale": "thankyou-2",
       "section": "(index)",
@@ -1084,7 +1036,7 @@
     {
       "url": "https://ctt.by/category/news/blog",
       "status": 200,
-      "ms": 4684,
+      "ms": 3530,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1098,7 +1050,7 @@
     {
       "url": "https://ctt.by/news13",
       "status": 200,
-      "ms": 4162,
+      "ms": 3152,
       "attempts": 1,
       "locale": "news13",
       "section": "(index)",
@@ -1112,7 +1064,7 @@
     {
       "url": "https://ctt.by/otpiska-ot-rassylki",
       "status": 200,
-      "ms": 4370,
+      "ms": 3194,
       "attempts": 1,
       "locale": "otpiska-ot-rassylki",
       "section": "(index)",
@@ -1126,7 +1078,7 @@
     {
       "url": "https://ctt.by/category/news/webinars",
       "status": 200,
-      "ms": 4374,
+      "ms": 3441,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1140,7 +1092,7 @@
     {
       "url": "https://ctt.by/news14",
       "status": 200,
-      "ms": 3465,
+      "ms": 3081,
       "attempts": 1,
       "locale": "news14",
       "section": "(index)",
@@ -1154,7 +1106,7 @@
     {
       "url": "https://ctt.by/thankyou-3",
       "status": 200,
-      "ms": 3407,
+      "ms": 3573,
       "attempts": 1,
       "locale": "thankyou-3",
       "section": "(index)",
@@ -1168,7 +1120,7 @@
     {
       "url": "https://ctt.by/category/cases",
       "status": 200,
-      "ms": 3038,
+      "ms": 3688,
       "attempts": 1,
       "locale": "category",
       "section": "cases",
@@ -1182,7 +1134,7 @@
     {
       "url": "https://ctt.by/news15",
       "status": 200,
-      "ms": 3268,
+      "ms": 3645,
       "attempts": 1,
       "locale": "news15",
       "section": "(index)",
@@ -1196,7 +1148,7 @@
     {
       "url": "https://ctt.by/user-guide",
       "status": 200,
-      "ms": 3676,
+      "ms": 4276,
       "attempts": 1,
       "locale": "user-guide",
       "section": "(index)",
@@ -1210,7 +1162,7 @@
     {
       "url": "https://ctt.by/category/news/activity",
       "status": 200,
-      "ms": 4083,
+      "ms": 4684,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1224,7 +1176,7 @@
     {
       "url": "https://ctt.by/news16",
       "status": 200,
-      "ms": 3855,
+      "ms": 4405,
       "attempts": 1,
       "locale": "news16",
       "section": "(index)",
@@ -1238,7 +1190,7 @@
     {
       "url": "https://ctt.by/integracija-edi-sistemy-stt/integracija-s-edi-sistemoj-stt-cherez-rest-api-i-soap-api",
       "status": 200,
-      "ms": 3869,
+      "ms": 4405,
       "attempts": 1,
       "locale": "integracija-edi-sistemy-stt",
       "section": "integracija-s-edi-sistemoj-stt-cherez-rest-api-i-soap-api",
@@ -1252,7 +1204,7 @@
     {
       "url": "https://ctt.by/category/news",
       "status": 200,
-      "ms": 3781,
+      "ms": 4385,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1266,7 +1218,7 @@
     {
       "url": "https://ctt.by/news17",
       "status": 200,
-      "ms": 3574,
+      "ms": 5030,
       "attempts": 1,
       "locale": "news17",
       "section": "(index)",
@@ -1280,7 +1232,7 @@
     {
       "url": "https://ctt.by/poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh",
       "status": 200,
-      "ms": 3479,
+      "ms": 4947,
       "attempts": 1,
       "locale": "poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh",
       "section": "(index)",
@@ -1295,7 +1247,7 @@
     {
       "url": "https://ctt.by/category/news/novosti-edi-platformy",
       "status": 200,
-      "ms": 3572,
+      "ms": 5138,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1309,7 +1261,7 @@
     {
       "url": "https://ctt.by/news19",
       "status": 200,
-      "ms": 3799,
+      "ms": 5299,
       "attempts": 1,
       "locale": "news19",
       "section": "(index)",
@@ -1323,7 +1275,7 @@
     {
       "url": "https://ctt.by/services/elektronnye-dokumenty",
       "status": 200,
-      "ms": 4384,
+      "ms": 4270,
       "attempts": 1,
       "locale": "services",
       "section": "elektronnye-dokumenty",
@@ -1337,7 +1289,7 @@
     {
       "url": "https://ctt.by/category/news/events",
       "status": 200,
-      "ms": 4338,
+      "ms": 4103,
       "attempts": 1,
       "locale": "category",
       "section": "news",
@@ -1351,7 +1303,7 @@
     {
       "url": "https://ctt.by/news2",
       "status": 200,
-      "ms": 4644,
+      "ms": 3451,
       "attempts": 1,
       "locale": "news2",
       "section": "(index)",
@@ -1365,7 +1317,7 @@
     {
       "url": "https://ctt.by/services/elektronnye-akty",
       "status": 200,
-      "ms": 5559,
+      "ms": 3596,
       "attempts": 1,
       "locale": "services",
       "section": "elektronnye-akty",
@@ -1379,7 +1331,7 @@
     {
       "url": "https://ctt.by/news20",
       "status": 200,
-      "ms": 5081,
+      "ms": 3362,
       "attempts": 1,
       "locale": "news20",
       "section": "(index)",
@@ -1393,7 +1345,7 @@
     {
       "url": "https://ctt.by/integracija-edi-sistemy-stt/integracija-edi-sistemy-stt-cherez-edi-adapter-edi-connector",
       "status": 200,
-      "ms": 5131,
+      "ms": 3303,
       "attempts": 1,
       "locale": "integracija-edi-sistemy-stt",
       "section": "integracija-edi-sistemy-stt-cherez-edi-adapter-edi-connector",
@@ -1407,7 +1359,7 @@
     {
       "url": "https://ctt.by/news21",
       "status": 200,
-      "ms": 5217,
+      "ms": 3161,
       "attempts": 1,
       "locale": "news21",
       "section": "(index)",
@@ -1421,7 +1373,7 @@
     {
       "url": "https://ctt.by/services/elektronny-faktoring",
       "status": 200,
-      "ms": 5512,
+      "ms": 3578,
       "attempts": 1,
       "locale": "services",
       "section": "elektronny-faktoring",
@@ -1435,7 +1387,7 @@
     {
       "url": "https://ctt.by/news27",
       "status": 200,
-      "ms": 4874,
+      "ms": 3165,
       "attempts": 1,
       "locale": "news27",
       "section": "(index)",
@@ -1449,7 +1401,7 @@
     {
       "url": "https://ctt.by/services/edi-messages",
       "status": 200,
-      "ms": 5420,
+      "ms": 3328,
       "attempts": 1,
       "locale": "services",
       "section": "edi-messages",
@@ -1463,7 +1415,7 @@
     {
       "url": "https://ctt.by/news29",
       "status": 200,
-      "ms": 5689,
+      "ms": 3104,
       "attempts": 1,
       "locale": "news29",
       "section": "(index)",
@@ -1477,7 +1429,7 @@
     {
       "url": "https://ctt.by/company/partners",
       "status": 200,
-      "ms": 5284,
+      "ms": 3621,
       "attempts": 1,
       "locale": "company",
       "section": "partners",
@@ -1491,7 +1443,7 @@
     {
       "url": "https://ctt.by/news3",
       "status": 200,
-      "ms": 4945,
+      "ms": 3574,
       "attempts": 1,
       "locale": "news3",
       "section": "(index)",
@@ -1505,7 +1457,7 @@
     {
       "url": "https://ctt.by/feedback",
       "status": 200,
-      "ms": 4412,
+      "ms": 3396,
       "attempts": 1,
       "locale": "feedback",
       "section": "(index)",
@@ -1519,7 +1471,7 @@
     {
       "url": "https://ctt.by/news4",
       "status": 200,
-      "ms": 4183,
+      "ms": 3482,
       "attempts": 1,
       "locale": "news4",
       "section": "(index)",
@@ -1533,7 +1485,7 @@
     {
       "url": "https://ctt.by/services/stt-mobile-edi",
       "status": 200,
-      "ms": 3649,
+      "ms": 4042,
       "attempts": 1,
       "locale": "services",
       "section": "stt-mobile-edi",
@@ -1547,7 +1499,7 @@
     {
       "url": "https://ctt.by/news6",
       "status": 200,
-      "ms": 3438,
+      "ms": 4079,
       "attempts": 1,
       "locale": "news6",
       "section": "(index)",
@@ -1561,7 +1513,7 @@
     {
       "url": "https://ctt.by/support",
       "status": 200,
-      "ms": 3590,
+      "ms": 3840,
       "attempts": 1,
       "locale": "support",
       "section": "(index)",
@@ -1575,7 +1527,7 @@
     {
       "url": "https://ctt.by/news7",
       "status": 200,
-      "ms": 3417,
+      "ms": 3870,
       "attempts": 1,
       "locale": "news7",
       "section": "(index)",
@@ -1589,7 +1541,7 @@
     {
       "url": "https://ctt.by/policy",
       "status": 200,
-      "ms": 4156,
+      "ms": 3581,
       "attempts": 1,
       "locale": "policy",
       "section": "(index)",
@@ -1603,7 +1555,7 @@
     {
       "url": "https://ctt.by/news8",
       "status": 200,
-      "ms": 4854,
+      "ms": 3915,
       "attempts": 1,
       "locale": "news8",
       "section": "(index)",
@@ -1617,7 +1569,7 @@
     {
       "url": "https://ctt.by/contacts",
       "status": 200,
-      "ms": 4623,
+      "ms": 4052,
       "attempts": 1,
       "locale": "contacts",
       "section": "(index)",
@@ -1631,7 +1583,7 @@
     {
       "url": "https://ctt.by/news9",
       "status": 200,
-      "ms": 4630,
+      "ms": 4174,
       "attempts": 1,
       "locale": "news9",
       "section": "(index)",
@@ -1645,7 +1597,7 @@
     {
       "url": "https://ctt.by/services/markirovka-obuvi",
       "status": 200,
-      "ms": 6575,
+      "ms": 3762,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-obuvi",
@@ -1659,7 +1611,7 @@
     {
       "url": "https://ctt.by/biznes-vstrecha-po-voprosam-razvitija-jelektronnoj-kommercii-v-roznichnoj-torgovle-2018",
       "status": 200,
-      "ms": 6851,
+      "ms": 4212,
       "attempts": 1,
       "locale": "biznes-vstrecha-po-voprosam-razvitija-jelektronnoj-kommercii-v-roznichnoj-torgovle-2018",
       "section": "(index)",
@@ -1673,7 +1625,7 @@
     {
       "url": "https://ctt.by/services/markirovka-postelnogo-belja",
       "status": 200,
-      "ms": 6936,
+      "ms": 3927,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-postelnogo-belja",
@@ -1687,7 +1639,7 @@
     {
       "url": "https://ctt.by/news1",
       "status": 200,
-      "ms": 6474,
+      "ms": 3891,
       "attempts": 1,
       "locale": "news1",
       "section": "(index)",
@@ -1701,7 +1653,7 @@
     {
       "url": "https://ctt.by/integratsiya-edi-sistemy-stt-s-1s",
       "status": 200,
-      "ms": 5404,
+      "ms": 4157,
       "attempts": 1,
       "locale": "integratsiya-edi-sistemy-stt-s-1s",
       "section": "(index)",
@@ -1715,7 +1667,7 @@
     {
       "url": "https://ctt.by/biznes-vstrecha-po-voprosam-razvitija-jelektronnogo-dokumentooborota-v-belarusi-2019",
       "status": 200,
-      "ms": 6273,
+      "ms": 4218,
       "attempts": 1,
       "locale": "biznes-vstrecha-po-voprosam-razvitija-jelektronnogo-dokumentooborota-v-belarusi-2019",
       "section": "(index)",
@@ -1729,7 +1681,7 @@
     {
       "url": "https://ctt.by/services/transgranichnyy-elektronnyy-dokumentooborot-s-respublikoy-kazakhstan",
       "status": 200,
-      "ms": 6294,
+      "ms": 4071,
       "attempts": 1,
       "locale": "services",
       "section": "transgranichnyy-elektronnyy-dokumentooborot-s-respublikoy-kazakhstan",
@@ -1743,7 +1695,7 @@
     {
       "url": "https://ctt.by/news5",
       "status": 200,
-      "ms": 5609,
+      "ms": 3991,
       "attempts": 1,
       "locale": "news5",
       "section": "(index)",
@@ -1757,7 +1709,7 @@
     {
       "url": "https://ctt.by/services/mezhdunarodnyy-elektronnyy-dokumentooborot",
       "status": 200,
-      "ms": 4727,
+      "ms": 4464,
       "attempts": 1,
       "locale": "services",
       "section": "mezhdunarodnyy-elektronnyy-dokumentooborot",
@@ -1771,7 +1723,7 @@
     {
       "url": "https://ctt.by/vebinar-jelektronnye-nakladnye-prakticheskij-kejs-almi-i-glavmolsnab-primer-realizacii-edi-v-1s-ot-misoft",
       "status": 200,
-      "ms": 3612,
+      "ms": 4127,
       "attempts": 1,
       "locale": "vebinar-jelektronnye-nakladnye-prakticheskij-kejs-almi-i-glavmolsnab-primer-realizacii-edi-v-1s-ot-misoft",
       "section": "(index)",
@@ -1785,7 +1737,7 @@
     {
       "url": "https://ctt.by/services/web-versiya-edi-sistemy-stt",
       "status": 200,
-      "ms": 3772,
+      "ms": 4056,
       "attempts": 1,
       "locale": "services",
       "section": "web-versiya-edi-sistemy-stt",
@@ -1799,7 +1751,7 @@
     {
       "url": "https://ctt.by/tehnicheskie-raboty",
       "status": 200,
-      "ms": 3601,
+      "ms": 3992,
       "attempts": 1,
       "locale": "tehnicheskie-raboty",
       "section": "(index)",
@@ -1813,7 +1765,7 @@
     {
       "url": "https://ctt.by/pomoshh-klientam",
       "status": 200,
-      "ms": 5138,
+      "ms": 4313,
       "attempts": 1,
       "locale": "pomoshh-klientam",
       "section": "(index)",
@@ -1827,7 +1779,7 @@
     {
       "url": "https://ctt.by/otmena-edi-zakazov",
       "status": 200,
-      "ms": 4580,
+      "ms": 4279,
       "attempts": 1,
       "locale": "otmena-edi-zakazov",
       "section": "(index)",
@@ -1841,7 +1793,7 @@
     {
       "url": "https://ctt.by/services/markirovka-shin",
       "status": 200,
-      "ms": 5056,
+      "ms": 4075,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-shin",
@@ -1855,7 +1807,7 @@
     {
       "url": "https://ctt.by/s-professionalnym-prazdnikom-s-dnem-stroitelja",
       "status": 200,
-      "ms": 4698,
+      "ms": 4126,
       "attempts": 1,
       "locale": "s-professionalnym-prazdnikom-s-dnem-stroitelja",
       "section": "(index)",
@@ -1869,7 +1821,7 @@
     {
       "url": "https://ctt.by/integracija-edi-sistemy-stt",
       "status": 200,
-      "ms": 4235,
+      "ms": 4277,
       "attempts": 1,
       "locale": "integracija-edi-sistemy-stt",
       "section": "(index)",
@@ -1883,7 +1835,7 @@
     {
       "url": "https://ctt.by/pozdravljaem-s-mezhdunarodnym-zhenskim-dnem",
       "status": 200,
-      "ms": 3840,
+      "ms": 4174,
       "attempts": 1,
       "locale": "pozdravljaem-s-mezhdunarodnym-zhenskim-dnem",
       "section": "(index)",
@@ -1897,7 +1849,7 @@
     {
       "url": "https://ctt.by/company",
       "status": 200,
-      "ms": 3541,
+      "ms": 4459,
       "attempts": 1,
       "locale": "company",
       "section": "(index)",
@@ -1911,7 +1863,7 @@
     {
       "url": "https://ctt.by/edi-platforma-topby-garant-informacionnoj-bezopasnosti",
       "status": 200,
-      "ms": 3242,
+      "ms": 4138,
       "attempts": 1,
       "locale": "edi-platforma-topby-garant-informacionnoj-bezopasnosti",
       "section": "(index)",
@@ -1925,7 +1877,7 @@
     {
       "url": "https://ctt.by/services/pro-podpiska",
       "status": 200,
-      "ms": 3932,
+      "ms": 3601,
       "attempts": 1,
       "locale": "services",
       "section": "pro-podpiska",
@@ -1939,7 +1891,7 @@
     {
       "url": "https://ctt.by/ecp-dlja-fizlic",
       "status": 200,
-      "ms": 3741,
+      "ms": 3618,
       "attempts": 1,
       "locale": "ecp-dlja-fizlic",
       "section": "(index)",
@@ -1953,7 +1905,7 @@
     {
       "url": "https://ctt.by/rukovodstvo-polzovatelja-edi-sistemoj-stt",
       "status": 200,
-      "ms": 3964,
+      "ms": 3525,
       "attempts": 1,
       "locale": "rukovodstvo-polzovatelja-edi-sistemoj-stt",
       "section": "(index)",
@@ -1967,7 +1919,7 @@
     {
       "url": "https://ctt.by/s-novym-2021-godom-i-rozhdestvom",
       "status": 200,
-      "ms": 3646,
+      "ms": 3462,
       "attempts": 1,
       "locale": "s-novym-2021-godom-i-rozhdestvom",
       "section": "(index)",
@@ -1981,7 +1933,7 @@
     {
       "url": "https://ctt.by/servis-zayavki-na-transport-v-edi-sisteme",
       "status": 200,
-      "ms": 5007,
+      "ms": 3729,
       "attempts": 1,
       "locale": "servis-zayavki-na-transport-v-edi-sisteme",
       "section": "(index)",
@@ -1995,7 +1947,7 @@
     {
       "url": "https://ctt.by/chem-horosh-perekhod-na-edo-dlya-biznesa",
       "status": 200,
-      "ms": 4867,
+      "ms": 3823,
       "attempts": 1,
       "locale": "chem-horosh-perekhod-na-edo-dlya-biznesa",
       "section": "(index)",
@@ -2009,7 +1961,7 @@
     {
       "url": "https://ctt.by/edi-system-ctt-updates",
       "status": 200,
-      "ms": 4778,
+      "ms": 3580,
       "attempts": 1,
       "locale": "edi-system-ctt-updates",
       "section": "(index)",
@@ -2023,7 +1975,7 @@
     {
       "url": "https://ctt.by/chto-takoe-ecp-i-kak-ee-poluchit",
       "status": 200,
-      "ms": 4800,
+      "ms": 3515,
       "attempts": 1,
       "locale": "chto-takoe-ecp-i-kak-ee-poluchit",
       "section": "(index)",
@@ -2037,7 +1989,7 @@
     {
       "url": "https://ctt.by/konverter-elektronnykh-nakladnykh-stt",
       "status": 200,
-      "ms": 5363,
+      "ms": 3717,
       "attempts": 1,
       "locale": "konverter-elektronnykh-nakladnykh-stt",
       "section": "(index)",
@@ -2051,7 +2003,7 @@
     {
       "url": "https://ctt.by/kak-perejti-na-elektronnye-dokumenty",
       "status": 200,
-      "ms": 5259,
+      "ms": 4167,
       "attempts": 1,
       "locale": "kak-perejti-na-elektronnye-dokumenty",
       "section": "(index)",
@@ -2065,7 +2017,7 @@
     {
       "url": "https://ctt.by/services/markirovka-odezhdy",
       "status": 200,
-      "ms": 5482,
+      "ms": 4112,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-odezhdy",
@@ -2079,7 +2031,7 @@
     {
       "url": "https://ctt.by/savushkin",
       "status": 200,
-      "ms": 5245,
+      "ms": 4007,
       "attempts": 1,
       "locale": "savushkin",
       "section": "(index)",
@@ -2093,7 +2045,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-molochnoy-produktsii",
       "status": 200,
-      "ms": 4310,
+      "ms": 6584,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-molochnoy-produktsii",
@@ -2107,7 +2059,7 @@
     {
       "url": "https://ctt.by/9-prichin-pochemu-edo-nuzhen-imenno-vam",
       "status": 200,
-      "ms": 4088,
+      "ms": 5716,
       "attempts": 1,
       "locale": "9-prichin-pochemu-edo-nuzhen-imenno-vam",
       "section": "(index)",
@@ -2121,7 +2073,7 @@
     {
       "url": "https://ctt.by/company/certificates",
       "status": 200,
-      "ms": 4192,
+      "ms": 5933,
       "attempts": 1,
       "locale": "company",
       "section": "certificates",
@@ -2135,7 +2087,7 @@
     {
       "url": "https://ctt.by/smena-telefonnyh-nomerov-u-edi-provajdera-stt",
       "status": 200,
-      "ms": 4160,
+      "ms": 5841,
       "attempts": 1,
       "locale": "smena-telefonnyh-nomerov-u-edi-provajdera-stt",
       "section": "(index)",
@@ -2149,7 +2101,7 @@
     {
       "url": "https://ctt.by/kak-obnovit-sertifikaty-cherez-personalnyy-menedzher-sertifikatov-avest",
       "status": 200,
-      "ms": 3662,
+      "ms": 4585,
       "attempts": 1,
       "locale": "kak-obnovit-sertifikaty-cherez-personalnyy-menedzher-sertifikatov-avest",
       "section": "(index)",
@@ -2163,7 +2115,7 @@
     {
       "url": "https://ctt.by/pozdravljaem-s-dnjom-avtomobilista",
       "status": 200,
-      "ms": 3482,
+      "ms": 4993,
       "attempts": 1,
       "locale": "pozdravljaem-s-dnjom-avtomobilista",
       "section": "(index)",
@@ -2177,21 +2129,21 @@
     {
       "url": "https://ctt.by/services/rabota-v-bitriks24",
       "status": 200,
-      "ms": 4011,
+      "ms": 5260,
       "attempts": 1,
       "locale": "services",
       "section": "rabota-v-bitriks24",
       "contentType": "text/html; charset=UTF-8",
       "title": "Битрикс24 в Беларуси. Сервис для бизнеса",
       "h1": "Работа в Битрикс24",
-      "bytes": 225554,
+      "bytes": 225486,
       "internalLinks": 189,
       "externalLinks": 27
     },
     {
       "url": "https://ctt.by/pozdravljaem-s-dnjom-buhgaltera",
       "status": 200,
-      "ms": 3717,
+      "ms": 4820,
       "attempts": 1,
       "locale": "pozdravljaem-s-dnjom-buhgaltera",
       "section": "(index)",
@@ -2205,7 +2157,7 @@
     {
       "url": "https://ctt.by/price",
       "status": 200,
-      "ms": 4015,
+      "ms": 4719,
       "attempts": 1,
       "locale": "price",
       "section": "(index)",
@@ -2219,7 +2171,7 @@
     {
       "url": "https://ctt.by/vsemirnyj-den-pochty",
       "status": 200,
-      "ms": 3479,
+      "ms": 3759,
       "attempts": 1,
       "locale": "vsemirnyj-den-pochty",
       "section": "(index)",
@@ -2233,7 +2185,7 @@
     {
       "url": "https://ctt.by/services",
       "status": 200,
-      "ms": 3702,
+      "ms": 4412,
       "attempts": 1,
       "locale": "services",
       "section": "(index)",
@@ -2247,7 +2199,7 @@
     {
       "url": "https://ctt.by/sovmin-otmenil-objazatelnuju-markirovku-morozhenogo",
       "status": 200,
-      "ms": 3474,
+      "ms": 3807,
       "attempts": 1,
       "locale": "sovmin-otmenil-objazatelnuju-markirovku-morozhenogo",
       "section": "(index)",
@@ -2261,7 +2213,7 @@
     {
       "url": "https://ctt.by/services/proslezhivaemost-holodilnikov",
       "status": 200,
-      "ms": 3599,
+      "ms": 4797,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivaemost-holodilnikov",
@@ -2275,7 +2227,7 @@
     {
       "url": "https://ctt.by/u-nas-izmenilis-telefonnye-nomera",
       "status": 200,
-      "ms": 3056,
+      "ms": 4550,
       "attempts": 1,
       "locale": "u-nas-izmenilis-telefonnye-nomera",
       "section": "(index)",
@@ -2289,7 +2241,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-bytovoy-tekhniki",
       "status": 200,
-      "ms": 3303,
+      "ms": 5190,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-bytovoy-tekhniki",
@@ -2303,7 +2255,7 @@
     {
       "url": "https://ctt.by/vremennoe-zamedlenie-skorosti-obrabotki-soobshhenij-10-11-2021",
       "status": 200,
-      "ms": 2996,
+      "ms": 4992,
       "attempts": 1,
       "locale": "vremennoe-zamedlenie-skorosti-obrabotki-soobshhenij-10-11-2021",
       "section": "(index)",
@@ -2317,7 +2269,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-televizorov",
       "status": 200,
-      "ms": 3442,
+      "ms": 5986,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-televizorov",
@@ -2331,7 +2283,7 @@
     {
       "url": "https://ctt.by/biznes-bez-granic-edi-provajder-1-zapustil-unikalnyj-servis-legitimnogo-dokumentooborota-mezhdu-belarusju-i-rossiej",
       "status": 200,
-      "ms": 3177,
+      "ms": 5490,
       "attempts": 1,
       "locale": "biznes-bez-granic-edi-provajder-1-zapustil-unikalnyj-servis-legitimnogo-dokumentooborota-mezhdu-belarusju-i-rossiej",
       "section": "(index)",
@@ -2345,7 +2297,7 @@
     {
       "url": "https://ctt.by/services/markirovka-sokov",
       "status": 200,
-      "ms": 3557,
+      "ms": 5925,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-sokov",
@@ -2359,7 +2311,7 @@
     {
       "url": "https://ctt.by/edi-provajder-ctt-rezident-pvt",
       "status": 200,
-      "ms": 3113,
+      "ms": 5749,
       "attempts": 1,
       "locale": "edi-provajder-ctt-rezident-pvt",
       "section": "(index)",
@@ -2373,7 +2325,7 @@
     {
       "url": "https://ctt.by/services/markirovka-elektroniki",
       "status": 200,
-      "ms": 2877,
+      "ms": 4881,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-elektroniki",
@@ -2387,7 +2339,7 @@
     {
       "url": "https://ctt.by/news24",
       "status": 200,
-      "ms": 2712,
+      "ms": 4586,
       "attempts": 1,
       "locale": "news24",
       "section": "(index)",
@@ -2401,7 +2353,7 @@
     {
       "url": "https://ctt.by/services/proslezhivaemost-shin-i-pokryshek",
       "status": 200,
-      "ms": 2904,
+      "ms": 5150,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivaemost-shin-i-pokryshek",
@@ -2415,7 +2367,7 @@
     {
       "url": "https://ctt.by/news25",
       "status": 200,
-      "ms": 2740,
+      "ms": 6103,
       "attempts": 1,
       "locale": "news25",
       "section": "(index)",
@@ -2429,7 +2381,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-elektricheskikh-dreley",
       "status": 200,
-      "ms": 3192,
+      "ms": 6471,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-elektricheskikh-dreley",
@@ -2443,7 +2395,7 @@
     {
       "url": "https://ctt.by/obnovlenie-edi-platformy-proslezhivaemost-tovarov",
       "status": 200,
-      "ms": 3048,
+      "ms": 5817,
       "attempts": 1,
       "locale": "obnovlenie-edi-platformy-proslezhivaemost-tovarov",
       "section": "(index)",
@@ -2457,7 +2409,7 @@
     {
       "url": "https://ctt.by/services/proslezhivaemost-tovarov",
       "status": 200,
-      "ms": 3494,
+      "ms": 6212,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivaemost-tovarov",
@@ -2471,7 +2423,7 @@
     {
       "url": "https://ctt.by/bezopasnost-edi-platformy-topby",
       "status": 200,
-      "ms": 3104,
+      "ms": 5686,
       "attempts": 1,
       "locale": "bezopasnost-edi-platformy-topby",
       "section": "(index)",
@@ -2485,7 +2437,7 @@
     {
       "url": "https://ctt.by/services/markirovka-vody-i-bezalkogolnykh-napitkov",
       "status": 200,
-      "ms": 3731,
+      "ms": 5812,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-vody-i-bezalkogolnykh-napitkov",
@@ -2499,7 +2451,7 @@
     {
       "url": "https://ctt.by/mezhdunarodnyj-den-bankov",
       "status": 200,
-      "ms": 3452,
+      "ms": 5010,
       "attempts": 1,
       "locale": "mezhdunarodnyj-den-bankov",
       "section": "(index)",
@@ -2513,7 +2465,7 @@
     {
       "url": "https://ctt.by/services/proslezhivaemost-velosipedov",
       "status": 200,
-      "ms": 3672,
+      "ms": 5284,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivaemost-velosipedov",
@@ -2527,7 +2479,7 @@
     {
       "url": "https://ctt.by/s-dnem-jurista",
       "status": 200,
-      "ms": 3384,
+      "ms": 5133,
       "attempts": 1,
       "locale": "s-dnem-jurista",
       "section": "(index)",
@@ -2541,7 +2493,7 @@
     {
       "url": "https://ctt.by/services/markirovka-odezhdy-i-predmetov-odezhdy-iz-naturalnogo-mekha",
       "status": 200,
-      "ms": 4748,
+      "ms": 4406,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-odezhdy-i-predmetov-odezhdy-iz-naturalnogo-mekha",
@@ -2555,7 +2507,7 @@
     {
       "url": "https://ctt.by/s-novym-godom-i-rozhdestvom",
       "status": 200,
-      "ms": 4275,
+      "ms": 4451,
       "attempts": 1,
       "locale": "s-novym-godom-i-rozhdestvom",
       "section": "(index)",
@@ -2569,7 +2521,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-sladostey",
       "status": 200,
-      "ms": 5925,
+      "ms": 5602,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-sladostey",
@@ -2583,7 +2535,7 @@
     {
       "url": "https://ctt.by/obnovlenie-pk-spt",
       "status": 200,
-      "ms": 4272,
+      "ms": 5366,
       "attempts": 1,
       "locale": "obnovlenie-pk-spt",
       "section": "(index)",
@@ -2597,7 +2549,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-sinteticheskikh-moyushchikh-sredstv",
       "status": 200,
-      "ms": 4588,
+      "ms": 7076,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-sinteticheskikh-moyushchikh-sredstv",
@@ -2611,7 +2563,7 @@
     {
       "url": "https://ctt.by/rabotosposobnost-pk-spt",
       "status": 200,
-      "ms": 3891,
+      "ms": 6860,
       "attempts": 1,
       "locale": "rabotosposobnost-pk-spt",
       "section": "(index)",
@@ -2625,7 +2577,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-obuvi",
       "status": 200,
-      "ms": 4410,
+      "ms": 6334,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-obuvi",
@@ -2639,7 +2591,7 @@
     {
       "url": "https://ctt.by/news30",
       "status": 200,
-      "ms": 3342,
+      "ms": 6192,
       "attempts": 1,
       "locale": "news30",
       "section": "(index)",
@@ -2653,7 +2605,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-bakaleynykh-tovarov",
       "status": 200,
-      "ms": 3341,
+      "ms": 5053,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-bakaleynykh-tovarov",
@@ -2667,7 +2619,7 @@
     {
       "url": "https://ctt.by/pereattestacija-edi-provajdera-stt",
       "status": 200,
-      "ms": 3353,
+      "ms": 4858,
       "attempts": 1,
       "locale": "pereattestacija-edi-provajdera-stt",
       "section": "(index)",
@@ -2681,7 +2633,7 @@
     {
       "url": "https://ctt.by/services/proslezhivayemost-chaya-kofe",
       "status": 200,
-      "ms": 3843,
+      "ms": 5180,
       "attempts": 1,
       "locale": "services",
       "section": "proslezhivayemost-chaya-kofe",
@@ -2695,7 +2647,7 @@
     {
       "url": "https://ctt.by/obnovlenie-edi-platformy-topby-10-05-2022g",
       "status": 200,
-      "ms": 3203,
+      "ms": 4252,
       "attempts": 1,
       "locale": "obnovlenie-edi-platformy-topby-10-05-2022g",
       "section": "(index)",
@@ -2709,7 +2661,7 @@
     {
       "url": "https://ctt.by/faq",
       "status": 200,
-      "ms": 3528,
+      "ms": 4572,
       "attempts": 1,
       "locale": "faq",
       "section": "(index)",
@@ -2723,7 +2675,7 @@
     {
       "url": "https://ctt.by/obrabotka-jelektronnyh-aktov-v-edi-platforme-topby",
       "status": 200,
-      "ms": 3544,
+      "ms": 4445,
       "attempts": 1,
       "locale": "obrabotka-jelektronnyh-aktov-v-edi-platforme-topby",
       "section": "(index)",
@@ -2737,7 +2689,7 @@
     {
       "url": "https://ctt.by/avtomaticheskaya-proverka-sroka-deystviya-gln-v-edi-sisteme-stt",
       "status": 200,
-      "ms": 3326,
+      "ms": 4057,
       "attempts": 1,
       "locale": "avtomaticheskaya-proverka-sroka-deystviya-gln-v-edi-sisteme-stt",
       "section": "(index)",
@@ -2751,7 +2703,7 @@
     {
       "url": "https://ctt.by/obnovlenie-edi-platformy-topby-18-maja-2022-goda",
       "status": 200,
-      "ms": 3547,
+      "ms": 4163,
       "attempts": 1,
       "locale": "obnovlenie-edi-platformy-topby-18-maja-2022-goda",
       "section": "(index)",
@@ -2765,7 +2717,7 @@
     {
       "url": "https://ctt.by/services/elektronnye-nakladnye",
       "status": 200,
-      "ms": 4130,
+      "ms": 3547,
       "attempts": 1,
       "locale": "services",
       "section": "elektronnye-nakladnye",
@@ -2779,7 +2731,7 @@
     {
       "url": "https://ctt.by/obnovlenie-edi-platformy-topby-26-05-2022",
       "status": 200,
-      "ms": 3649,
+      "ms": 3602,
       "attempts": 1,
       "locale": "obnovlenie-edi-platformy-topby-26-05-2022",
       "section": "(index)",
@@ -2793,7 +2745,7 @@
     {
       "url": "https://ctt.by/services/markirovka-molochnoi-produkcii",
       "status": 200,
-      "ms": 4125,
+      "ms": 5754,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-molochnoi-produkcii",
@@ -2807,7 +2759,7 @@
     {
       "url": "https://ctt.by/vremennoe-izmenenie-formata-raboty-otdela-po-dogovornoj-rabote",
       "status": 200,
-      "ms": 3724,
+      "ms": 4458,
       "attempts": 1,
       "locale": "vremennoe-izmenenie-formata-raboty-otdela-po-dogovornoj-rabote",
       "section": "(index)",
@@ -2821,7 +2773,7 @@
     {
       "url": "https://ctt.by/services/markirovka-tovarov",
       "status": 200,
-      "ms": 6066,
+      "ms": 5069,
       "attempts": 1,
       "locale": "services",
       "section": "markirovka-tovarov",
@@ -2835,7 +2787,7 @@
     {
       "url": "https://ctt.by/kratkovremennye-zaderzhki-v-obrabotke-dokumentov-3-marta-2022g",
       "status": 200,
-      "ms": 5753,
+      "ms": 4622,
       "attempts": 1,
       "locale": "kratkovremennye-zaderzhki-v-obrabotke-dokumentov-3-marta-2022g",
       "section": "(index)",
@@ -2849,7 +2801,7 @@
     {
       "url": "https://ctt.by/novye-uchastniki-edi-sistemy-topby",
       "status": 200,
-      "ms": 5553,
+      "ms": 4986,
       "attempts": 1,
       "locale": "novye-uchastniki-edi-sistemy-topby",
       "section": "(index)",
@@ -2863,7 +2815,7 @@
     {
       "url": "https://ctt.by/obnovlenie-platformy",
       "status": 200,
-      "ms": 6472,
+      "ms": 4707,
       "attempts": 1,
       "locale": "obnovlenie-platformy",
       "section": "(index)",
@@ -2877,7 +2829,7 @@
     {
       "url": "https://ctt.by/zaderzhki-v-obrabotke-dokumentov-25-08-2021",
       "status": 200,
-      "ms": 6002,
+      "ms": 4287,
       "attempts": 1,
       "locale": "zaderzhki-v-obrabotke-dokumentov-25-08-2021",
       "section": "(index)",
@@ -2891,7 +2843,7 @@
     {
       "url": "https://ctt.by/zapusk-infokanalov-v-messendzherah-telegram-i-viber",
       "status": 200,
-      "ms": 5838,
+      "ms": 4251,
       "attempts": 1,
       "locale": "zapusk-infokanalov-v-messendzherah-telegram-i-viber",
       "section": "(index)",
@@ -2905,7 +2857,7 @@
     {
       "url": "https://ctt.by/problema-pri-peredache-dannyh-na-storone-pk-spt",
       "status": 200,
-      "ms": 5787,
+      "ms": 4224,
       "attempts": 1,
       "locale": "problema-pri-peredache-dannyh-na-storone-pk-spt",
       "section": "(index)",
@@ -2919,7 +2871,7 @@
     {
       "url": "https://ctt.by/obmen-dannymi-s-pk-spt-vosstanovlen",
       "status": 200,
-      "ms": 5128,
+      "ms": 4302,
       "attempts": 1,
       "locale": "obmen-dannymi-s-pk-spt-vosstanovlen",
       "section": "(index)",
@@ -2933,7 +2885,7 @@
     {
       "url": "https://ctt.by/kratkovremennye-zaderzhki-v-obrabotke-dokumentov-29-ijulja-2022g",
       "status": 200,
-      "ms": 3564,
+      "ms": 4086,
       "attempts": 1,
       "locale": "kratkovremennye-zaderzhki-v-obrabotke-dokumentov-29-ijulja-2022g",
       "section": "(index)",
@@ -2947,7 +2899,7 @@
     {
       "url": "https://ctt.by/smena-pochtovogo-indeksa",
       "status": 200,
-      "ms": 3446,
+      "ms": 3795,
       "attempts": 1,
       "locale": "smena-pochtovogo-indeksa",
       "section": "(index)",
@@ -2961,7 +2913,7 @@
     {
       "url": "https://ctt.by/zaderzhki-v-peredache-informacii-v-pk-spt",
       "status": 200,
-      "ms": 3431,
+      "ms": 3278,
       "attempts": 1,
       "locale": "zaderzhki-v-peredache-informacii-v-pk-spt",
       "section": "(index)",
@@ -2975,7 +2927,7 @@
     {
       "url": "https://ctt.by/obnovlenie-edi-platformy-topby-28-10-2022",
       "status": 200,
-      "ms": 3520,
+      "ms": 3431,
       "attempts": 1,
       "locale": "obnovlenie-edi-platformy-topby-28-10-2022",
       "section": "(index)",
@@ -2989,7 +2941,7 @@
     {
       "url": "https://ctt.by/izmeneniya-v-formate-elektronnykh-aktov",
       "status": 200,
-      "ms": 5604,
+      "ms": 3651,
       "attempts": 1,
       "locale": "izmeneniya-v-formate-elektronnykh-aktov",
       "section": "(index)",
@@ -3003,7 +2955,7 @@
     {
       "url": "https://ctt.by/kratkovremennyye-zaderzhki-v-obrabotke-dokumentov",
       "status": 200,
-      "ms": 5284,
+      "ms": 3476,
       "attempts": 1,
       "locale": "kratkovremennyye-zaderzhki-v-obrabotke-dokumentov",
       "section": "(index)",
@@ -3017,7 +2969,7 @@
     {
       "url": "https://ctt.by/sboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-24-11-2022",
       "status": 200,
-      "ms": 5535,
+      "ms": 3443,
       "attempts": 1,
       "locale": "sboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-24-11-2022",
       "section": "(index)",
@@ -3031,7 +2983,7 @@
     {
       "url": "https://ctt.by/novyy-preyskurant-na-uslugi",
       "status": 200,
-      "ms": 5865,
+      "ms": 3417,
       "attempts": 1,
       "locale": "novyy-preyskurant-na-uslugi",
       "section": "(index)",
@@ -3045,7 +2997,7 @@
     {
       "url": "https://ctt.by/izmeneniye-v-polzovatelskom-soglashenii",
       "status": 200,
-      "ms": 6490,
+      "ms": 3015,
       "attempts": 1,
       "locale": "izmeneniye-v-polzovatelskom-soglashenii",
       "section": "(index)",
@@ -3059,7 +3011,7 @@
     {
       "url": "https://ctt.by/podacha-svedenij-ob-ostatkah-velotovarov-v-pk-spt",
       "status": 200,
-      "ms": 6713,
+      "ms": 3091,
       "attempts": 1,
       "locale": "podacha-svedenij-ob-ostatkah-velotovarov-v-pk-spt",
       "section": "(index)",
@@ -3073,7 +3025,7 @@
     {
       "url": "https://ctt.by/zaderzhki-v-peredache-informatsii-v-pk-spt-08-12-2022",
       "status": 200,
-      "ms": 7106,
+      "ms": 3058,
       "attempts": 1,
       "locale": "zaderzhki-v-peredache-informatsii-v-pk-spt-08-12-2022",
       "section": "(index)",
@@ -3087,7 +3039,7 @@
     {
       "url": "https://ctt.by/edialnogo-novogo-goda",
       "status": 200,
-      "ms": 6571,
+      "ms": 3025,
       "attempts": 1,
       "locale": "edialnogo-novogo-goda",
       "section": "(index)",
@@ -3101,7 +3053,7 @@
     {
       "url": "https://ctt.by/obnovlenie-po-dlja-podpisanija-jecp-edsproxy-edssigner-do-27-09-2021",
       "status": 200,
-      "ms": 5084,
+      "ms": 3294,
       "attempts": 1,
       "locale": "obnovlenie-po-dlja-podpisanija-jecp-edsproxy-edssigner-do-27-09-2021",
       "section": "(index)",
@@ -3115,7 +3067,7 @@
     {
       "url": "https://ctt.by/news28",
       "status": 200,
-      "ms": 4595,
+      "ms": 3244,
       "attempts": 1,
       "locale": "news28",
       "section": "(index)",
@@ -3129,7 +3081,7 @@
     {
       "url": "https://ctt.by/zakon-ob-elektronnom-dokumente-respubliki-belarus",
       "status": 200,
-      "ms": 4563,
+      "ms": 3454,
       "attempts": 1,
       "locale": "zakon-ob-elektronnom-dokumente-respubliki-belarus",
       "section": "(index)",
@@ -3143,7 +3095,7 @@
     {
       "url": "https://ctt.by/den-rabotnikov-selskogo-hozjajstva",
       "status": 200,
-      "ms": 4845,
+      "ms": 3625,
       "attempts": 1,
       "locale": "den-rabotnikov-selskogo-hozjajstva",
       "section": "(index)",
@@ -3157,7 +3109,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-13-02-2023",
       "status": 200,
-      "ms": 3938,
+      "ms": 3940,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-13-02-2023",
       "section": "(index)",
@@ -3171,7 +3123,7 @@
     {
       "url": "https://ctt.by/cboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-16-01-2023",
       "status": 200,
-      "ms": 3962,
+      "ms": 3908,
       "attempts": 1,
       "locale": "cboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-16-01-2023",
       "section": "(index)",
@@ -3185,7 +3137,7 @@
     {
       "url": "https://ctt.by/cboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-17-01-2023",
       "status": 200,
-      "ms": 4047,
+      "ms": 4083,
       "attempts": 1,
       "locale": "cboy-v-obmene-elektronnymi-dokumentami-v-edi-platforme-topby-17-01-2023",
       "section": "(index)",
@@ -3199,7 +3151,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-26-01-2023",
       "status": 200,
-      "ms": 4090,
+      "ms": 4244,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-26-01-2023",
       "section": "(index)",
@@ -3213,7 +3165,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-28-02-2023",
       "status": 200,
-      "ms": 3920,
+      "ms": 4976,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-28-02-2023",
       "section": "(index)",
@@ -3227,7 +3179,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-13-03-2023",
       "status": 200,
-      "ms": 3882,
+      "ms": 4772,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-13-03-2023",
       "section": "(index)",
@@ -3241,7 +3193,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-28-03-2023",
       "status": 200,
-      "ms": 3597,
+      "ms": 5577,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-28-03-2023",
       "section": "(index)",
@@ -3255,7 +3207,7 @@
     {
       "url": "https://ctt.by/vebinar-elektronnyye-nakladnyye-vzaimodeystviye-s-edi-provayderom-stt-kak-vso-ustroyeno",
       "status": 200,
-      "ms": 4370,
+      "ms": 5258,
       "attempts": 1,
       "locale": "vebinar-elektronnyye-nakladnyye-vzaimodeystviye-s-edi-provayderom-stt-kak-vso-ustroyeno",
       "section": "(index)",
@@ -3269,7 +3221,7 @@
     {
       "url": "https://ctt.by/planovyye-tekhnicheskiye-raboty-na-servere-epass",
       "status": 200,
-      "ms": 5304,
+      "ms": 4771,
       "attempts": 1,
       "locale": "planovyye-tekhnicheskiye-raboty-na-servere-epass",
       "section": "(index)",
@@ -3283,7 +3235,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-13-04-2023",
       "status": 200,
-      "ms": 5292,
+      "ms": 4288,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-13-04-2023",
       "section": "(index)",
@@ -3297,7 +3249,7 @@
     {
       "url": "https://ctt.by/rekvizity-edi-provajdera-stt",
       "status": 200,
-      "ms": 5853,
+      "ms": 4012,
       "attempts": 1,
       "locale": "rekvizity-edi-provajdera-stt",
       "section": "(index)",
@@ -3311,7 +3263,7 @@
     {
       "url": "https://ctt.by/izmeneniya-v-preyskurante",
       "status": 200,
-      "ms": 5374,
+      "ms": 4036,
       "attempts": 1,
       "locale": "izmeneniya-v-preyskurante",
       "section": "(index)",
@@ -3325,7 +3277,7 @@
     {
       "url": "https://ctt.by/izmeneniye-kodov-dopolnitelnykh-poley-etn",
       "status": 200,
-      "ms": 4249,
+      "ms": 3938,
       "attempts": 1,
       "locale": "izmeneniye-kodov-dopolnitelnykh-poley-etn",
       "section": "(index)",
@@ -3339,7 +3291,7 @@
     {
       "url": "https://ctt.by/tekhnicheskiye-raboty-v-elektronnykh-servisakh-mns",
       "status": 200,
-      "ms": 4216,
+      "ms": 3755,
       "attempts": 1,
       "locale": "tekhnicheskiye-raboty-v-elektronnykh-servisakh-mns",
       "section": "(index)",
@@ -3353,7 +3305,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-08-08-2023",
       "status": 200,
-      "ms": 4626,
+      "ms": 4035,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-08-08-2023",
       "section": "(index)",
@@ -3367,7 +3319,7 @@
     {
       "url": "https://ctt.by/edi-about",
       "status": 200,
-      "ms": 4002,
+      "ms": 4141,
       "attempts": 1,
       "locale": "edi-about",
       "section": "(index)",
@@ -3381,7 +3333,7 @@
     {
       "url": "https://ctt.by/rabota-banka-elektronnykh-pasportov-tovarov-epass-30-08",
       "status": 200,
-      "ms": 3638,
+      "ms": 4437,
       "attempts": 1,
       "locale": "rabota-banka-elektronnykh-pasportov-tovarov-epass-30-08",
       "section": "(index)",
@@ -3395,7 +3347,7 @@
     {
       "url": "https://ctt.by/step1",
       "status": 200,
-      "ms": 3509,
+      "ms": 4782,
       "attempts": 1,
       "locale": "step1",
       "section": "(index)",
@@ -3409,7 +3361,7 @@
     {
       "url": "https://ctt.by/s-dnem-programmista",
       "status": 200,
-      "ms": 4164,
+      "ms": 3734,
       "attempts": 1,
       "locale": "s-dnem-programmista",
       "section": "(index)",
@@ -3423,7 +3375,7 @@
     {
       "url": "https://ctt.by/novyy-preyskurant",
       "status": 200,
-      "ms": 4413,
+      "ms": 3713,
       "attempts": 1,
       "locale": "novyy-preyskurant",
       "section": "(index)",
@@ -3437,7 +3389,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-04-10-2023",
       "status": 200,
-      "ms": 5951,
+      "ms": 3174,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-04-10-2023",
       "section": "(index)",
@@ -3451,7 +3403,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-11-10-2023",
       "status": 200,
-      "ms": 6363,
+      "ms": 3495,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-11-10-2023",
       "section": "(index)",
@@ -3465,7 +3417,7 @@
     {
       "url": "https://ctt.by/s-dnem-bukhgaltera",
       "status": 200,
-      "ms": 7826,
+      "ms": 4591,
       "attempts": 1,
       "locale": "s-dnem-bukhgaltera",
       "section": "(index)",
@@ -3479,7 +3431,7 @@
     {
       "url": "https://ctt.by/itogi-vebinara-avtomatizatsiya-torgovli",
       "status": 200,
-      "ms": 7379,
+      "ms": 4726,
       "attempts": 1,
       "locale": "itogi-vebinara-avtomatizatsiya-torgovli",
       "section": "(index)",
@@ -3493,7 +3445,7 @@
     {
       "url": "https://ctt.by/edialnyye-resheniya-dlya-promyshlennosti",
       "status": 200,
-      "ms": 6771,
+      "ms": 5987,
       "attempts": 1,
       "locale": "edialnyye-resheniya-dlya-promyshlennosti",
       "section": "(index)",
@@ -3507,7 +3459,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-14-11-2023",
       "status": 200,
-      "ms": 6144,
+      "ms": 5563,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-14-11-2023",
       "section": "(index)",
@@ -3521,7 +3473,7 @@
     {
       "url": "https://ctt.by/priglashayem-obsudit-proyekt-postanovleniya",
       "status": 200,
-      "ms": 5051,
+      "ms": 5118,
       "attempts": 1,
       "locale": "priglashayem-obsudit-proyekt-postanovleniya",
       "section": "(index)",
@@ -3535,7 +3487,7 @@
     {
       "url": "https://ctt.by/edi-provayder-stt-lider-tsifrovoy-ekonomiki",
       "status": 200,
-      "ms": 5270,
+      "ms": 5203,
       "attempts": 1,
       "locale": "edi-provayder-stt-lider-tsifrovoy-ekonomiki",
       "section": "(index)",
@@ -3549,7 +3501,7 @@
     {
       "url": "https://ctt.by/s-mezhdunarodnym-dnem-bankov",
       "status": 200,
-      "ms": 4114,
+      "ms": 3788,
       "attempts": 1,
       "locale": "s-mezhdunarodnym-dnem-bankov",
       "section": "(index)",
@@ -3563,7 +3515,7 @@
     {
       "url": "https://ctt.by/novyy-preyskurant-na-dopolnitelnyye-uslugi",
       "status": 200,
-      "ms": 4214,
+      "ms": 3699,
       "attempts": 1,
       "locale": "novyy-preyskurant-na-dopolnitelnyye-uslugi",
       "section": "(index)",
@@ -3577,7 +3529,7 @@
     {
       "url": "https://ctt.by/edi-provayder-stt-na-konferentsii-tsifrovaya-transformatsiya-2023",
       "status": 200,
-      "ms": 4215,
+      "ms": 2832,
       "attempts": 1,
       "locale": "edi-provayder-stt-na-konferentsii-tsifrovaya-transformatsiya-2023",
       "section": "(index)",
@@ -3591,7 +3543,7 @@
     {
       "url": "https://ctt.by/edi-sistema-stt-luchshaya-tsifrovaya-platforma",
       "status": 200,
-      "ms": 4303,
+      "ms": 3190,
       "attempts": 1,
       "locale": "edi-sistema-stt-luchshaya-tsifrovaya-platforma",
       "section": "(index)",
@@ -3605,7 +3557,7 @@
     {
       "url": "https://ctt.by/o-vnesenii-dopolneniy-v-publichnuyu-ofertu-s-1-yanvarya-2024",
       "status": 200,
-      "ms": 4182,
+      "ms": 2870,
       "attempts": 1,
       "locale": "o-vnesenii-dopolneniy-v-publichnuyu-ofertu-s-1-yanvarya-2024",
       "section": "(index)",
@@ -3619,7 +3571,7 @@
     {
       "url": "https://ctt.by/zaderzhki-v-peredache-informatsii-v-pk-spt-04-01-2024",
       "status": 200,
-      "ms": 4292,
+      "ms": 3101,
       "attempts": 1,
       "locale": "zaderzhki-v-peredache-informatsii-v-pk-spt-04-01-2024",
       "section": "(index)",
@@ -3633,7 +3585,7 @@
     {
       "url": "https://ctt.by/uvedomleniye-o-proshedshem-sboye-v-rabote-edi-sistemy",
       "status": 200,
-      "ms": 4719,
+      "ms": 3588,
       "attempts": 1,
       "locale": "uvedomleniye-o-proshedshem-sboye-v-rabote-edi-sistemy",
       "section": "(index)",
@@ -3647,7 +3599,7 @@
     {
       "url": "https://ctt.by/zaderzhki-v-peredache-informatsii-v-pk-spt-05-02-2024",
       "status": 200,
-      "ms": 4605,
+      "ms": 3437,
       "attempts": 1,
       "locale": "zaderzhki-v-peredache-informatsii-v-pk-spt-05-02-2024",
       "section": "(index)",
@@ -3661,7 +3613,7 @@
     {
       "url": "https://ctt.by/sboy-v-rabote-edi-sistemy-stt-12-02-2024",
       "status": 200,
-      "ms": 5195,
+      "ms": 3262,
       "attempts": 1,
       "locale": "sboy-v-rabote-edi-sistemy-stt-12-02-2024",
       "section": "(index)",
@@ -3675,7 +3627,7 @@
     {
       "url": "https://ctt.by/novyy-preyskurant-i-tarify",
       "status": 200,
-      "ms": 4914,
+      "ms": 3040,
       "attempts": 1,
       "locale": "novyy-preyskurant-i-tarify",
       "section": "(index)",
@@ -3689,7 +3641,7 @@
     {
       "url": "https://ctt.by/instrukciya-po-ustanovke-kljucha-ecp-na-kompyuter",
       "status": 200,
-      "ms": 4477,
+      "ms": 2674,
       "attempts": 1,
       "locale": "instrukciya-po-ustanovke-kljucha-ecp-na-kompyuter",
       "section": "(index)",
@@ -3703,7 +3655,7 @@
     {
       "url": "https://ctt.by/opros-kliyentov-edi-provaydera-stt",
       "status": 200,
-      "ms": 4422,
+      "ms": 3049,
       "attempts": 1,
       "locale": "opros-kliyentov-edi-provaydera-stt",
       "section": "(index)",
@@ -3717,7 +3669,7 @@
     {
       "url": "https://ctt.by/edi-provayder-stt-na-konferentsii-it-security-conference-2024",
       "status": 200,
-      "ms": 4624,
+      "ms": 2933,
       "attempts": 1,
       "locale": "edi-provayder-stt-na-konferentsii-it-security-conference-2024",
       "section": "(index)",
@@ -3731,7 +3683,7 @@
     {
       "url": "https://ctt.by/tekhnicheskiye-raboty-v-pk-spt-12-02-2024",
       "status": 200,
-      "ms": 5002,
+      "ms": 2856,
       "attempts": 1,
       "locale": "tekhnicheskiye-raboty-v-pk-spt-12-02-2024",
       "section": "(index)",
@@ -3745,7 +3697,7 @@
     {
       "url": "https://ctt.by/tekhnicheskiye-raboty-v-pk-spt-13-02-2024",
       "status": 200,
-      "ms": 4096,
+      "ms": 2742,
       "attempts": 1,
       "locale": "tekhnicheskiye-raboty-v-pk-spt-13-02-2024",
       "section": "(index)",
@@ -3759,7 +3711,7 @@
     {
       "url": "https://ctt.by/novyy-integratsionnyy-partner-edi-provaydera-stt-zao-mapsoft",
       "status": 200,
-      "ms": 4157,
+      "ms": 2777,
       "attempts": 1,
       "locale": "novyy-integratsionnyy-partner-edi-provaydera-stt-zao-mapsoft",
       "section": "(index)",

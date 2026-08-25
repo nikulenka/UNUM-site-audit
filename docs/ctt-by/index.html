@@ -44,7 +44,7 @@
   .badge.p1 { color: var(--p1); background: var(--p1bg); }
   .badge.p2 { color: var(--p2); background: var(--p2bg); }
   .badge.ok { color: var(--ok); background: var(--okbg); }
-  .why { color: var(--muted); font-size: 13px; margin-top: 5px; }
+  .why { color: var(--muted); font-size: 13px; margin-top: 5px; white-space: pre-wrap; }
   a { color: var(--link); }
   .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
   .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -66,12 +66,12 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Технический аудит ctt.by</h1>
-  <p class="sub">Прогон 2026-08-25 06:50 UTC · <a href="https://ctt.by">https://ctt.by</a></p>
+  <p class="sub">Прогон 2026-08-25 08:50 UTC · <a href="https://ctt.by">https://ctt.by</a></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">0</div><div class="l">P0 — ломает продукт</div></div>
-    <div class="card p1"><div class="n">6</div><div class="l">P1 — заметно вредит</div></div>
-    <div class="card p2"><div class="n">16</div><div class="l">P2 — гигиена</div></div>
+    <div class="card p1"><div class="n">5</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">11</div><div class="l">P2 — гигиена</div></div>
     <div class="card"><div class="n">0/200</div><div class="l">страниц отдают 404</div></div>
     <div class="card"><div class="n">2/11</div><div class="l">тестов упало</div></div>
   </div>
@@ -116,7 +116,7 @@
   </table></div>
 
   <h2>Находки</h2>
-  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 22 строки.
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 16 строк.
   В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
   <div class="scroll"><table>
@@ -124,43 +124,43 @@
     
     <tr>
       <td><span class="badge p1">P1</span></td>
-      <td>i18n</td>
-      <td>
-        <strong>Локали без своего контента: poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh</strong>
-        <div class="why">1 URL меняют локаль при редиректе. Пример: https://ctt.by/poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh → https://ctt.by/kak-podkljuchitsja-k-attestovannomu-edi-provajderu-stt/</div>
-        <div class="why"><em>Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.</em></div>
-      </td>
-      <td><code>npm run crawl → crawl.json, поле redirects</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>Нет description — 7</strong>
-        <div class="why">Правило «no-description», затронуто страниц: 7</div>
-        <div class="why"><em>Сниппет в выдаче собирается наугад.</em></div>
+        <div class="why">Правило «no-description», затронуто страниц: 7. Где именно:
+https://ctt.by/category/news/actions
+https://ctt.by/thankyou-1
+https://ctt.by/category/uncategorized
+https://ctt.by/thankyou-2
+https://ctt.by/otpiska-ot-rassylki
+…и ещё 2</div>
+        <div class="why"><em>Сниппет в выдаче собирается наугад. Заполнить meta description для перечисленных страниц (поле в CMS/SEO-плагине).</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;no-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>H1 не единственный — 3</strong>
-        <div class="why">Правило «h1», затронуто страниц: 3</div>
-        <div class="why"><em>Структура документа сломана.</em></div>
+        <div class="why">Правило «h1», затронуто страниц: 3. Где именно:
+https://ctt.by/user-guide
+https://ctt.by/policy
+https://ctt.by/smena-telefonnyh-nomerov-u-edi-provajdera-stt</div>
+        <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
         <strong>Дубли title — 1</strong>
-        <div class="why">Правило «duplicate-title», затронуто страниц: 1</div>
-        <div class="why"><em>Страницы конкурируют друг с другом в выдаче.</em></div>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 1. Где именно:
+https://ctt.by/thankyou-1</div>
+        <div class="why"><em>Страницы конкурируют друг с другом в выдаче. Прописать уникальный &lt;title&gt; для каждой из перечисленных страниц.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;duplicate-title&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -187,60 +187,59 @@
       <td>SEO</td>
       <td>
         <strong>Картинки без alt — 123</strong>
-        <div class="why">Правило «img-no-alt», затронуто страниц: 123</div>
-        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам.</em></div>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 123. Где именно:
+https://ctt.by/
+https://ctt.by/category/news/actions
+https://ctt.by/thankyou-1
+https://ctt.by/category/uncategorized
+https://ctt.by/news12
+…и ещё 118</div>
+        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам. Добавить атрибут alt к &lt;img&gt; — в шаблоне, если картинки генерируются им, иначе вручную по страницам.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;img-no-alt&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Длинный description — 27</strong>
-        <div class="why">Правило «description-long», затронуто страниц: 27</div>
-        <div class="why"><em>Обрежется в выдаче.</em></div>
+        <div class="why">Правило «description-long», затронуто страниц: 27. Где именно:
+https://ctt.by/news10
+https://ctt.by/news12
+https://ctt.by/news13
+https://ctt.by/news15
+https://ctt.by/news16
+…и ещё 22</div>
+        <div class="why"><em>Обрежется в выдаче. Сократить description примерно до 155–160 символов.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;description-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>Длинный title — 30</strong>
-        <div class="why">Правило «title-long», затронуто страниц: 30</div>
-        <div class="why"><em>Обрежется в выдаче.</em></div>
+        <div class="why">Правило «title-long», затронуто страниц: 30. Где именно:
+https://ctt.by/news12
+https://ctt.by/news13
+https://ctt.by/news14
+https://ctt.by/news15
+https://ctt.by/news16
+…и ещё 25</div>
+        <div class="why"><em>Обрежется в выдаче. Сократить &lt;title&gt; примерно до 60 символов.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
+      <td><code>seo.json → findings, где rule=&quot;title-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
         <strong>canonical на другой URL — 1</strong>
-        <div class="why">Правило «canonical-mismatch», затронуто страниц: 1</div>
-        <div class="why"><em>Проверить, намеренно ли.</em></div>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 1. Где именно:
+https://ctt.by/poshagovyj-algoritm-zapuska-jelektronnyh-nakladnyh</div>
+        <div class="why"><em>Проверить, намеренно ли. Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.</em></div>
       </td>
-      <td><code>npm run seo → seo.json, поле findings</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/login</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://edi.ctt.by/registration</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
+      <td><code>seo.json → findings, где rule=&quot;canonical-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
@@ -248,47 +247,7 @@
       <td>
         <strong>Битая внешняя ссылка: https://ids.by/index.php/Barcoding-%D0%BC%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8B/elektronnye-nakladnye-i-edi-provajdery.html</strong>
         <div class="why">Код ответа: 404</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41FEA619DCDCC5098C2DDB9F91DD646A4B214863ED42D25024D490657A68B2832F583C361E73736g919O</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41BEF6D9ACFCC5098C2DDB9F91DD646A4B214863ED42D21064D490657A68B2832F583C361E73736g919O</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/help/partnerskie-svjazi</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://edi.ctt.by/user/help/rabota-s-zajavkami-na-rouming</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
@@ -298,37 +257,7 @@
       <td>
         <strong>Битая внешняя ссылка: https://info-center.by/napravlenie-deyatelnosti/-u-ts</strong>
         <div class="why">Код ответа: 403</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://park.by/residents/sovremennye-tekhnologii-torgovli</strong>
-        <div class="why">Код ответа: 404</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://www.nalog.gov.by/news/34376?sphrase_id=67004388</strong>
-        <div class="why">Код ответа: 404</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
-      </td>
-      <td><code>crawl.json, поле brokenExternal</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>Ссылки</td>
-      <td>
-        <strong>Битая внешняя ссылка: https://edi.ctt.by/</strong>
-        <div class="why">Код ответа: нет соединения</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
@@ -338,7 +267,47 @@
       <td>
         <strong>Битая внешняя ссылка: https://nalog.gov.by/news/19368</strong>
         <div class="why">Код ответа: 404</div>
-        <div class="why"><em>Ссылка в никуда. Если это шаблонный плейсхолдер — он уехал в продакшен.</em></div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41BEF6D9ACFCC5098C2DDB9F91DD646A4B214863ED42D21064D490657A68B2832F583C361E73736g919O</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://offline/ref=6272A6FCB640BFAA7239477BCFC8DCE538C9BBCAC3B41FEA619DCDCC5098C2DDB9F91DD646A4B214863ED42D25024D490657A68B2832F583C361E73736g919O</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://park.by/residents/sovremennye-tekhnologii-torgovli</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.nalog.gov.by/news/34376?sphrase_id=67004388</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
