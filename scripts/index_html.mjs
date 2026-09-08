@@ -357,6 +357,8 @@ const html = `<title>UNUM — отчёт аудита</title>
   </div>
   <div class="links" id="artifacts">
     ${[
+      ['audit.html', 'Отчёт с приоритетами', 'AUDIT.md — находки P0/P1/P2, как воспроизвести, оценки', has('audit.html')],
+      ['AUDIT.md', 'Отчёт с приоритетами', 'находки P0/P1/P2, как воспроизвести, оценки', has('AUDIT.md') && !has('audit.html')],
       ['audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('audit.xlsx')],
       ['playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('playwright/index.html')],
       ['playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('playwright-results.json') && !has('playwright/index.html')],

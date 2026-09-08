@@ -43,7 +43,7 @@ const main = () => {
   const copied = [];
   const skipped = [];
 
-  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json']) {
+  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json', 'AUDIT.md']) {
     if (existsSync(`${REPORTS}/${f}`)) {
       copyFileSync(`${REPORTS}/${f}`, `${OUT}/${f}`);
       copied.push([f, statSync(`${REPORTS}/${f}`).size]);
@@ -77,6 +77,17 @@ const main = () => {
       cpSync(pwSource, `${OUT}/playwright`, { recursive: true });
       copied.push([`playwright/ (из ${pwSource.split('/').pop()})`, size]);
     }
+  }
+
+  // AUDIT.md на Pages отдаётся как текст — рендерим читаемую версию рядом.
+  // Порядок важен: audit.html должен существовать до index_html.mjs, иначе
+  // плашка со ссылкой на него не появится.
+  if (existsSync(`${OUT}/AUDIT.md`)) {
+    execFileSync('node', ['scripts/audit_html.mjs'], {
+      env: { ...process.env, INDEX_BASE: OUT },
+      stdio: 'inherit',
+    });
+    copied.push(['audit.html', statSync(`${OUT}/audit.html`).size]);
   }
 
   // Страница генерируется уже внутри docs/<slug>/: набор плашек должен
