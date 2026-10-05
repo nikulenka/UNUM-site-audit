@@ -56,7 +56,7 @@
 <p><strong>Общая оценка:</strong> P0 — 11–18 ч, P1 — 33–54 ч, P2 — 7–10 ч.</p>
 <p><strong>Как проверять.</strong> У каждой подзадачи есть команда для самопроверки и критерии «Готово, когда». Все <code>curl</code> выполняются с заголовком <code>Accept-Language: en</code>, иначе корень уводит на <code>/ru</code>. После выкатки всех подзадач аудит перезапускается целиком (подзадача 13).</p>
 <h2 id="s2">Решения владельца, нужные до старта</h2>
-<p>От них зависят подзадачи 4 и 6. Остальные можно начинать сразу.</p>
+<p>От них зависят подзадачи 4 (sitemap) и 7 (hreflang). Остальные можно начинать сразу.</p>
 <ol class="plain"><li><strong>Локаль по умолчанию — <code>en</code> или <code>ru</code>?</strong> Сейчас корень без <code>Accept-Language</code> уводит на <code>/ru</code>, <code>x-default</code> внутренних страниц ведёт на <code>/ru</code>, а <code>&lt;html lang&gt;</code> и canonical по умолчанию — <code>en</code>.</li><li><strong><code>/tools/stocks-calendar</code> (500) и <code>/tools/events-calendar</code> (404)</strong> — доделывать или убирать из sitemap?</li><li><strong>Валютные пары <code>/currency/*</code>: 29 070 × 7 = 203 490 URL.</strong> Оставляем всё в sitemap или только ходовые пары (условно топ-200), а остальные помечаем <code>noindex</code>?</li><li><strong><code>/en/commodity/*</code> отдаёт 404</strong>, хотя на остальных шести локалях раздел работает. Так задумано?</li></ol>
 <hr>
 <h2 id="s3">1. Canonical должен указывать на саму страницу <code>P0</code> · 3–5 ч</h2>
