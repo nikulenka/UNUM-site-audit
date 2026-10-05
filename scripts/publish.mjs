@@ -43,7 +43,7 @@ const main = () => {
   const copied = [];
   const skipped = [];
 
-  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json', 'AUDIT.md']) {
+  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json', 'AUDIT.md', 'TASKS.md']) {
     if (existsSync(`${REPORTS}/${f}`)) {
       copyFileSync(`${REPORTS}/${f}`, `${OUT}/${f}`);
       copied.push([f, statSync(`${REPORTS}/${f}`).size]);
@@ -88,6 +88,13 @@ const main = () => {
       stdio: 'inherit',
     });
     copied.push(['audit.html', statSync(`${OUT}/audit.html`).size]);
+  }
+  if (existsSync(`${OUT}/TASKS.md`)) {
+    execFileSync('node', ['scripts/audit_html.mjs'], {
+      env: { ...process.env, INDEX_BASE: OUT, AUDIT_MD: `${OUT}/TASKS.md`, AUDIT_HTML_OUT: 'tasks.html' },
+      stdio: 'inherit',
+    });
+    copied.push(['tasks.html', statSync(`${OUT}/tasks.html`).size]);
   }
 
   // Страница генерируется уже внутри docs/<slug>/: набор плашек должен

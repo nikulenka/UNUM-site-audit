@@ -34,6 +34,13 @@ export function samplePages(max = 5): string[] {
   return picks;
 }
 
+/**
+ * Сторонние зонды, которые падают по замыслу и не являются дефектом сайта.
+ * hdrc.yandex.net — проверка Яндекс.Метрики на российский корневой сертификат:
+ * вне РФ всегда даёт ERR_CERT_AUTHORITY_INVALID.
+ */
+const EXPECTED_NOISE = /hdrc\.yandex\.net/;
+
 /** Собирает ошибки консоли и провалившиеся запросы. Вызывать до goto. */
 export function collect(page: Page): Collected {
   const errors: string[] = [];
@@ -43,12 +50,14 @@ export function collect(page: Page): Collected {
     const t = m.text();
     // Расширения и блокировщики шумят в чужой консоли — это не находка сайта.
     if (/ERR_BLOCKED_BY_CLIENT|net::ERR_BLOCKED/.test(t)) return;
+    if (EXPECTED_NOISE.test(t) || EXPECTED_NOISE.test(m.location()?.url || '')) return;
     errors.push(t.slice(0, 300));
   });
   page.on('pageerror', (e) => errors.push(`pageerror: ${String(e.message).slice(0, 300)}`));
   page.on('requestfailed', (r) => {
     const f = r.failure()?.errorText || '';
     if (/ERR_ABORTED|ERR_BLOCKED_BY_CLIENT/.test(f)) return;
+    if (EXPECTED_NOISE.test(r.url())) return;
     failed.push(`${f} ${r.url().slice(0, 160)}`);
   });
   return { errors, failed };
