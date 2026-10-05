@@ -1,62 +1,82 @@
 [
   {
     "url": "/en/coin/bnb",
-    "perf": 36,
-    "a11y": 94,
-    "bp": 78,
+    "perf": 35,
+    "a11y": 96,
+    "bp": 74,
     "seo": 92,
-    "LCP": "11.8 s",
-    "CLS": "0",
-    "TBT": "540 ms"
+    "LCP": "15.6 s",
+    "CLS": "0.006",
+    "TBT": "490 ms"
   },
   {
     "url": "/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov",
-    "perf": 42,
-    "a11y": 93,
+    "perf": 39,
+    "a11y": 96,
     "bp": 78,
     "seo": 100,
-    "LCP": "11.3 s",
-    "CLS": "0.068",
-    "TBT": "420 ms"
+    "LCP": "12.6 s",
+    "CLS": "0",
+    "TBT": "440 ms"
   },
   {
     "url": "/en/tools/converter",
-    "perf": 37,
-    "a11y": 93,
+    "perf": 42,
+    "a11y": 96,
     "bp": 78,
     "seo": 100,
-    "LCP": "12.4 s",
-    "CLS": "0.019",
-    "TBT": "480 ms"
+    "LCP": "11.7 s",
+    "CLS": "0.018",
+    "TBT": "370 ms"
   },
   {
     "url": "/en/charts",
-    "perf": 51,
-    "a11y": 94,
-    "bp": 78,
+    "perf": 30,
+    "a11y": 97,
+    "bp": 74,
     "seo": 100,
-    "LCP": "25.2 s",
-    "CLS": "0.03",
-    "TBT": "170 ms"
+    "LCP": "18.1 s",
+    "CLS": "0.016",
+    "TBT": "690 ms"
   },
   {
     "url": "/en/ratings/brokers/etoro",
-    "perf": 33,
-    "a11y": 93,
+    "perf": 45,
+    "a11y": 96,
     "bp": 78,
     "seo": 100,
-    "LCP": "10.7 s",
+    "LCP": "10.5 s",
     "CLS": "0",
-    "TBT": "1,760 ms"
+    "TBT": "380 ms"
   },
   {
     "url": "/en/quotes",
-    "perf": 48,
-    "a11y": 94,
+    "perf": 28,
+    "a11y": 97,
+    "bp": 74,
+    "seo": 100,
+    "LCP": "18.8 s",
+    "CLS": "0",
+    "TBT": "790 ms"
+  },
+  {
+    "url": "/en/currency/usd-eur",
+    "perf": 32,
+    "a11y": 96,
     "bp": 78,
     "seo": 100,
-    "LCP": "26.2 s",
-    "CLS": "0.001",
-    "TBT": "220 ms"
+    "LCP": "12.3 s",
+    "CLS": "0.123",
+    "TBT": "510 ms"
+  },
+  {
+    "url": "/en/analysis/investitsii",
+    "perf": 43,
+    "a11y": 89,
+    "bp": 78,
+    "seo": 100,
+    "LCP": "11.5 s",
+    "CLS": "0.06",
+    "TBT": "340 ms"
   }
 ]

@@ -66,14 +66,14 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-09-08 11:42 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+  <p class="sub">Прогон 2026-10-05 19:24 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
 
   <div class="cards">
     <div class="card p0"><div class="n">1</div><div class="l">P0 — ломает продукт</div></div>
-    <div class="card p1"><div class="n">36</div><div class="l">P1 — заметно вредит</div></div>
-    <div class="card p2"><div class="n">6</div><div class="l">P2 — гигиена</div></div>
-    <div class="card"><div class="n">67/200</div><div class="l">страниц отдают 404</div></div>
-    <div class="card"><div class="n">60/94</div><div class="l">тестов упало</div></div>
+    <div class="card p1"><div class="n">29</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">16</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">27/500</div><div class="l">страниц отдают 404</div></div>
+    <div class="card"><div class="n">50/103</div><div class="l">тестов упало</div></div>
   </div>
 
   
@@ -92,31 +92,31 @@
     <tr>
       <td>Обход ссылок</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 200 из 6126 в sitemap</td>
+      <td>страниц: 500 из 253891 в sitemap</td>
       <td><code>npm run crawl</code></td>
     </tr>
     <tr>
       <td>SEO-снапшот</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 133, находок: 375</td>
+      <td>страниц: 473, находок: 1404</td>
       <td><code>npm run seo</code></td>
     </tr>
     <tr>
       <td>Playwright</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>прошло 34, упало 60, нестабильных 1</td>
+      <td>прошло 53, упало 50, нестабильных 0</td>
       <td><code>npm run test:e2e</code></td>
     </tr>
     <tr>
       <td>Lighthouse</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 6</td>
+      <td>страниц: 8</td>
       <td><code>npm run lh</code></td>
     </tr>
   </table></div>
 
   <h2>Находки</h2>
-  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 43 строки.
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 46 строк.
   В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
   <div class="scroll"><table>
@@ -126,66 +126,24 @@
       <td><span class="badge p0">P0</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битые страницы: 67 из 200 обойдённых</strong>
-        <div class="why">Все 67 заявлены в sitemap. Чаще всего: /{loc}/news/read (7), /{loc}/brokers/type (6), /{loc}/news/topic (5), /{loc}/currency/zwl (3), /{loc}/currency/zmw (3), /{loc}/currency/yer (3)</div>
+        <strong>Битые страницы: 27 из 500 обойдённых</strong>
+        <div class="why">Все 27 заявлены в sitemap. Чаще всего: /{loc}/brokers/type (16), /{loc}/brokers (7), /{loc}/companies (2), /{loc}/analysis/read (1), /{loc}/news/topic (1)</div>
         <div class="why"><em>Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.</em></div>
       </td>
       <td><code>npm run crawl → crawl.json, поле brokenInternal</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
-      <td>i18n</td>
-      <td>
-        <strong>Локали без своего контента: ar, es, kk</strong>
-        <div class="why">87 URL меняют локаль при редиректе. Пример: https://theunum.io/ar/currency/zwl → https://theunum.io/en/currency/zwl</div>
-        <div class="why"><em>Локаль заявлена в sitemap, но отдаёт чужой язык. Для поисковика это дубли и ложные сигналы, для пользователя — язык, которого он не просил.</em></div>
-      </td>
-      <td><code>npm run crawl → crawl.json, поле redirects</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>hreflang только на себя — 25</strong>
-        <div class="why">Правило «hreflang-self-only», затронуто страниц: 25. Где именно:
-https://theunum.io/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov
-https://theunum.io/ru/news/topic/uk
-https://theunum.io/ru/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov
-https://theunum.io/en/news/read/kompaniya-21shares-proanalizirovala-dinamiku-predlozheniya-tokena-xrp-v-pervom
-https://theunum.io/ru/news/read/kompaniya-21shares-proanalizirovala-dinamiku-predlozheniya-tokena-xrp-v-pervom
-…и ещё 20</div>
-        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен. Добавить hreflang-ссылки на остальные языковые версии, не только на саму страницу.</em></div>
-      </td>
-      <td><code>seo.json → findings, где rule=&quot;hreflang-self-only&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>SEO</td>
-      <td>
-        <strong>&lt;html lang&gt; ≠ локаль в URL — 50</strong>
-        <div class="why">Правило «lang-mismatch», затронуто страниц: 50. Где именно:
-https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/es/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/es/tools/converter
-https://theunum.io/kk/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-…и ещё 45</div>
-        <div class="why"><em>Браузер и скринридер получают неверный язык. Привести атрибут &lt;html lang&gt; в соответствие с локалью в URL.</em></div>
-      </td>
-      <td><code>seo.json → findings, где rule=&quot;lang-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>SEO</td>
-      <td>
-        <strong>H1 не единственный — 24</strong>
-        <div class="why">Правило «h1», затронуто страниц: 24. Где именно:
-https://theunum.io/en/news/topic/mayning
-https://theunum.io/ru/news/topic/uk
-https://theunum.io/ru/news/topic/huawei
-https://theunum.io/ar/charts
-https://theunum.io/en/charts
-…и ещё 19</div>
+        <strong>H1 не единственный — 49</strong>
+        <div class="why">Правило «h1», затронуто страниц: 49. Где именно:
+https://theunum.io/ar/quotes/rgbitr
+https://theunum.io/en/quotes/akaia
+https://theunum.io/es/quotes/akaia
+https://theunum.io/kk/quotes/akaia
+https://theunum.io/ko/quotes/imoex
+…и ещё 44</div>
         <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -194,14 +152,30 @@ https://theunum.io/en/charts
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>hreflang без взаимности — 17</strong>
-        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 17. Где именно:
-https://theunum.io/en/coin/bnb
-https://theunum.io
-https://theunum.io/ru/coin/bnb
-https://theunum.io/en/coin/cardano
-https://theunum.io/ru/coin/cardano
-…и ещё 12</div>
+        <strong>hreflang только на себя — 45</strong>
+        <div class="why">Правило «hreflang-self-only», затронуто страниц: 45. Где именно:
+https://theunum.io/en/stock/near-2
+https://theunum.io/kk/currency/hrk-awg
+https://theunum.io/kk/currency/bif-mga
+https://theunum.io/ru/commodity/silver
+https://theunum.io/zh/currency/jep-hkd
+…и ещё 40</div>
+        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен. Добавить hreflang-ссылки на остальные языковые версии, не только на саму страницу.</em></div>
+      </td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-self-only&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>hreflang без взаимности — 359</strong>
+        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 359. Где именно:
+https://theunum.io/ar/analysis/fondovyy-rynok
+https://theunum.io/ar/analysis/fondovyy-rynok
+https://theunum.io/ar/commodity/silver
+https://theunum.io/ar/coin/xrp
+https://theunum.io/ar/coin/xrp
+…и ещё 354</div>
         <div class="why"><em>Односторонние ссылки поисковик игнорирует целиком. Добавить обратную hreflang-ссылку на странице-цели.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;hreflang-not-reciprocal&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -210,14 +184,14 @@ https://theunum.io/ru/coin/cardano
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Дубли title — 27</strong>
-        <div class="why">Правило «duplicate-title», затронуто страниц: 27. Где именно:
-https://theunum.io/en/coin/bnb
+        <strong>Дубли title — 25</strong>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 25. Где именно:
+https://theunum.io/ar/ratings/brokers/axi
+https://theunum.io/ar/commodity/silver
+https://theunum.io/ar/coin/xrp
 https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/
-https://theunum.io/ar/news
-…и ещё 22</div>
+https://theunum.io/ar/stock/gold-2
+…и ещё 20</div>
         <div class="why"><em>Страницы конкурируют друг с другом в выдаче. Прописать уникальный &lt;title&gt; для каждой из перечисленных страниц.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;duplicate-title&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -236,41 +210,41 @@ https://theunum.io/ar/news
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya</div>
+        <strong>a11y: /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya без нарушений уровня A и AA&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: /ar/tools/converter без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /ar/tools/converter</div>
+        <strong>a11y: /ar/ratings/brokers/axi без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /ar/ratings/brokers/axi</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: /ar/tools/converter без нарушений уровня A и AA&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: /ar/ratings/brokers/axi без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: /en/coin/bnb без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /en/coin/bnb</div>
+        <strong>a11y: /ar/coin/xrp без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /ar/coin/xrp</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: /en/coin/bnb без нарушений уровня A и AA&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: /ar/coin/xrp без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: /ar/charts без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /ar/charts</div>
+        <strong>a11y: /ar/commodity/silver без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /ar/commodity/silver</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: /ar/charts без нарушений уровня A и AA&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: /ar/commodity/silver без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -286,41 +260,21 @@ https://theunum.io/ar/news
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>смоук: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya</div>
+        <strong>смоук: /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;смоук: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya открывается без ошибок&quot;</code></td>
+      <td><code>npx playwright test -g &quot;смоук: /ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr открывается без ошибок&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>смоук: /ar/tools/converter открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /ar/tools/converter</div>
+        <strong>смоук: /ar/coin/xrp открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /ar/coin/xrp</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;смоук: /ar/tools/converter открывается без ошибок&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>смоук: /en/coin/bnb открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /en/coin/bnb</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;смоук: /en/coin/bnb открывается без ошибок&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>смоук: /ar/charts открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /ar/charts</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;смоук: /ar/charts открывается без ошибок&quot;</code></td>
+      <td><code>npx playwright test -g &quot;смоук: /ar/coin/xrp открывается без ошибок&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -376,51 +330,21 @@ https://theunum.io/ar/news
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>конвертер считает так же, как независимый эталон</strong>
-        <div class="why">Error: ошибки консоли на конвертере</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;конвертер считает так же, как независимый эталон&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>i18n: /es отдаёт свою локаль, а не подменяет её на en</strong>
-        <div class="why">Error: /es заявлена в sitemap, но уводит на /en</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;i18n: /es отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>i18n: /kk отдаёт свою локаль, а не подменяет её на en</strong>
-        <div class="why">Error: /kk заявлена в sitemap, но уводит на /en</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;i18n: /kk отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>i18n: /ar отдаёт свою локаль, а не подменяет её на en</strong>
-        <div class="why">Error: /ar заявлена в sitemap, но уводит на /en</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;i18n: /ar отдаёт свою локаль, а не подменяет её на en&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
         <strong>hreflang связывает локали взаимно</strong>
         <div class="why">Error: нет hreflang для «ru»</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
       <td><code>npx playwright test -g &quot;hreflang связывает локали взаимно&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>на английской локали нет русских подписей и русского формата чисел</strong>
+        <div class="why">Error: на /en не должно быть кириллических слов</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;на английской локали нет русских подписей и русского формата чисел&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -441,26 +365,6 @@ https://theunum.io/ar/news
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
       <td><code>npx playwright test -g &quot;котировки: /en/quotes/stocks показывает данные&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>котировки: /en/quotes/indices показывает данные</strong>
-        <div class="why">Error: ошибки консоли на /en/quotes/indices</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;котировки: /en/quotes/indices показывает данные&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>котировки: /en/quotes/currencies показывает данные</strong>
-        <div class="why">Error: ошибки консоли на /en/quotes/currencies</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;котировки: /en/quotes/currencies показывает данные&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -523,33 +427,37 @@ https://theunum.io/ar/news
       <td><code>npx playwright test -g &quot;смоук: /ar открывается без ошибок&quot;</code></td>
     </tr>
     <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>SEO</td>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
       <td>
-        <strong>canonical на другой URL — 67</strong>
-        <div class="why">Правило «canonical-mismatch», затронуто страниц: 67. Где именно:
-https://theunum.io/en/coin/bnb
-https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/
-https://theunum.io/es/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-…и ещё 62</div>
-        <div class="why"><em>Проверить, намеренно ли. Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.</em></div>
+        <strong>смоук: /zh открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /zh</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>seo.json → findings, где rule=&quot;canonical-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+      <td><code>npx playwright test -g &quot;смоук: /zh открывается без ошибок&quot;</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td>Тесты</td>
+      <td>
+        <strong>смоук: /ko открывается без ошибок</strong>
+        <div class="why">Error: ошибки консоли на /ko</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+      </td>
+      <td><code>npx playwright test -g &quot;смоук: /ko открывается без ошибок&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>x-default не на ту локаль — 31</strong>
-        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 31. Где именно:
-https://theunum.io/en/coin/bnb
-https://theunum.io/ru/coin/bnb
-https://theunum.io/ru/news/topic/uk
-https://theunum.io/ru/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov
-https://theunum.io/en/coin/cardano
-…и ещё 26</div>
+        <strong>x-default не на ту локаль — 444</strong>
+        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 444. Где именно:
+https://theunum.io/ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr
+https://theunum.io/ar/ratings/brokers/axi
+https://theunum.io/ar/analysis/fondovyy-rynok
+https://theunum.io/ar/currency/djf-kyd
+https://theunum.io/ar/coin/xrp
+…и ещё 439</div>
         <div class="why"><em>Пользователь без совпадения языка попадёт не туда. Указать x-default на страницу локали по умолчанию.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;hreflang-xdefault&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -558,30 +466,14 @@ https://theunum.io/en/coin/cardano
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Нет og:image — 87</strong>
-        <div class="why">Правило «no-og-image», затронуто страниц: 87. Где именно:
-https://theunum.io/en/coin/bnb
-https://theunum.io/ar/tools/converter
+        <strong>Картинки без alt — 271</strong>
+        <div class="why">Правило «img-no-alt», затронуто страниц: 271. Где именно:
+https://theunum.io/ar/analysis/read/ma-althy-syhdth-llbytkwyn-awaml-alnmw-almkhatr-wthlathh-synarywhat-llashhr
+https://theunum.io/ar/ratings/brokers/axi
 https://theunum.io/
-https://theunum.io/en/tools/converter
-https://theunum.io/en/news/topic/mayning
-…и ещё 82</div>
-        <div class="why"><em>Ссылка в соцсетях без картинки. Добавить &lt;meta property=&quot;og:image&quot; content=&quot;...&quot;&gt;.</em></div>
-      </td>
-      <td><code>seo.json → findings, где rule=&quot;no-og-image&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>SEO</td>
-      <td>
-        <strong>Картинки без alt — 27</strong>
-        <div class="why">Правило «img-no-alt», затронуто страниц: 27. Где именно:
-https://theunum.io/
-https://theunum.io/ar/news
-https://theunum.io/en/news
-https://theunum.io/es/news
-https://theunum.io/kk/news
-…и ещё 22</div>
+https://theunum.io/ar/currency/djf-kyd
+https://theunum.io/ar/coin/xrp
+…и ещё 266</div>
         <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам. Добавить атрибут alt к &lt;img&gt; — в шаблоне, если картинки генерируются им, иначе вручную по страницам.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;img-no-alt&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -590,10 +482,30 @@ https://theunum.io/kk/news
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Длинный description — 2</strong>
-        <div class="why">Правило «description-long», затронуто страниц: 2. Где именно:
-https://theunum.io/en/news/topic/volatility
-https://theunum.io/en/news/topic/bag</div>
+        <strong>canonical на другой URL — 164</strong>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 164. Где именно:
+https://theunum.io/
+https://theunum.io/ar/coin/xrp
+https://theunum.io/ar/currency-pairs/a-jpy
+https://theunum.io/ar/quotes/rgbitr
+https://theunum.io/ar/stock/gold-2
+…и ещё 159</div>
+        <div class="why"><em>Проверить, намеренно ли. Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.</em></div>
+      </td>
+      <td><code>seo.json → findings, где rule=&quot;canonical-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Длинный description — 31</strong>
+        <div class="why">Правило «description-long», затронуто страниц: 31. Где именно:
+https://theunum.io/ar/quotes/rgbitr
+https://theunum.io/en/quotes/akaia
+https://theunum.io/es/quotes/akaia
+https://theunum.io/kk/quotes/akaia
+https://theunum.io/ru/quotes/akaia
+…и ещё 26</div>
         <div class="why"><em>Обрежется в выдаче. Сократить description примерно до 155–160 символов.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;description-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -602,17 +514,130 @@ https://theunum.io/en/news/topic/bag</div>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Дубли description — 18</strong>
-        <div class="why">Правило «duplicate-description», затронуто страниц: 18. Где именно:
+        <strong>Длинный title — 3</strong>
+        <div class="why">Правило «title-long», затронуто страниц: 3. Где именно:
+https://theunum.io/ru/news/read/pump-stalkivaetsya-s-dlinnymi-likvidatsiyami-na-83-mln-posle-padeniya-tseny
+https://theunum.io/ru/news/read/openpayd-planiruet-vykhod-na-nasdaq
+https://theunum.io/ru/analysis/read/novyy-altsezon-uzhe-nachalsya-ili-rynok-slomal-starye-pravila-igry</div>
+        <div class="why"><em>Обрежется в выдаче. Сократить &lt;title&gt; примерно до 60 символов.</em></div>
+      </td>
+      <td><code>seo.json → findings, где rule=&quot;title-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>SEO</td>
+      <td>
+        <strong>Дубли description — 13</strong>
+        <div class="why">Правило «duplicate-description», затронуто страниц: 13. Где именно:
+https://theunum.io/ar/commodity/silver
 https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/
-https://theunum.io/ar/news
-https://theunum.io/ar/news/read/nvidia-poluchila-rekordnye-962-mlrd-dohoda-po-itogam-vtorogo-kvartala-2026
-…и ещё 13</div>
+https://theunum.io/ar/quotes/rgbitr
+https://theunum.io/es/news/topic/tesla
+https://theunum.io/ko/quotes/imoex
+…и ещё 8</div>
         <div class="why"><em>Сниппеты одинаковые. Прописать уникальный description для каждой из перечисленных страниц.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;duplicate-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://ca.investing.com/crypto/bitcoin/btc-usd-historical-data?cid=1129220&amp;utm_source=chatgpt.com</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tryapollo.ai/</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tryapollo.ai/whitepaper</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://api0xclaude.love/</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://justacompany.app/</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://docs.midnight.network/</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://midnight.network/whitepaper</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://beincrypto.com/altcoin-season-analysis-bitcoin-dominance</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://beincrypto.com/altcoin-season-analysis-bitcoin-dominance/?utm_source=chatgpt.com</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.shieldos.xyz/</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
   </table></div>
 
@@ -620,13 +645,15 @@ https://theunum.io/ar/news/read/nvidia-poluchila-rekordnye-962-mlrd-dohoda-po-it
   <h2>Lighthouse</h2>
   <div class="scroll"><table>
     <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
-    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">36</span></td><td><span class="lhbar badge ok">94</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">92</span></td>
-        <td>11.8 s</td><td>0</td><td>540 ms</td></tr><tr><td><code>/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>11.3 s</td><td>0.068</td><td>420 ms</td></tr><tr><td><code>/en/tools/converter</code></td><td><span class="lhbar badge p0">37</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>12.4 s</td><td>0.019</td><td>480 ms</td></tr><tr><td><code>/en/charts</code></td><td><span class="lhbar badge p1">51</span></td><td><span class="lhbar badge ok">94</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>25.2 s</td><td>0.03</td><td>170 ms</td></tr><tr><td><code>/en/ratings/brokers/etoro</code></td><td><span class="lhbar badge p0">33</span></td><td><span class="lhbar badge ok">93</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>10.7 s</td><td>0</td><td>1,760 ms</td></tr><tr><td><code>/en/quotes</code></td><td><span class="lhbar badge p0">48</span></td><td><span class="lhbar badge ok">94</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>26.2 s</td><td>0.001</td><td>220 ms</td></tr>
+    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">35</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">74</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>15.6 s</td><td>0.006</td><td>490 ms</td></tr><tr><td><code>/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov</code></td><td><span class="lhbar badge p0">39</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>12.6 s</td><td>0</td><td>440 ms</td></tr><tr><td><code>/en/tools/converter</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>11.7 s</td><td>0.018</td><td>370 ms</td></tr><tr><td><code>/en/charts</code></td><td><span class="lhbar badge p0">30</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge p1">74</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>18.1 s</td><td>0.016</td><td>690 ms</td></tr><tr><td><code>/en/ratings/brokers/etoro</code></td><td><span class="lhbar badge p0">45</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>10.5 s</td><td>0</td><td>380 ms</td></tr><tr><td><code>/en/quotes</code></td><td><span class="lhbar badge p0">28</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge p1">74</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>18.8 s</td><td>0</td><td>790 ms</td></tr><tr><td><code>/en/currency/usd-eur</code></td><td><span class="lhbar badge p0">32</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>12.3 s</td><td>0.123</td><td>510 ms</td></tr><tr><td><code>/en/analysis/investitsii</code></td><td><span class="lhbar badge p0">43</span></td><td><span class="lhbar badge p1">89</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>11.5 s</td><td>0.06</td><td>340 ms</td></tr>
   </table></div>
 
   
@@ -655,6 +682,8 @@ https://theunum.io/ar/news/read/nvidia-poluchila-rekordnye-962-mlrd-dohoda-po-it
     
     <a href="audit.html"><div class="t">Отчёт с приоритетами</div><div class="d">AUDIT.md — находки P0/P1/P2, как воспроизвести, оценки</div>
       <div class="path"><code>audit.html</code></div></a>
+    <a href="tasks.html"><div class="t">Задачи для разработчика</div><div class="d">TASKS.md — пошаговый план исправлений с критериями готовности</div>
+      <div class="path"><code>tasks.html</code></div></a>
     <a href="audit.xlsx"><div class="t">Сводная таблица</div><div class="d">находки, страницы, DNS, Lighthouse, покрытие</div>
       <div class="path"><code>audit.xlsx</code></div></a>
     <a href="playwright/index.html"><div class="t">Отчёт Playwright</div><div class="d">каждый тест, трейсы, скриншоты и видео падений</div>
@@ -671,9 +700,9 @@ https://theunum.io/ar/news/read/nvidia-poluchila-rekordnye-962-mlrd-dohoda-po-it
 
   
   <details>
-    <summary>Отчёты Lighthouse по страницам (6)</summary>
+    <summary>Отчёты Lighthouse по страницам (8)</summary>
     <ul class="plain">
-      <li><a href="lighthouse/en_charts.html">en_charts</a></li><li><a href="lighthouse/en_coin_bnb.html">en_coin_bnb</a></li><li><a href="lighthouse/en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov.html">en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov</a></li><li><a href="lighthouse/en_quotes.html">en_quotes</a></li><li><a href="lighthouse/en_ratings_brokers_etoro.html">en_ratings_brokers_etoro</a></li><li><a href="lighthouse/en_tools_converter.html">en_tools_converter</a></li>
+      <li><a href="lighthouse/en_analysis_investitsii.html">en_analysis_investitsii</a></li><li><a href="lighthouse/en_charts.html">en_charts</a></li><li><a href="lighthouse/en_coin_bnb.html">en_coin_bnb</a></li><li><a href="lighthouse/en_currency_usd_eur.html">en_currency_usd_eur</a></li><li><a href="lighthouse/en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov.html">en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov</a></li><li><a href="lighthouse/en_quotes.html">en_quotes</a></li><li><a href="lighthouse/en_ratings_brokers_etoro.html">en_ratings_brokers_etoro</a></li><li><a href="lighthouse/en_tools_converter.html">en_tools_converter</a></li>
     </ul>
   </details>
 
@@ -682,7 +711,7 @@ https://theunum.io/ar/news/read/nvidia-poluchila-rekordnye-962-mlrd-dohoda-po-it
     <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
     <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
     <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
-    <li>Обойдено 200 страниц из 6126 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Обойдено 500 страниц из 253891 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 

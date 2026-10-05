@@ -1,0 +1,810 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: sites/theunum-io/smoke.spec.ts >> смоук: /ru открывается без ошибок
+- Location: tests/sites/theunum-io/smoke.spec.ts:9:3
+
+# Error details
+
+```
+Error: ошибки консоли на /ru
+
+expect(received).toEqual(expected) // deep equality
+
+- Expected  - 1
++ Received  + 3
+
+- Array []
++ Array [
++   "pageerror: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings.",
++ ]
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - dialog [ref=e2]:
+    - generic [ref=e4]:
+      - paragraph [ref=e6]:
+        - text: Мы используем файлы cookie для аналитики и персонализации рекламы. Вы можете принять или отклонить необязательные cookie. Подробности — в нашей
+        - link "Политике использования cookie" [ref=e7] [cursor=pointer]:
+          - /url: /ru/cookie-policy
+      - generic [ref=e8]:
+        - button "Принять" [ref=e9] [cursor=pointer]
+        - button "Отклонить" [ref=e10] [cursor=pointer]
+  - generic [ref=e11]:
+    - banner [ref=e12]:
+      - generic [ref=e14]:
+        - link "UNUM" [ref=e15] [cursor=pointer]:
+          - /url: /ru
+          - img "UNUM" [ref=e16]
+        - navigation "Main" [ref=e19]:
+          - list [ref=e20]:
+            - listitem [ref=e21]:
+              - link "Новости" [ref=e22] [cursor=pointer]:
+                - /url: /ru/news
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/crypto
+                      - text: Криптовалюта
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/economics
+                      - text: Экономика
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/finance
+                      - text: Финансы
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/world
+                      - text: Мир
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/technology
+                      - text: Технологии
+                  - listitem:
+                    - link:
+                      - /url: /ru/news/ai
+                      - text: ИИ
+            - listitem [ref=e23]:
+              - link "Котировки" [ref=e24] [cursor=pointer]:
+                - /url: /ru/quotes
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /ru/quotes/crypto
+                      - text: Криптовалюта
+                  - listitem:
+                    - link:
+                      - /url: /ru/quotes/stocks
+                      - text: Акции
+                  - listitem:
+                    - link:
+                      - /url: /ru/quotes/indices
+                      - text: Индексы
+                  - listitem:
+                    - link:
+                      - /url: /ru/quotes/currencies
+                      - text: Валюты
+            - listitem [ref=e25]:
+              - link "Графики" [ref=e26] [cursor=pointer]:
+                - /url: /ru/charts
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /ru/charts/crypto
+                      - text: Криптовалюта
+                  - listitem:
+                    - link:
+                      - /url: /ru/charts/stocks
+                      - text: Акции
+                  - listitem:
+                    - link:
+                      - /url: /ru/charts/indices
+                      - text: Индексы
+                  - listitem:
+                    - link:
+                      - /url: /ru/charts/currencies
+                      - text: Валюты
+            - listitem [ref=e27]:
+              - link "Инструменты" [ref=e28] [cursor=pointer]:
+                - /url: /ru/tools
+              - generic:
+                - list:
+                  - listitem:
+                    - link:
+                      - /url: /ru/tools/economic-calendar
+                      - text: Экономический календарь
+                  - listitem:
+                    - link:
+                      - /url: /ru/tools/converter
+                      - text: Конвертер криптовалют
+                  - listitem:
+                    - link:
+                      - /url: /ru/tools/fiat-rates
+                      - text: Конвертер валют
+            - listitem [ref=e29]:
+              - link "Рейтинг брокеров" [ref=e30] [cursor=pointer]:
+                - /url: /ru/ratings/brokers
+        - generic [ref=e31]:
+          - button "Поиск" [ref=e32] [cursor=pointer]
+          - generic [ref=e36]:
+            - button "Переключить на светлую тему" [ref=e37] [cursor=pointer]
+            - button "Русский" [ref=e48] [cursor=pointer]:
+              - img "Русский" [ref=e49]
+          - link "Войти" [ref=e51] [cursor=pointer]:
+            - /url: /ru/login
+    - link "Axi · Сквозной — фон контента (skin) · 16 кат. dark" [ref=e52] [cursor=pointer]:
+      - /url: https://go.theunum.io/tpgltbyy
+      - img "Axi · Сквозной — фон контента (skin) · 16 кат. dark" [ref=e54]
+    - main:
+      - generic [ref=e57]:
+        - heading "UNUM" [level=1] [ref=e58]
+        - generic [ref=e61]:
+          - article [ref=e62]:
+            - link [ref=e63] [cursor=pointer]:
+              - /url: /ru/news/read/pump-stalkivaetsya-s-dlinnymi-likvidatsiyami-na-83-mln-posle-padeniya-tseny
+            - generic:
+              - generic:
+                - link "Криптовалюта" [ref=e64] [cursor=pointer]:
+                  - /url: /ru/news/crypto
+                - time: 4 часа назад
+              - generic:
+                - link "PUMP сталкивается с длинными ликвидациями на $8,3 млн после падения цены" [ref=e65] [cursor=pointer]:
+                  - /url: /ru/news/read/pump-stalkivaetsya-s-dlinnymi-likvidatsiyami-na-83-mln-posle-padeniya-tseny
+                - paragraph: Токен PUMP на Pump.fun наблюдает значительное падение, приведшее к ликвидациям на сумму $8,3 миллиона.
+              - generic [ref=e66]:
+                - link "Токены" [ref=e67] [cursor=pointer]:
+                  - /url: /ru/news/topic/token
+                - link "PUMP" [ref=e68] [cursor=pointer]:
+                  - /url: /ru/news/topic/pumpfun
+                - link "Крипто-рынок" [ref=e69] [cursor=pointer]:
+                  - /url: /ru/news/topic/crypto-market
+          - generic [ref=e70]:
+            - article [ref=e71]:
+              - link [ref=e72] [cursor=pointer]:
+                - /url: /ru/news/read/tsena-immutable-vyrosla-na-13percent-na-fone-rosta-torgovogo-obema-na-105percent
+              - generic:
+                - generic:
+                  - link "Финансы" [ref=e73] [cursor=pointer]:
+                    - /url: /ru/news/finance
+                  - time: 4 часа назад
+                - link "Цена Immutable выросла на 13% на фоне роста торгового объема на 105%" [ref=e74] [cursor=pointer]:
+                  - /url: /ru/news/read/tsena-immutable-vyrosla-na-13percent-na-fone-rosta-torgovogo-obema-na-105percent
+                - generic [ref=e75]:
+                  - link "Immutable" [ref=e76] [cursor=pointer]:
+                    - /url: /ru/news/topic/immutable
+                  - link "IMX" [ref=e77] [cursor=pointer]:
+                    - /url: /ru/news/topic/imx
+                  - link "Спотовый Рынок" [ref=e78] [cursor=pointer]:
+                    - /url: /ru/news/topic/spot-market
+            - article [ref=e79]:
+              - link [ref=e80] [cursor=pointer]:
+                - /url: /ru/news/read/investory-vyvodyat-milliardy-iz-fonda-blackrock-kak-v-2008-godu
+              - generic:
+                - generic:
+                  - link "Финансы" [ref=e81] [cursor=pointer]:
+                    - /url: /ru/news/finance
+                  - time: 4 часа назад
+                - link "Инвесторы выводят миллиарды из фонда BlackRock, как в 2008 году" [ref=e82] [cursor=pointer]:
+                  - /url: /ru/news/read/investory-vyvodyat-milliardy-iz-fonda-blackrock-kak-v-2008-godu
+                - generic [ref=e83]:
+                  - link "ETF" [ref=e84] [cursor=pointer]:
+                    - /url: /ru/news/topic/etf
+                  - link "Доходность" [ref=e85] [cursor=pointer]:
+                    - /url: /ru/news/topic/yield
+                  - link "Фонды" [ref=e86] [cursor=pointer]:
+                    - /url: /ru/news/topic/funds
+            - article [ref=e87]:
+              - link [ref=e88] [cursor=pointer]:
+                - /url: /ru/news/read/openpayd-planiruet-vykhod-na-nasdaq
+              - generic:
+                - generic:
+                  - link "Финансы" [ref=e89] [cursor=pointer]:
+                    - /url: /ru/news/finance
+                  - time: 4 часа назад
+                - link "OpenPayd планирует листинг на Nasdaq к концу года для выхода на рынок США" [ref=e90] [cursor=pointer]:
+                  - /url: /ru/news/read/openpayd-planiruet-vykhod-na-nasdaq
+                - generic [ref=e91]:
+                  - link "Nasdaq" [ref=e92] [cursor=pointer]:
+                    - /url: /ru/news/topic/nasdaq
+                  - link "Финансовая экспансия" [ref=e93] [cursor=pointer]:
+                    - /url: /ru/news/topic/financial-expansion
+                  - link "OpenPayd" [ref=e94] [cursor=pointer]:
+                    - /url: /ru/news/topic/openpayd
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - generic [ref=e97]:
+              - generic [ref=e98]:
+                - heading "Рынки сейчас" [level=2] [ref=e99]
+                - paragraph [ref=e100]: Актуальные цены крипты, валют, акций и индексов.
+              - tablist "Рынки сейчас" [ref=e101]:
+                - tab "Крипто" [selected] [ref=e102] [cursor=pointer]
+                - tab "Валюты" [ref=e103] [cursor=pointer]
+                - tab "Акции" [ref=e104] [cursor=pointer]
+                - tab "Индексы" [ref=e105] [cursor=pointer]
+                - tab "Сырье" [ref=e106] [cursor=pointer]
+            - generic [ref=e107]:
+              - generic [ref=e108]:
+                - link "Bitcoin / BTC +0,33 % 85 643,00" [ref=e109] [cursor=pointer]:
+                  - /url: /ru/coin/bitcoin
+                  - generic [ref=e110]:
+                    - generic [ref=e111]: Bitcoin / BTC
+                    - generic [ref=e112]: +0,33 %
+                  - generic [ref=e113]: 85 643,00
+                - link "Торговать на Axi" [ref=e119] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+              - generic [ref=e120]:
+                - link "Ethereum / ETH +0,29 % 2 709,00" [ref=e121] [cursor=pointer]:
+                  - /url: /ru/coin/ethereum
+                  - generic [ref=e122]:
+                    - generic [ref=e123]: Ethereum / ETH
+                    - generic [ref=e124]: +0,29 %
+                  - generic [ref=e125]: 2 709,00
+                - link "Торговать на Axi" [ref=e131] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+              - generic [ref=e132]:
+                - link "Tether / USDT +0,01 % 1,00" [ref=e133] [cursor=pointer]:
+                  - /url: /ru/coin/tether
+                  - generic [ref=e134]:
+                    - generic [ref=e135]: Tether / USDT
+                    - generic [ref=e136]: +0,01 %
+                  - generic [ref=e137]: 1,00
+                - link "Торговать на Axi" [ref=e143] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+              - generic [ref=e144]:
+                - link "Solana / SOL -1,19 % 120,12" [ref=e145] [cursor=pointer]:
+                  - /url: /ru/coin/solana
+                  - generic [ref=e146]:
+                    - generic [ref=e147]: Solana / SOL
+                    - generic [ref=e148]: "-1,19 %"
+                  - generic [ref=e149]: 120,12
+                - link "Торговать на Axi" [ref=e155] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+              - generic [ref=e156]:
+                - link "BNB / BNB -0,21 % 787,11" [ref=e157] [cursor=pointer]:
+                  - /url: /ru/coin/binancecoin
+                  - generic [ref=e158]:
+                    - generic [ref=e159]: BNB / BNB
+                    - generic [ref=e160]: "-0,21 %"
+                  - generic [ref=e161]: 787,11
+                - link "Торговать на Axi" [ref=e167] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+              - generic [ref=e168]:
+                - link "TRON / TRX +0,42 % 0,3367" [ref=e169] [cursor=pointer]:
+                  - /url: /ru/coin/tron
+                  - generic [ref=e170]:
+                    - generic [ref=e171]: TRON / TRX
+                    - generic [ref=e172]: +0,42 %
+                  - generic [ref=e173]: 0,3367
+                - link "Торговать на Axi" [ref=e179] [cursor=pointer]:
+                  - /url: https://go.theunum.io/tpgltbyy
+            - alert [ref=e180]:
+              - paragraph [ref=e186]:
+                - text: "Кнопки «Trade on Axi» являются партнёрскими ссылками. UNUM получает вознаграждение, если вы открываете счёт или совершаете торговые операции через Axi по нашей ссылке. Котировки отображаются только в информационных целях и не являются офертой на покупку или продажу. Все инструменты на данной странице — криптовалюты, акции, индексы, товары — торгуются через Axi в форме CFD (контрактов на разницу цен). Вы не приобретаете реальные активы — вы спекулируете на движении цены. Торговля CFD — это не то же самое, что покупка акции, криптовалюты или доли в индексе. 72,4% счетов розничных инвесторов теряют деньги при торговле CFD с Axi. Вам следует оценить, понимаете ли вы принцип работы CFD и можете ли позволить себе высокий риск потери средств. Не является финансовой консультацией. Подробнее:"
+                - link "Политика рекламы и партнёрства" [ref=e187] [cursor=pointer]:
+                  - /url: /ru/public-offer
+                - text: ·
+                - link "Отказ от ответственности" [ref=e188] [cursor=pointer]:
+                  - /url: /ru/disclaimer
+          - generic [ref=e189]:
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - heading "Аналитика" [level=2] [ref=e192]
+                - paragraph [ref=e193]: Разборы рынков, прогнозы и экспертные материалы редакции.
+              - link "Вся аналитика" [ref=e194] [cursor=pointer]:
+                - /url: /ru/analysis
+            - generic [ref=e198]:
+              - generic [ref=e199]:
+                - 'link "ФРС, ЕЦБ и OPEC+: что будет определять движение рынков 5–11 октября" [ref=e200] [cursor=pointer]':
+                  - /url: /ru/analysis/read/frs-etsb-i-opec-chto-budet-opredelyat-dvizhenie-rynkov-5-11-oktyabrya
+                  - 'img "ФРС, ЕЦБ и OPEC+: что будет определять движение рынков 5–11 октября" [ref=e202]'
+                - generic [ref=e203]:
+                  - generic [ref=e204]:
+                    - link "Тренды рынков" [ref=e205] [cursor=pointer]:
+                      - /url: /ru/analysis/trendy-rynkov
+                    - generic [ref=e208]: 16 часов назад
+                    - button "добавить в избранное" [ref=e210] [cursor=pointer]
+                  - 'link "ФРС, ЕЦБ и OPEC+: что будет определять движение рынков 5–11 октября" [ref=e213] [cursor=pointer]':
+                    - /url: /ru/analysis/read/frs-etsb-i-opec-chto-budet-opredelyat-dvizhenie-rynkov-5-11-oktyabrya
+                  - generic [ref=e214]: Ксения Пивнева
+              - generic [ref=e218]:
+                - link "Когда традиционные финансовые рынки будут готовы к торговле 24/7" [ref=e219] [cursor=pointer]:
+                  - /url: /ru/analysis/read/kogda-traditsionnye-finansovye-rynki-budut-gotovy-k-torgovle-24-7
+                  - img "Когда традиционные финансовые рынки будут готовы к торговле 24/7" [ref=e221]
+                - generic [ref=e222]:
+                  - generic [ref=e223]:
+                    - link "Тренды рынков" [ref=e224] [cursor=pointer]:
+                      - /url: /ru/analysis/trendy-rynkov
+                    - generic [ref=e227]: 01.10.2026
+                    - button "добавить в избранное" [ref=e229] [cursor=pointer]
+                  - link "Когда традиционные финансовые рынки будут готовы к торговле 24/7" [ref=e232] [cursor=pointer]:
+                    - /url: /ru/analysis/read/kogda-traditsionnye-finansovye-rynki-budut-gotovy-k-torgovle-24-7
+                  - generic [ref=e233]: Ксения Пивнева
+              - generic [ref=e237]:
+                - link "Как поведет себя цена на серебро после повышения ставки ФРС" [ref=e238] [cursor=pointer]:
+                  - /url: /ru/analysis/read/kak-povedet-sebya-tsena-na-serebro-posle-povysheniya-stavki-frs
+                  - img "Как поведет себя цена на серебро после повышения ставки ФРС" [ref=e240]
+                - generic [ref=e241]:
+                  - generic [ref=e242]:
+                    - link "Товарный рынок" [ref=e243] [cursor=pointer]:
+                      - /url: /ru/analysis/tovarnyy-rynok
+                    - generic [ref=e246]: 01.10.2026
+                    - button "добавить в избранное" [ref=e248] [cursor=pointer]
+                  - link "Как поведет себя цена на серебро после повышения ставки ФРС" [ref=e251] [cursor=pointer]:
+                    - /url: /ru/analysis/read/kak-povedet-sebya-tsena-na-serebro-posle-povysheniya-stavki-frs
+                  - generic [ref=e252]: Ксения Пивнева
+              - generic [ref=e256]:
+                - 'link "Что будет с биткоином: факторы роста, риски и три сценария на ближайшие месяцы" [ref=e257] [cursor=pointer]':
+                  - /url: /ru/analysis/read/chto-budet-s-bitkoinom-faktory-rosta-riski-i-tri-stsenariya-na-blizhayshie-ru
+                  - 'img "Что будет с биткоином: факторы роста, риски и три сценария на ближайшие месяцы" [ref=e259]'
+                - generic [ref=e260]:
+                  - generic [ref=e261]:
+                    - link "Криптовалютный рынок" [ref=e262] [cursor=pointer]:
+                      - /url: /ru/analysis/kriptovalyutnyy-rynok
+                    - generic [ref=e265]: 01.10.2026
+                    - button "добавить в избранное" [ref=e267] [cursor=pointer]
+                  - 'link "Что будет с биткоином: факторы роста, риски и три сценария на ближайшие месяцы" [ref=e270] [cursor=pointer]':
+                    - /url: /ru/analysis/read/chto-budet-s-bitkoinom-faktory-rosta-riski-i-tri-stsenariya-na-blizhayshie-ru
+                  - generic [ref=e271]: Ксения Пивнева
+              - generic [ref=e275]:
+                - link "Новый альтсезон уже начался или рынок сломал старые правила игры?" [ref=e276] [cursor=pointer]:
+                  - /url: /ru/analysis/read/novyy-altsezon-uzhe-nachalsya-ili-rynok-slomal-starye-pravila-igry
+                  - img "Новый альтсезон уже начался или рынок сломал старые правила игры?" [ref=e278]
+                - generic [ref=e279]:
+                  - generic [ref=e280]:
+                    - link "Криптовалютный рынок" [ref=e281] [cursor=pointer]:
+                      - /url: /ru/analysis/kriptovalyutnyy-rynok
+                    - generic [ref=e284]: 30.09.2026
+                    - button "добавить в избранное" [ref=e286] [cursor=pointer]
+                  - link "Новый альтсезон уже начался или рынок сломал старые правила игры?" [ref=e289] [cursor=pointer]:
+                    - /url: /ru/analysis/read/novyy-altsezon-uzhe-nachalsya-ili-rynok-slomal-starye-pravila-igry
+                  - generic [ref=e290]: Ксения Пивнева
+              - generic [ref=e294]:
+                - 'link "Почему меняется курс биткоина: как читать новости и понимать реакцию рынка" [ref=e295] [cursor=pointer]':
+                  - /url: /ru/analysis/read/pochemu-menyaetsya-kurs-bitkoina-kak-chitat-novosti-i-ponimat-reaktsiyu-rynka-2
+                  - 'img "Почему меняется курс биткоина: как читать новости и понимать реакцию рынка" [ref=e297]'
+                - generic [ref=e298]:
+                  - generic [ref=e299]:
+                    - link "Криптовалютный рынок" [ref=e300] [cursor=pointer]:
+                      - /url: /ru/analysis/kriptovalyutnyy-rynok
+                    - generic [ref=e303]: 29.09.2026
+                    - button "добавить в избранное" [ref=e305] [cursor=pointer]
+                  - 'link "Почему меняется курс биткоина: как читать новости и понимать реакцию рынка" [ref=e308] [cursor=pointer]':
+                    - /url: /ru/analysis/read/pochemu-menyaetsya-kurs-bitkoina-kak-chitat-novosti-i-ponimat-reaktsiyu-rynka-2
+                  - generic [ref=e309]: Ксения Пивнева
+          - generic [ref=e314]:
+            - generic [ref=e315]:
+              - heading "Экономический календарь" [level=2] [ref=e316]
+              - link "Весь календарь" [ref=e317] [cursor=pointer]:
+                - /url: /ru/tools/economic-calendar
+            - table [ref=e324]:
+              - rowgroup [ref=e325]:
+                - row [ref=e326]:
+                  - columnheader "понедельник, 5 октября 2026 г." [ref=e327]
+                  - columnheader "Важность" [ref=e328]
+                  - columnheader "Факт" [ref=e329]
+                  - columnheader "Прогноз" [ref=e330]
+                  - columnheader "Предыдущее" [ref=e331]
+                  - columnheader "Изменение" [ref=e332]
+                - row [ref=e333]:
+                  - cell "15:00" [ref=e334]
+                  - cell "USD" [ref=e336]
+                  - cell "FOMC 2026-09-30" [ref=e340]:
+                    - generic "FOMC" [ref=e341]: 2026-09-30
+                  - cell [ref=e344]:
+                    - generic "impact 3 of 3" [ref=e346]
+                  - cell "—" [ref=e365]
+                  - cell "—" [ref=e367]
+                  - cell "4.00" [ref=e369]
+                  - cell "—" [ref=e371]
+                - row [ref=e373]:
+                  - columnheader "вторник, 6 октября 2026 г." [ref=e374]
+                  - columnheader "Важность" [ref=e375]
+                  - columnheader "Факт" [ref=e376]
+                  - columnheader "Прогноз" [ref=e377]
+                  - columnheader "Предыдущее" [ref=e378]
+                  - columnheader "Изменение" [ref=e379]
+                - row [ref=e380]:
+                  - cell "15:00" [ref=e381]
+                  - cell "USD" [ref=e383]
+                  - cell "FOMC 2026-09-30" [ref=e387]:
+                    - generic "FOMC" [ref=e388]: 2026-09-30
+                  - cell [ref=e391]:
+                    - generic "impact 3 of 3" [ref=e393]
+                  - cell "—" [ref=e412]
+                  - cell "—" [ref=e414]
+                  - cell "4.00" [ref=e416]
+                  - cell "—" [ref=e418]
+                - row [ref=e420]:
+                  - cell "15:30" [ref=e421]
+                  - cell "USD" [ref=e423]
+                  - cell "Торговый баланс 2026-07-01" [ref=e427]:
+                    - generic "Торговый баланс" [ref=e428]: 2026-07-01
+                  - cell [ref=e431]:
+                    - generic "impact 2 of 3" [ref=e433]
+                  - cell "—" [ref=e449]
+                  - cell "—" [ref=e451]
+                  - cell "-88576.00" [ref=e453]
+                  - cell "+24.44%" [ref=e455]
+                - row [ref=e457]:
+                  - columnheader "среда, 7 октября 2026 г." [ref=e458]
+                  - columnheader "Важность" [ref=e459]
+                  - columnheader "Факт" [ref=e460]
+                  - columnheader "Прогноз" [ref=e461]
+                  - columnheader "Предыдущее" [ref=e462]
+                  - columnheader "Изменение" [ref=e463]
+                - row [ref=e464]:
+                  - cell "15:00" [ref=e465]
+                  - cell "USD" [ref=e467]
+                  - cell "FOMC 2026-09-30" [ref=e471]:
+                    - generic "FOMC" [ref=e472]: 2026-09-30
+                  - cell [ref=e475]:
+                    - generic "impact 3 of 3" [ref=e477]
+                  - cell "—" [ref=e496]
+                  - cell "—" [ref=e498]
+                  - cell "4.00" [ref=e500]
+                  - cell "—" [ref=e502]
+                - row [ref=e504]:
+                  - cell "18:00" [ref=e505]
+                  - cell "USD" [ref=e507]
+                  - cell "Потребительское доверие 2026-09-30" [ref=e511]:
+                    - generic "Потребительское доверие" [ref=e512]: 2026-09-30
+                  - cell [ref=e515]:
+                    - generic "impact 2 of 3" [ref=e517]
+                  - cell "—" [ref=e533]
+                  - cell "—" [ref=e535]
+                  - cell "46.61" [ref=e537]
+                  - cell "-2.98%" [ref=e539]
+          - generic [ref=e541]:
+            - generic [ref=e542]:
+              - generic [ref=e543]:
+                - heading "Последние новости" [level=2] [ref=e544]
+                - paragraph [ref=e545]: Свежие публикации редакции с рыночным контекстом и связанными активами.
+              - link "Все новости" [ref=e546] [cursor=pointer]:
+                - /url: /ru/news
+            - generic [ref=e550]:
+              - generic [ref=e551]:
+                - generic [ref=e552]:
+                  - link "Worldcoin подорожал на 10% за сутки, достигнув сопротивления на уровне $0,60" [ref=e553] [cursor=pointer]:
+                    - /url: /ru/news/read/worldcoin-podorozhal-na-10percent-za-sutki-dostignuv-soprotivleniya-na-urovne
+                    - img "Worldcoin подорожал на 10% за сутки, достигнув сопротивления на уровне $0,60" [ref=e555]
+                  - generic [ref=e556]:
+                    - generic [ref=e557]:
+                      - link "Криптовалюта" [ref=e558] [cursor=pointer]:
+                        - /url: /ru/news/crypto
+                      - generic [ref=e561]: 4 часа назад
+                      - button "добавить в избранное" [ref=e563] [cursor=pointer]
+                    - link "Worldcoin подорожал на 10% за сутки, достигнув сопротивления на уровне $0,60" [ref=e566] [cursor=pointer]:
+                      - /url: /ru/news/read/worldcoin-podorozhal-na-10percent-za-sutki-dostignuv-soprotivleniya-na-urovne
+                    - generic [ref=e567]:
+                      - generic [ref=e568]:
+                        - link "Рост криптовалют" [ref=e569] [cursor=pointer]:
+                          - /url: /ru/news/topic/crypto-growth
+                        - link "WLD" [ref=e570] [cursor=pointer]:
+                          - /url: /ru/news/topic/wld
+                        - link "Объем торгов" [ref=e571] [cursor=pointer]:
+                          - /url: /ru/news/topic/trading-volume
+                      - generic [ref=e572]: Евгения Слив
+                - generic [ref=e575]:
+                  - link "Cohere анонсировала North 2 – новую платформу для ИИ-агентов" [ref=e576] [cursor=pointer]:
+                    - /url: /ru/news/read/cohere-anonsirovala-north-2-novuyu-platformu-dlya-ii-agentov
+                    - img "Cohere анонсировала North 2 – новую платформу для ИИ-агентов" [ref=e578]
+                  - generic [ref=e579]:
+                    - generic [ref=e580]:
+                      - link "Технологии" [ref=e581] [cursor=pointer]:
+                        - /url: /ru/news/technology
+                      - generic [ref=e584]: 5 часов назад
+                      - button "добавить в избранное" [ref=e586] [cursor=pointer]
+                    - link "Cohere анонсировала North 2 – новую платформу для ИИ-агентов" [ref=e589] [cursor=pointer]:
+                      - /url: /ru/news/read/cohere-anonsirovala-north-2-novuyu-platformu-dlya-ii-agentov
+                    - generic [ref=e590]:
+                      - generic [ref=e591]:
+                        - link "Cohere" [ref=e592] [cursor=pointer]:
+                          - /url: /ru/news/topic/cohere
+                        - link "Инновации" [ref=e593] [cursor=pointer]:
+                          - /url: /ru/news/topic/innovation
+                        - link "Обновление" [ref=e594] [cursor=pointer]:
+                          - /url: /ru/news/topic/update
+                      - generic [ref=e595]: Евгения Слив
+                - generic [ref=e598]:
+                  - link "Metaplanet стала вторым по величине корпоративным держателем биткоина" [ref=e599] [cursor=pointer]:
+                    - /url: /ru/news/read/metaplanet-stala-vtorym-po-velichine-korporativnym-derzhatelem-bitkoina
+                    - img "Metaplanet стала вторым по величине корпоративным держателем биткоина" [ref=e601]
+                  - generic [ref=e602]:
+                    - generic [ref=e603]:
+                      - link "Криптовалюта" [ref=e604] [cursor=pointer]:
+                        - /url: /ru/news/crypto
+                      - generic [ref=e607]: 5 часов назад
+                      - button "добавить в избранное" [ref=e609] [cursor=pointer]
+                    - link "Metaplanet стала вторым по величине корпоративным держателем биткоина" [ref=e612] [cursor=pointer]:
+                      - /url: /ru/news/read/metaplanet-stala-vtorym-po-velichine-korporativnym-derzhatelem-bitkoina
+                    - generic [ref=e613]:
+                      - generic [ref=e614]:
+                        - link "Корпоративные инвестиции" [ref=e615] [cursor=pointer]:
+                          - /url: /ru/news/topic/corporate-investment
+                        - link "Metaplanet" [ref=e616] [cursor=pointer]:
+                          - /url: /ru/news/topic/metaplanet
+                        - link "Запасы" [ref=e617] [cursor=pointer]:
+                          - /url: /ru/news/topic/stock-market
+                      - generic [ref=e618]: Евгения Слив
+                - generic [ref=e621]:
+                  - link "Компания Strategy объявила о прибыли в $21 млрд за третий квартал 2026 года" [ref=e622] [cursor=pointer]:
+                    - /url: /ru/news/read/kompaniya-strategy-obyavila-o-pribyli-v-21-mlrd-za-tretiy-kvartal-2026-goda
+                    - img "Компания Strategy объявила о прибыли в $21 млрд за третий квартал 2026 года" [ref=e624]
+                  - generic [ref=e625]:
+                    - generic [ref=e626]:
+                      - link "Финансы" [ref=e627] [cursor=pointer]:
+                        - /url: /ru/news/finance
+                      - generic [ref=e630]: 5 часов назад
+                      - button "добавить в избранное" [ref=e632] [cursor=pointer]
+                    - link "Компания Strategy объявила о прибыли в $21 млрд за третий квартал 2026 года" [ref=e635] [cursor=pointer]:
+                      - /url: /ru/news/read/kompaniya-strategy-obyavila-o-pribyli-v-21-mlrd-za-tretiy-kvartal-2026-goda
+                    - generic [ref=e636]:
+                      - generic [ref=e637]:
+                        - link "Выкуп" [ref=e638] [cursor=pointer]:
+                          - /url: /ru/news/topic/buyback
+                        - link "Финансовый отчет" [ref=e639] [cursor=pointer]:
+                          - /url: /ru/news/topic/earnings-report
+                        - link "Strategy" [ref=e640] [cursor=pointer]:
+                          - /url: /ru/news/topic/strategy
+                      - generic [ref=e641]: Евгения Слив
+                - generic [ref=e644]:
+                  - 'link "Дэн Айвс: 2027 год может стать золотым для Tesla" [ref=e645] [cursor=pointer]':
+                    - /url: /ru/news/read/den-ayvs-2027-god-mozhet-stat-zolotym-dlya-tesla
+                    - 'img "Дэн Айвс: 2027 год может стать золотым для Tesla" [ref=e647]'
+                  - generic [ref=e648]:
+                    - generic [ref=e649]:
+                      - link "Технологии" [ref=e650] [cursor=pointer]:
+                        - /url: /ru/news/technology
+                      - generic [ref=e653]: 5 часов назад
+                      - button "добавить в избранное" [ref=e655] [cursor=pointer]
+                    - 'link "Дэн Айвс: 2027 год может стать золотым для Tesla" [ref=e658] [cursor=pointer]':
+                      - /url: /ru/news/read/den-ayvs-2027-god-mozhet-stat-zolotym-dlya-tesla
+                    - generic [ref=e659]:
+                      - generic [ref=e660]:
+                        - link "Роботизация" [ref=e661] [cursor=pointer]:
+                          - /url: /ru/news/topic/robotization
+                        - link "Золотой Год" [ref=e662] [cursor=pointer]:
+                          - /url: /ru/news/topic/golden-year
+                        - link "Робототехника" [ref=e663] [cursor=pointer]:
+                          - /url: /ru/news/topic/robotics
+                      - generic [ref=e664]: Евгения Слив
+              - complementary [ref=e667]:
+                - generic [ref=e668]:
+                  - heading "Популярное сегодня" [level=3] [ref=e669]
+                  - list [ref=e670]:
+                    - listitem [ref=e671]:
+                      - generic [ref=e672]:
+                        - link "NEAR Protocol завершил сентябрь с рекордным приростом в 178%" [ref=e673] [cursor=pointer]:
+                          - /url: /ru/news/read/near-protocol-zavershil-sentyabr-s-rekordnym-prirostom-v-178percent
+                        - generic [ref=e674]:
+                          - link "Криптовалюта" [ref=e675] [cursor=pointer]:
+                            - /url: /ru/news/crypto
+                          - time [ref=e678]: 5 часов назад
+                    - listitem [ref=e679]:
+                      - generic [ref=e680]:
+                        - link "Токен USELESS подрос на 10% благодаря поддержке Фибоначчи" [ref=e681] [cursor=pointer]:
+                          - /url: /ru/news/read/token-useless-podros-na-10percent-blagodarya-podderzhke-fibonachchi
+                        - generic [ref=e682]:
+                          - link "Криптовалюта" [ref=e683] [cursor=pointer]:
+                            - /url: /ru/news/crypto
+                          - time [ref=e686]: 5 часов назад
+                    - listitem [ref=e687]:
+                      - generic [ref=e688]:
+                        - 'link "Исследование Galaxy: более 69% трейдеров на Polymarket потеряли деньги" [ref=e689] [cursor=pointer]':
+                          - /url: /ru/news/read/issledovanie-galaxy-bolee-69percent-treyderov-na-polymarket-poteryali-dengi
+                        - generic [ref=e690]:
+                          - link "Финансы" [ref=e691] [cursor=pointer]:
+                            - /url: /ru/news/finance
+                          - time [ref=e694]: 6 часов назад
+                    - listitem [ref=e695]:
+                      - generic [ref=e696]:
+                        - 'link "Питер Шифф: MicroStrategy потеряла возможность покупать биткоины" [ref=e697] [cursor=pointer]':
+                          - /url: /ru/news/read/piter-shiff-microstrategy-poteryala-vozmozhnost-pokupat-bitkoiny
+                        - generic [ref=e698]:
+                          - link "Криптовалюта" [ref=e699] [cursor=pointer]:
+                            - /url: /ru/news/crypto
+                          - time [ref=e702]: 6 часов назад
+                    - listitem [ref=e703]:
+                      - generic [ref=e704]:
+                        - link "Криптоинвесторы следят за колебаниями ETF на биткоин и эфир" [ref=e705] [cursor=pointer]:
+                          - /url: /ru/news/read/kriptoinvestory-sledyat-za-kolebaniyami-etf-na-bitkoin-i-efir
+                        - generic [ref=e706]:
+                          - link "Криптовалюта" [ref=e707] [cursor=pointer]:
+                            - /url: /ru/news/crypto
+                          - time [ref=e710]: 6 часов назад
+                - generic [ref=e711]:
+                  - heading "Главное за сегодня" [level=3] [ref=e712]
+                  - paragraph [ref=e713]: PUMP сталкивается с длинными ликвидациями на $8,3 млн после падения цены, Цена Immutable выросла на 13% на фоне роста торгового объема на 105%, Инвесторы выводят миллиарды из фонда BlackRock, как в 2008 году, OpenPayd планирует листинг на Nasdaq к концу года для выхода на рынок США
+          - generic [ref=e714]:
+            - generic [ref=e716]:
+              - heading "Партнёры и рейтинги" [level=2] [ref=e717]
+              - paragraph [ref=e718]: Проверенные торговые платформы — условия, рейтинги и обзоры.
+            - generic [ref=e719]:
+              - generic [ref=e720]:
+                - generic [ref=e721]:
+                  - generic [ref=e722]: Axi
+                  - generic [ref=e724]: "9.5"
+                - generic [ref=e757]:
+                  - generic [ref=e758]:
+                    - generic [ref=e759]: Мин. депозит
+                    - generic [ref=e760]: —
+                  - generic [ref=e761]:
+                    - generic [ref=e762]: Спред от
+                    - generic [ref=e763]: —
+                  - generic [ref=e764]:
+                    - generic [ref=e765]: Макс. плечо
+                    - generic [ref=e766]: 1:1000
+                - generic [ref=e767]:
+                  - link "Открыть счет" [ref=e768] [cursor=pointer]:
+                    - /url: https://go.theunum.io/nskz9fgr
+                  - link "Обзор брокера" [ref=e769] [cursor=pointer]:
+                    - /url: /ru/ratings/brokers/axi
+              - generic [ref=e770]:
+                - generic [ref=e771]:
+                  - generic [ref=e772]: Pepperstone
+                  - generic [ref=e774]: "9.2"
+                - generic [ref=e807]:
+                  - generic [ref=e808]:
+                    - generic [ref=e809]: Мин. депозит
+                    - generic [ref=e810]: —
+                  - generic [ref=e811]:
+                    - generic [ref=e812]: Спред от
+                    - generic [ref=e813]: —
+                  - generic [ref=e814]:
+                    - generic [ref=e815]: Макс. плечо
+                    - generic [ref=e816]: 1:500
+                - link "Обзор брокера" [ref=e818] [cursor=pointer]:
+                  - /url: /ru/ratings/brokers/pepperstone
+              - generic [ref=e819]:
+                - generic [ref=e820]:
+                  - generic [ref=e821]: IC Markets
+                  - generic [ref=e823]: "9"
+                - generic [ref=e856]:
+                  - generic [ref=e857]:
+                    - generic [ref=e858]: Мин. депозит
+                    - generic [ref=e859]: —
+                  - generic [ref=e860]:
+                    - generic [ref=e861]: Спред от
+                    - generic [ref=e862]: —
+                  - generic [ref=e863]:
+                    - generic [ref=e864]: Макс. плечо
+                    - generic [ref=e865]: 1:1000
+                - link "Обзор брокера" [ref=e867] [cursor=pointer]:
+                  - /url: /ru/ratings/brokers/ic-markets
+    - contentinfo [ref=e868]:
+      - generic [ref=e870]:
+        - generic [ref=e871]:
+          - generic [ref=e872]: Информация
+          - generic [ref=e873]:
+            - generic [ref=e874]: Unum Innovations FZCO
+            - generic [ref=e875]: IFZA License No. 40871
+            - link "info@theunum.io" [ref=e876] [cursor=pointer]:
+              - /url: mailto:info@theunum.io
+        - navigation [ref=e877]:
+          - generic [ref=e878]: Контакты
+          - list [ref=e879]:
+            - listitem [ref=e880]:
+              - link "О нас" [ref=e881] [cursor=pointer]:
+                - /url: /ru/about
+            - listitem [ref=e882]:
+              - button "Поддержка" [ref=e883] [cursor=pointer]
+            - listitem [ref=e884]:
+              - link "Реклама на платформе" [ref=e885] [cursor=pointer]:
+                - /url: /ru/advertising
+        - navigation [ref=e886]:
+          - generic [ref=e887]: Разделы
+          - list [ref=e888]:
+            - listitem [ref=e889]:
+              - link "Новости" [ref=e890] [cursor=pointer]:
+                - /url: /ru/news
+            - listitem [ref=e891]:
+              - link "Котировки" [ref=e892] [cursor=pointer]:
+                - /url: /ru/quotes
+            - listitem [ref=e893]:
+              - link "Графики" [ref=e894] [cursor=pointer]:
+                - /url: /ru/charts
+            - listitem [ref=e895]:
+              - link "Инструменты" [ref=e896] [cursor=pointer]:
+                - /url: /ru/tools
+            - listitem [ref=e897]:
+              - link "Рейтинг брокеров" [ref=e898] [cursor=pointer]:
+                - /url: /ru/ratings/brokers
+        - navigation [ref=e899]:
+          - generic [ref=e900]: Юридическая информация
+          - list [ref=e901]:
+            - listitem [ref=e902]:
+              - link "Отказ от ответственности" [ref=e903] [cursor=pointer]:
+                - /url: /ru/disclaimer
+            - listitem [ref=e904]:
+              - link "Пользовательское соглашение" [ref=e905] [cursor=pointer]:
+                - /url: /ru/terms-of-use
+            - listitem [ref=e906]:
+              - link "Политика конфиденциальности" [ref=e907] [cursor=pointer]:
+                - /url: /ru/privacy-policy
+            - listitem [ref=e908]:
+              - link "Политика использования файлов cookie" [ref=e909] [cursor=pointer]:
+                - /url: /ru/cookie-policy
+            - listitem [ref=e910]:
+              - button "Настройки cookie" [ref=e911] [cursor=pointer]
+            - listitem [ref=e912]:
+              - link "Политика обработки персональных данных" [ref=e913] [cursor=pointer]:
+                - /url: /ru/personal-data-policy
+            - listitem [ref=e914]:
+              - link "Публичный договор на оказание рекламных услуг" [ref=e915] [cursor=pointer]:
+                - /url: /ru/public-offer
+      - generic [ref=e917]:
+        - generic [ref=e918]:
+          - text: Ⓒ 2026 UNUM. All Rights Reserved.
+          - generic "site = package.json · api = GET /health/live" [ref=e919]: · v0.2.529 · api v0.0.229
+        - generic [ref=e920]:
+          - link "telegram" [ref=e921] [cursor=pointer]:
+            - /url: https://t.me/unum_news
+          - link "x" [ref=e924] [cursor=pointer]:
+            - /url: https://x.com/unum_io
+          - link "instagram" [ref=e927] [cursor=pointer]:
+            - /url: https://www.instagram.com/theunum.io
+          - link "tiktok" [ref=e930] [cursor=pointer]:
+            - /url: https://www.tiktok.com/@unum_news
+          - link "youtube" [ref=e933] [cursor=pointer]:
+            - /url: https://www.youtube.com/@unum_io
+          - link "dzen" [ref=e936] [cursor=pointer]:
+            - /url: https://dzen.ru/theunum.io
+  - alert [ref=e943]
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect } from '@playwright/test';
+  2  | import { LOCALES, collect, attach } from './helpers';
+  3  | 
+  4  | /**
+  5  |  * Базовая проверка: каждая локаль открывается, отдаёт заголовок и единственный H1,
+  6  |  * не сыплет ошибками в консоль и не оставляет провалившихся запросов.
+  7  |  */
+  8  | for (const loc of LOCALES) {
+  9  |   test(`смоук: /${loc} открывается без ошибок`, async ({ page }, testInfo) => {
+  10 |     const c = collect(page);
+  11 |     const res = await page.goto(`/${loc}`, { waitUntil: 'domcontentloaded' });
+  12 | 
+  13 |     expect(res?.status(), `HTTP-статус /${loc}`).toBeLessThan(400);
+  14 |     await expect(page).toHaveTitle(/.+/);
+  15 | 
+  16 |     const h1 = page.locator('h1');
+  17 |     await expect(h1.first(), `на /${loc} должен быть H1`).toBeVisible();
+  18 |     expect(await h1.count(), `ровно один H1 на /${loc}`).toBe(1);
+  19 | 
+  20 |     await page.waitForLoadState('networkidle').catch(() => { /* фоновые сокеты могут не затихать */ });
+  21 | 
+  22 |     await attach(testInfo, 'console', c);
+> 23 |     expect(c.errors, `ошибки консоли на /${loc}`).toEqual([]);
+     |                                                   ^ Error: ошибки консоли на /ru
+  24 |     expect(c.failed, `провалившиеся запросы на /${loc}`).toEqual([]);
+  25 |   });
+  26 | }
+  27 | 
+  28 | test('корень отдаёт редирект на локаль по умолчанию', async ({ page }) => {
+  29 |   const res = await page.goto('/', { waitUntil: 'domcontentloaded' });
+  30 |   expect(res?.status()).toBeLessThan(400);
+  31 |   expect(page.url(), 'корень должен уводить на префикс локали').toMatch(/\/[a-z]{2}(\/|$)/);
+  32 | });
+  33 | 
+  34 | test('несуществующая страница отдаёт 404, а не мягкую заглушку', async ({ page }) => {
+  35 |   const res = await page.goto('/en/definitely-not-a-real-page-4f2a9c', { waitUntil: 'domcontentloaded' });
+  36 |   expect(res?.status(), 'битый URL обязан отдавать 404 кодом, а не 200 с текстом «не найдено»').toBe(404);
+  37 | });
+  38 | 
+```
