@@ -23,6 +23,14 @@
     font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  .quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+  .quick a { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 9px;
+             background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .quick a.main { background: var(--link); border-color: var(--link); color: #fff; }
+  .quick a:hover { border-color: var(--link); }
+  td.id a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  td.src, td.eff { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  details.raw > summary { font-size: 15px; color: var(--ink); font-weight: 600; margin: 40px 0 10px; }
   h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
   h2 { font-size: 19px; margin: 44px 0 14px; letter-spacing: -.01em; }
   .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
@@ -65,16 +73,298 @@
 
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
-  <h1>Технический аудит theunum.io</h1>
-  <p class="sub">Прогон 2026-11-03 20:02 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+  <h1>Аудит theunum.io</h1>
+  <p class="sub">Сводный: технический тулкит + SEO-плагин claude-seo, дубли убраны · Прогон 2026-11-03 20:24 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+
+  <nav class="quick">
+    <a class="main" href="audit.html">Полный отчёт</a>
+    <a href="tasks.html">План для разработчика</a>
+    <a href="claude-seo/report.html">Отчёт плагина claude-seo</a>
+    <a href="claude-seo/SEO-Audit-theunum.io-2026-11-03.pdf">PDF</a>
+    <a href="audit.xlsx">Таблица (xlsx)</a>
+  </nav>
 
   <div class="cards">
-    <div class="card p0"><div class="n">2</div><div class="l">P0 — ломает продукт</div></div>
-    <div class="card p1"><div class="n">14</div><div class="l">P1 — заметно вредит</div></div>
-    <div class="card p2"><div class="n">8</div><div class="l">P2 — гигиена</div></div>
-    <div class="card"><div class="n">147/500</div><div class="l">страниц отдают 404</div></div>
+    
+    <div class="card p0"><div class="n">2</div><div class="l">P0 — ломает индексацию или продукт</div></div>
+    <div class="card p1"><div class="n">17</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">14</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">92–159 ч</div><div class="l">оценка работ по всем пунктам</div></div>
+    <div class="card"><div class="n">996/6126</div><div class="l">URL в sitemap не работают</div></div>
     <div class="card"><div class="n">14/107</div><div class="l">тестов упало</div></div>
   </div>
+
+  
+  <h2>Проблемы</h2>
+  <p class="sub" style="margin-bottom:14px">Каждая проблема — один раз, из обоих аудитов. Номер ведёт к описанию с воспроизведением, задача — к шагам исправления.</p>
+  <div class="scroll"><table>
+    <tr><th>Приоритет</th><th>№</th><th>Проблема</th><th>Источник</th><th>Оценка</th><th>Задача</th></tr>
+    
+    <tr>
+      <td><span class="badge p0">P0</span></td>
+      <td class="id"><a href="audit.html#p0-1">P0-1</a></td>
+      <td>Sitemap: статический снимок августа перекрывает генератор, а индекс генератора отдаёт 500</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">3–6 ч</td>
+      <td class="id"><a href="tasks.html#t-1">1</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p0">P0</span></td>
+      <td class="id"><a href="audit.html#p0-2">P0-2</a></td>
+      <td>/de: юридические страницы и «О нас» отдают 500</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id"><a href="tasks.html#t-2">2</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-1">P1-1</a></td>
+      <td>Реклама и партнёрства не раскрыты</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">3–5 ч</td>
+      <td class="id"><a href="tasks.html#t-3">3</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-2">P1-2</a></td>
+      <td>Скорость: 107 CSS-файлов по HTTP/1.1, рекламный баннер как LCP, тяжёлый JS</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">10–16 ч</td>
+      <td class="id"><a href="tasks.html#t-4">4</a>, <a href="tasks.html#t-11">11</a>, <a href="tasks.html#t-12">12</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-3">P1-3</a></td>
+      <td>Урезанные метаданные у части шаблонов: zh/ko/de, биржи, пары</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">4–8 ч</td>
+      <td class="id"><a href="tasks.html#t-7">7</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-4">P1-4</a></td>
+      <td>hreflang: заголовок Link противоречит HTML, x-default и корень ведут на /ru</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">3–5 ч</td>
+      <td class="id"><a href="tasks.html#t-5">5</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-5">P1-5</a></td>
+      <td>«Мягкие 404»: несуществующие страницы отдают 200</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">2–3 ч</td>
+      <td class="id"><a href="tasks.html#t-6">6</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-6">P1-6</a></td>
+      <td>Непереведённый и машинно переведённый контент</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">6–10 ч</td>
+      <td class="id"><a href="tasks.html#t-17">17</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-7">P1-7</a></td>
+      <td>Программные страницы: шаблонный текст, мем-токены, дубли</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">8–16 ч</td>
+      <td class="id"><a href="tasks.html#t-18">18</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-8">P1-8</a></td>
+      <td>E-E-A-T и доверие: авторы, источники, политики, бренд</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">16–32 ч</td>
+      <td class="id"><a href="tasks.html#t-19">19</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-9">P1-9</a></td>
+      <td>On-page: обрезанные title, тикеры вместо названий, сломанные description</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">4–6 ч</td>
+      <td class="id"><a href="tasks.html#t-8">8</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-10">P1-10</a></td>
+      <td>Внутренние ссылки: на /ru/ и на мем-токены</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">3–5 ч</td>
+      <td class="id"><a href="tasks.html#t-10">10</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-11">P1-11</a></td>
+      <td>Структурированные данные</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">3–5 ч</td>
+      <td class="id"><a href="tasks.html#t-9">9</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-12">P1-12</a></td>
+      <td>Медиа на dev-адресе R2 и картинки для соцсетей и Discover</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">4–6 ч</td>
+      <td class="id"><a href="tasks.html#t-11">11</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-13">P1-13</a></td>
+      <td>Трекеры стартуют до выбора в cookie-плашке</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">2–4 ч</td>
+      <td class="id"><a href="tasks.html#t-12">12</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-14">P1-14</a></td>
+      <td>React #418 на /kk и «-8 h» вместо «8 сағат бұрын»</td>
+      <td class="src">тулкит</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id"><a href="tasks.html#t-13">13</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-15">P1-15</a></td>
+      <td>Индексы /quotes/{X}: прокладка и цепочка редиректов</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">2–3 ч</td>
+      <td class="id"><a href="tasks.html#t-14">14</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-16">P1-16</a></td>
+      <td>Экономический календарь и ключевые страницы под поисковый интент</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">4–8 ч</td>
+      <td class="id"><a href="tasks.html#t-15">15</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p1">P1</span></td>
+      <td class="id"><a href="audit.html#p1-17">P1-17</a></td>
+      <td>Доступность (WCAG 2 A/AA)</td>
+      <td class="src">тулкит</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id"><a href="tasks.html#t-16">16</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-1">P2-1</a></td>
+      <td>Нет HSTS и базовых security-заголовков</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-2">P2-2</a></td>
+      <td>robots.txt: именованные группы не наследуют запреты</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~0,5 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-3">P2-3</a></td>
+      <td>Лишние 200 и цепочки редиректов</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-4">P2-4</a></td>
+      <td>URL: длинные адреса и транслит</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">решение, без срочной работы</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-5">P2-5</a></td>
+      <td>Мобильный интерфейс</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">2–3 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-6">P2-6</a></td>
+      <td>Иерархия заголовков</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-7">P2-7</a></td>
+      <td>Изображения: мелочи</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-8">P2-8</a></td>
+      <td>Даты и метки в статьях</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-9">P2-9</a></td>
+      <td>Служебные и дублирующиеся slug</td>
+      <td class="src">тулкит</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-10">P2-10</a></td>
+      <td>Сторонние ошибки в консоли и Best Practices</td>
+      <td class="src">тулкит + claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-11">P2-11</a></td>
+      <td>Производительность: мелочи</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-12">P2-12</a></td>
+      <td>Непрофильный контент</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">редакционное решение</td>
+      <td class="id"><a href="tasks.html#t-19">19</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-13">P2-13</a></td>
+      <td>Готовность для AI-агентов</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">~1 ч</td>
+      <td class="id"><a href="tasks.html#t-20">20</a></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td class="id"><a href="audit.html#p2-14">P2-14</a></td>
+      <td>Lighthouse в тулките мерил гибридный профиль</td>
+      <td class="src">claude-seo</td>
+      <td class="eff">исправлено</td>
+      <td class="id">—</td>
+    </tr>
+  </table></div>
 
   
 
@@ -115,7 +405,7 @@
     </tr>
   </table></div>
 
-  <h2>Находки</h2>
+  <details class="raw"><summary>Автоматические находки тулкита — 24 строк (сырые, до ручной проверки; итоговый список — «Проблемы» выше)</summary>
   <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 24 строки.
   В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
@@ -425,6 +715,7 @@ https://theunum.io/ar/charts
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
   </table></div>
+  </details>
 
   
   <h2>Lighthouse</h2>
