@@ -1,82 +1,102 @@
 [
   {
     "url": "/en/coin/bnb",
-    "perf": 35,
+    "perf": 29,
     "a11y": 96,
-    "bp": 74,
-    "seo": 92,
-    "LCP": "15.6 s",
-    "CLS": "0.006",
-    "TBT": "490 ms"
+    "bp": 78,
+    "seo": 100,
+    "LCP": "8.0 s",
+    "CLS": "0.038",
+    "TBT": "740 ms"
   },
   {
     "url": "/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov",
-    "perf": 39,
-    "a11y": 96,
-    "bp": 78,
+    "perf": 30,
+    "a11y": 100,
+    "bp": 74,
     "seo": 100,
-    "LCP": "12.6 s",
-    "CLS": "0",
-    "TBT": "440 ms"
+    "LCP": "8.7 s",
+    "CLS": "0.002",
+    "TBT": "630 ms"
   },
   {
     "url": "/en/tools/converter",
-    "perf": 42,
-    "a11y": 96,
+    "perf": 31,
+    "a11y": 99,
     "bp": 78,
     "seo": 100,
-    "LCP": "11.7 s",
-    "CLS": "0.018",
-    "TBT": "370 ms"
+    "LCP": "7.1 s",
+    "CLS": "0.023",
+    "TBT": "630 ms"
   },
   {
     "url": "/en/charts",
-    "perf": 30,
-    "a11y": 97,
-    "bp": 74,
+    "perf": 28,
+    "a11y": 100,
+    "bp": 78,
     "seo": 100,
-    "LCP": "18.1 s",
-    "CLS": "0.016",
-    "TBT": "690 ms"
+    "LCP": "19.1 s",
+    "CLS": "0.019",
+    "TBT": "770 ms"
   },
   {
     "url": "/en/ratings/brokers/etoro",
-    "perf": 45,
-    "a11y": 96,
+    "perf": 32,
+    "a11y": 100,
     "bp": 78,
     "seo": 100,
-    "LCP": "10.5 s",
-    "CLS": "0",
-    "TBT": "380 ms"
+    "LCP": "6.6 s",
+    "CLS": "0.001",
+    "TBT": "620 ms"
   },
   {
     "url": "/en/quotes",
-    "perf": 28,
+    "perf": 30,
     "a11y": 97,
-    "bp": 74,
+    "bp": 78,
     "seo": 100,
-    "LCP": "18.8 s",
-    "CLS": "0",
-    "TBT": "790 ms"
+    "LCP": "18.9 s",
+    "CLS": "0.002",
+    "TBT": "650 ms"
   },
   {
     "url": "/en/currency/usd-eur",
-    "perf": 32,
+    "perf": 31,
     "a11y": 96,
-    "bp": 78,
+    "bp": 74,
     "seo": 100,
-    "LCP": "12.3 s",
-    "CLS": "0.123",
-    "TBT": "510 ms"
+    "LCP": "8.0 s",
+    "CLS": "0.02",
+    "TBT": "640 ms"
   },
   {
-    "url": "/en/analysis/investitsii",
-    "perf": 43,
-    "a11y": 89,
+    "url": "/en/analysis",
+    "perf": 32,
+    "a11y": 98,
     "bp": 78,
     "seo": 100,
-    "LCP": "11.5 s",
-    "CLS": "0.06",
-    "TBT": "340 ms"
+    "LCP": "10.6 s",
+    "CLS": "0.009",
+    "TBT": "560 ms"
+  },
+  {
+    "url": "/en",
+    "perf": 34,
+    "a11y": 100,
+    "bp": 78,
+    "seo": 100,
+    "LCP": "11.1 s",
+    "CLS": "0.001",
+    "TBT": "480 ms"
+  },
+  {
+    "url": "/en/pairs/btc-usd",
+    "perf": 30,
+    "a11y": 99,
+    "bp": 78,
+    "seo": 100,
+    "LCP": "7.4 s",
+    "CLS": "0.021",
+    "TBT": "680 ms"
   }
 ]
