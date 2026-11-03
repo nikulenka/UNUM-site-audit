@@ -62,6 +62,17 @@ const main = () => {
     copied.push(['extra/', dirSize(`${REPORTS}/extra`)]);
   }
 
+  // claude-seo/ — отдельный SEO-аудит плагином claude-seo (FULL-AUDIT-REPORT.md,
+  // ACTION-PLAN.md, findings/, audit-data.json, скриншоты). Полностраничные
+  // скриншоты (*-full.png, по ~3 МБ) не публикуем — хватает снимков первого экрана.
+  if (existsSync(`${REPORTS}/claude-seo`)) {
+    cpSync(`${REPORTS}/claude-seo`, `${OUT}/claude-seo`, {
+      recursive: true,
+      filter: (src) => !/-full\.png$/.test(src),
+    });
+    copied.push(['claude-seo/', dirSize(`${OUT}/claude-seo`)]);
+  }
+
   // Отчёт Playwright публикуется только целиком и только если он лёгкий.
   //
   // Выкинуть из него трейсы и видео нельзя: их страницы на них ссылаются, и на

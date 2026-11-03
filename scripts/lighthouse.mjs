@@ -14,11 +14,18 @@ import './lib/env.mjs';
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { launch } from 'chrome-launcher';
 import lighthouse from 'lighthouse';
+import desktopConfig from 'lighthouse/core/config/desktop-config.js';
 import { BASE, REPORTS } from './lib/env.mjs';
 import { chromeHostRules, resolvePin } from './lib/pin.mjs';
 import { findChrome } from './lib/chrome.mjs';
 
 const MAX = Number(process.env.LH_MAX || 8);
+// Профиль замера. До 2026-11-03 здесь стояли formFactor/screenEmulation десктопа,
+// а троттлинг и UA оставались мобильными по умолчанию (RTT 150 мс, CPU ×4, Moto G
+// Power) — гибрид, который подписывался как «desktop». Теперь либо честный mobile
+// (дефолт Lighthouse, им же Google оценивает mobile-first), либо честный desktop
+// (официальный desktop-config.js Lighthouse).
+const FORM = (process.env.LH_FORM_FACTOR || 'mobile').toLowerCase() === 'desktop' ? 'desktop' : 'mobile';
 const DEFAULT_LOCALE = (process.env.LOCALES || 'en').split(',')[0].trim();
 
 function targets() {
@@ -52,7 +59,7 @@ const main = async () => {
   const pin = await resolvePin();
   const rules = await chromeHostRules();
   console.log(`[lh] chrome=${chromePath}`);
-  console.log(`[lh] pin=${pin.ip} страниц=${URLS.length}`);
+  console.log(`[lh] pin=${pin.ip} страниц=${URLS.length} профиль=${FORM}`);
 
   const chrome = await launch({
     chromePath,
@@ -69,9 +76,7 @@ const main = async () => {
         output: ['json', 'html'],
         logLevel: 'error',
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
-        formFactor: 'desktop',
-        screenEmulation: { mobile: false, width: 1350, height: 940, deviceScaleFactor: 1 },
-      });
+      }, FORM === 'desktop' ? desktopConfig : undefined);
       const lhr = runnerResult.lhr;
       const slug = path_.replace(/[^\w]+/g, '_').replace(/^_|_$/g, '') || 'root';
       writeFileSync(`${REPORTS}/lighthouse/${slug}.json`, runnerResult.report[0]);
@@ -80,6 +85,7 @@ const main = async () => {
       const s = (c) => Math.round((lhr.categories[c]?.score ?? 0) * 100);
       const row = {
         url: path_,
+        formFactor: FORM,
         perf: s('performance'),
         a11y: s('accessibility'),
         bp: s('best-practices'),

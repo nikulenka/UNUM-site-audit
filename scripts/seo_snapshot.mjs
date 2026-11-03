@@ -42,7 +42,10 @@ function extract(url, html, robotsHeader) {
   for (const h of ['h1', 'h2', 'h3']) headings[h] = $(h).length;
 
   const imgs = $('img');
-  const imgsNoAlt = imgs.filter((_, el) => !$(el).attr('alt')?.trim()).length;
+  // Только отсутствующий атрибут alt — находка. alt="" — правильная разметка
+  // декоративной картинки (WCAG H67), её считаем отдельно и в находки не пишем.
+  const imgsNoAlt = imgs.filter((_, el) => $(el).attr('alt') === undefined).length;
+  const imgsEmptyAlt = imgs.filter((_, el) => $(el).attr('alt') !== undefined && !$(el).attr('alt').trim()).length;
 
   return {
     url,
@@ -72,7 +75,7 @@ function extract(url, html, robotsHeader) {
     headings,
     h1Text: $('h1').first().text().trim() || null,
     jsonld,
-    images: { total: imgs.length, withoutAlt: imgsNoAlt },
+    images: { total: imgs.length, withoutAlt: imgsNoAlt, emptyAlt: imgsEmptyAlt },
     bytes: html.length,
   };
 }
@@ -126,7 +129,7 @@ function audit(pages) {
     if (p.titleLength > 65) add('P2', 'title-long', p.url, `${p.titleLength} символов`);
     if (p.descriptionLength && p.descriptionLength > 165) add('P2', 'description-long', p.url, `${p.descriptionLength} символов`);
     if (!p.og.image) add('P2', 'no-og-image', p.url, 'Нет og:image');
-    if (p.images.withoutAlt) add('P2', 'img-no-alt', p.url, `${p.images.withoutAlt} из ${p.images.total} <img> без alt`);
+    if (p.images.withoutAlt) add('P2', 'img-no-alt', p.url, `${p.images.withoutAlt} из ${p.images.total} <img> без атрибута alt`);
 
     if (p.title) { byTitle.set(p.title, [...(byTitle.get(p.title) || []), p.url]); }
     if (p.description) { byDesc.set(p.description, [...(byDesc.get(p.description) || []), p.url]); }
