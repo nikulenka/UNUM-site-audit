@@ -48,6 +48,42 @@ const seo = load('seo.json');
 const pw = load('playwright-results.json');
 const lh = load('lighthouse/summary.json');
 
+/* ---------- сводный аудит (AUDIT.md) ----------
+ * Если AUDIT.md размечен как сводный — заголовки «### P1-3. …» в разделах P0/P1/P2 и под
+ * каждым строка «**Оценка:** … · **Источник:** … · **Задача:** …», — главная показывает этот
+ * ручной список без дублей, а автоматические находки тулкита уходят в свёрнутый блок.
+ * Без такой разметки страница ведёт себя как раньше (другие сайты не затронуты).
+ */
+const unified = (() => {
+  if (!has('AUDIT.md')) return [];
+  const md = readFileSync(at('AUDIT.md'), 'utf8').split('\n');
+  const items = [];
+  for (let i = 0; i < md.length; i++) {
+    const h = md[i].match(/^###\s+(P[0-2])-(\d+)\.\s+(.+)$/);
+    if (!h) continue;
+    const meta = md.slice(i + 1, i + 4).find((l) => l.startsWith('**Оценка:**')) || '';
+    const field = (name) => ((meta.match(new RegExp(`\\*\\*${name}:\\*\\*\\s*([^·]+)`)) || [])[1] || '').trim();
+    const effortText = field('Оценка');
+    const nums = (effortText.match(/\d+(?:,\d+)?/g) || []).map((n) => Number(n.replace(',', '.')));
+    const tasks = (field('Задачи') || field('Задача')).match(/\d+/g) || [];
+    items.push({
+      id: `${h[1]}-${h[2]}`, prio: h[1], title: h[3].replace(/`/g, ''),
+      effortText, lo: nums[0] ?? 0, hi: nums[1] ?? nums[0] ?? 0, source: field('Источник'), tasks,
+    });
+  }
+  return items;
+})();
+const uCounts = unified.reduce((acc, f) => ({ ...acc, [f.prio]: (acc[f.prio] || 0) + 1 }), {});
+const uHours = unified.reduce((acc, f) => [acc[0] + f.lo, acc[1] + f.hi], [0, 0]).map((n) => Math.round(n));
+
+// Полный обход sitemap (ручная проверка сверх тулкита) — если он есть, это точнее выборки краулера.
+const sweep = load('extra/sitemap-sweep-indexed.json');
+const sweepStat = Array.isArray(sweep) ? (() => {
+  const uniq = new Map(sweep.map((r) => [r.url, r]));
+  const bad = [...uniq.values()].filter((r) => r.status !== 200 || r.soft404).length;
+  return { bad, total: uniq.size };
+})() : null;
+
 /* ---------- тесты ---------- */
 function* iterSpecs(suite) {
   for (const s of suite.specs || []) yield s;
@@ -226,6 +262,14 @@ const html = `<title>UNUM — отчёт аудита</title>
     font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 40px 24px 80px; }
+  .quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+  .quick a { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 9px;
+             background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; }
+  .quick a.main { background: var(--link); border-color: var(--link); color: #fff; }
+  .quick a:hover { border-color: var(--link); }
+  td.id a { font-weight: 600; text-decoration: none; white-space: nowrap; }
+  td.src, td.eff { color: var(--muted); font-size: 13px; white-space: nowrap; }
+  details.raw > summary { font-size: 15px; color: var(--ink); font-weight: 600; margin: 40px 0 10px; }
   h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
   h2 { font-size: 19px; margin: 44px 0 14px; letter-spacing: -.01em; }
   .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
@@ -268,16 +312,46 @@ const html = `<title>UNUM — отчёт аудита</title>
 
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
-  <h1>Технический аудит ${esc(new URL(BASE).hostname)}</h1>
-  <p class="sub">Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a></p>
+  <h1>${unified.length ? 'Аудит' : 'Технический аудит'} ${esc(new URL(BASE).hostname)}</h1>
+  <p class="sub">${unified.length ? 'Сводный: технический тулкит + SEO-плагин claude-seo, дубли убраны · ' : ''}Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a></p>
+
+  ${unified.length ? `<nav class="quick">
+    ${has('audit.html') ? '<a class="main" href="audit.html">Полный отчёт</a>' : has('AUDIT.md') ? '<a class="main" href="AUDIT.md">Полный отчёт</a>' : ''}
+    ${has('tasks.html') ? '<a href="tasks.html">План для разработчика</a>' : has('TASKS.md') ? '<a href="TASKS.md">План для разработчика</a>' : ''}
+    ${has('claude-seo/report.html') ? '<a href="claude-seo/report.html">Отчёт плагина claude-seo</a>' : ''}
+    ${seoPdf ? `<a href="claude-seo/${esc(seoPdf)}">PDF</a>` : ''}
+    ${has('audit.xlsx') ? '<a href="audit.xlsx">Таблица (xlsx)</a>' : ''}
+  </nav>` : ''}
 
   <div class="cards">
+    ${unified.length ? `
+    <div class="card p0"><div class="n">${uCounts.P0 || 0}</div><div class="l">P0 — ломает индексацию или продукт</div></div>
+    <div class="card p1"><div class="n">${uCounts.P1 || 0}</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">${uCounts.P2 || 0}</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">${uHours[0]}–${uHours[1]} ч</div><div class="l">оценка работ по всем пунктам</div></div>
+    ${sweepStat ? `<div class="card"><div class="n">${sweepStat.bad}/${sweepStat.total}</div><div class="l">URL в sitemap не работают</div></div>` : ''}` : `
     <div class="card p0"><div class="n">${counts.P0 || 0}</div><div class="l">P0 — ломает продукт</div></div>
     <div class="card p1"><div class="n">${counts.P1 || 0}</div><div class="l">P1 — заметно вредит</div></div>
     <div class="card p2"><div class="n">${counts.P2 || 0}</div><div class="l">P2 — гигиена</div></div>
-    ${crawl ? `<div class="card"><div class="n">${crawl.summary.broken}/${crawl.summary.crawled}</div><div class="l">страниц отдают 404</div></div>` : ''}
+    ${crawl ? `<div class="card"><div class="n">${crawl.summary.broken}/${crawl.summary.crawled}</div><div class="l">страниц отдают 404</div></div>` : ''}`}
     ${tests ? `<div class="card"><div class="n">${tests.stat.unexpected}/${tests.stat.expected + tests.stat.unexpected}</div><div class="l">тестов упало</div></div>` : ''}
   </div>
+
+  ${unified.length ? `
+  <h2>Проблемы</h2>
+  <p class="sub" style="margin-bottom:14px">Каждая проблема — один раз, из обоих аудитов. Номер ведёт к описанию с воспроизведением, задача — к шагам исправления.</p>
+  <div class="scroll"><table>
+    <tr><th>Приоритет</th><th>№</th><th>Проблема</th><th>Источник</th><th>Оценка</th><th>Задача</th></tr>
+    ${unified.map((f) => `
+    <tr>
+      <td>${badge(f.prio)}</td>
+      <td class="id"><a href="${has('audit.html') ? 'audit.html' : 'AUDIT.md'}#${f.id.toLowerCase()}">${esc(f.id)}</a></td>
+      <td>${esc(f.title)}</td>
+      <td class="src">${esc(f.source)}</td>
+      <td class="eff">${esc(f.effortText.replace(/\s*\(.*$/, ''))}</td>
+      <td class="id">${f.tasks.map((t) => `<a href="${has('tasks.html') ? 'tasks.html' : 'TASKS.md'}#t-${t}">${esc(t)}</a>`).join(', ') || '—'}</td>
+    </tr>`).join('')}
+  </table></div>` : ''}
 
   ${dns && dns.dead.length ? `
   <div class="note">
@@ -303,7 +377,7 @@ const html = `<title>UNUM — отчёт аудита</title>
     </tr>`).join('')}
   </table></div>
 
-  <h2>Находки</h2>
+  ${unified.length ? `<details class="raw"><summary>Автоматические находки тулкита — ${findings.length} строк (сырые, до ручной проверки; итоговый список — «Проблемы» выше)</summary>` : '<h2>Находки</h2>'}
   <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — ${findings.length} ${plural(findings.length, 'строка', 'строки', 'строк')}.
   В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
@@ -321,6 +395,7 @@ const html = `<title>UNUM — отчёт аудита</title>
       <td><code>${esc((f.repro || '').split('\n')[0])}</code></td>
     </tr>`).join('')}
   </table></div>
+  ${unified.length ? '</details>' : ''}
 
   ${lh && lh.length ? `
   <h2>Lighthouse</h2>
