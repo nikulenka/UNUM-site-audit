@@ -115,6 +115,15 @@ const main = () => {
     copied.push(['tasks.html', statSync(`${OUT}/tasks.html`).size]);
   }
 
+  for (const [src, out] of [['FULL-AUDIT-REPORT.md', 'report.html'], ['ACTION-PLAN.md', 'action-plan.html']]) {
+    if (!existsSync(`${OUT}/claude-seo/${src}`)) continue;
+    execFileSync('node', ['scripts/audit_html.mjs'], {
+      env: { ...process.env, INDEX_BASE: OUT, AUDIT_MD: `${OUT}/claude-seo/${src}`, AUDIT_HTML_OUT: `claude-seo/${out}` },
+      stdio: 'inherit',
+    });
+    copied.push([`claude-seo/${out}`, statSync(`${OUT}/claude-seo/${out}`).size]);
+  }
+
   // Страница генерируется уже внутри docs/<slug>/: набор плашек должен
   // соответствовать тому, что сюда реально скопировано, а не тому, что лежит локально.
   execFileSync('node', ['scripts/index_html.mjs'], {

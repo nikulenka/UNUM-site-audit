@@ -34,6 +34,8 @@ const load = (p) => {
   try { return JSON.parse(readFileSync(at(p), 'utf8')); } catch { return null; }
 };
 const has = (p) => existsSync(at(p));
+// PDF аудита плагином claude-seo — имя файла содержит дату, ищем любой .pdf в папке.
+const seoPdf = (() => { try { return readdirSync(at('claude-seo')).find((f) => f.endsWith('.pdf')) || null; } catch { return null; } })();
 
 const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -361,6 +363,9 @@ const html = `<title>UNUM — отчёт аудита</title>
       ['AUDIT.md', 'Отчёт с приоритетами', 'находки P0/P1/P2, как воспроизвести, оценки', has('AUDIT.md') && !has('audit.html')],
       ['tasks.html', 'Задачи для разработчика', 'TASKS.md — пошаговый план исправлений с критериями готовности', has('tasks.html')],
       ['TASKS.md', 'Задачи для разработчика', 'пошаговый план исправлений с критериями готовности', has('TASKS.md') && !has('tasks.html')],
+      ['claude-seo/report.html', 'SEO-аудит плагином claude-seo', 'Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой', has('claude-seo/report.html')],
+      ['claude-seo/FULL-AUDIT-REPORT.md', 'SEO-аудит плагином claude-seo', 'Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой', has('claude-seo/FULL-AUDIT-REPORT.md') && !has('claude-seo/report.html')],
+      [`claude-seo/${seoPdf}`, 'SEO-аудит, PDF', 'тот же аудит claude-seo в PDF (генератор плагина)', !!seoPdf],
       ['audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('audit.xlsx')],
       ['playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('playwright/index.html')],
       ['playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('playwright-results.json') && !has('playwright/index.html')],
