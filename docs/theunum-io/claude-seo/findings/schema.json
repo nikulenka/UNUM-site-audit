@@ -1,0 +1,107 @@
+{
+  "name": "Schema / Structured Data",
+  "score": 58,
+  "what_works": [
+    "JSON-LD отдаётся в сыром серверном HTML: для статьи raw и rendered совпадают (3 блока, 1809 байт, render_page.py --mode never и --mode always), микроданных и RDFa нет, всё в одном формате JSON-LD.",
+    "Все 216 блоков JSON-LD на 83 сохранённых страницах (ещё около 20 страниц проверены отдельными запросами) — валидный JSON (ошибок разбора 0), @context=https://schema.org, URL абсолютные (кроме mainEntityOfPage.@id), даты в ISO 8601 с указанием часового пояса (Z).",
+    "NewsArticle на EN-страницах полный: headline, image, datePublished, dateModified, author (Person с url), publisher, inLanguage, articleSection; 12 из 12 свежих EN-материалов без пропусков.",
+    "Размеры изображений для Article выше минимума Google (50 тыс. пикселей): наименьшее в выборке 480x270 = 129,6 тыс.; headline в EN-выборке не длиннее 82 символов.",
+    "BreadcrumbList на статьях, coin, stock, currency, commodity, brokers, tools и about соответствует видимой навигации, position и name заполнены, URL звеньев отвечают 200.",
+    "Запрещённые и устаревшие типы (HowTo, SpecialAnnouncement) не используются."
+  ],
+  "findings": [
+    {
+      "title": "В русскоязычных статьях аналитики в NewsArticle нет datePublished (6 из 8 свежих) и image (3 из 8)",
+      "severity": "High",
+      "description": "В JSON-LD блоке NewsArticle у большинства свежих материалов /ru/analysis/read/* отсутствует datePublished, у части отсутствует и image, хотя на странице есть видимая дата публикации (тег time) и og:image. Для материала про Apple dateModified (2026-11-03T06:57:34.692Z) раньше видимого времени публикации (09:23 UTC), то есть данные ещё и противоречат друг другу. EN-версии: 12 из 12 свежих статей и новостей содержат оба поля, DE/ZH-версии той же статьи тоже. Важно, потому что /ru является локалью по умолчанию (корень сайта отвечает 308 на /ru, в том числе для User-Agent Googlebot без Accept-Language), а в документации Google для Article datePublished, dateModified и image входят в рекомендуемые свойства (обязательных нет): без них теряются дата в выдаче и привязка изображения.",
+      "recommendation": "Брать datePublished из того же поля, что и видимый <time> (при пустом publishedAt использовать createdAt), image — из обложки статьи. Добавить проверку в CI/рендер: NewsArticle без datePublished или image, а также dateModified < datePublished считаются ошибкой. После исправления перепроверить 8 последних ru-материалов.",
+      "evidence": "curl 2026-11-03, JSON-LD NewsArticle без datePublished: https://theunum.io/ru/analysis/read/apple-naraschivaet-vyruchku-no-teryaet-marzhu-v-chem-risk-dlya-aktsiy (keys: dateModified=2026-11-03T06:57:34.692Z, нет datePublished и image; видимое время 2026-11-03T09:23:00Z; og:image 1200x675 есть), .../pochemu-neft-desheveet-i-kakie-faktory-opredelyat-tseny-do-kontsa-2026-goda (нет datePublished), .../chto-oktyabr-izmenil-na-kriptorynke-i-chego-zhdat-dalshe (нет), .../vzlom-binance-na-63-mlrd-poteryayut-li-investory-doverie-k-kriptovalyutam (нет datePublished и image), .../kak-iskusstvennyy-intellekt-i-energetika-perekraivayut-mirovuyu-ekonomiku (нет), .../kak-tokenizatsiya-dtcc-izmenit-rynok-tsennyh-bumag-i-kto-na-etom-zarabotaet (нет datePublished и image). Полные поля у .../kak-mastercard-visa-i-solana-mogut-izmenit-mezhdunarodnye-platezhi-s-pomoschyu и .../chto-mozhet-izmenit-dinamiku-aktsiy-dollara-i-bitcoin-2-6-noyabrya. Документация: developers.google.com/search/docs/appearance/structured-data/article (обязательных свойств нет; datePublished, dateModified, image, author рекомендованы)."
+    },
+    {
+      "title": "Два конфликтующих блока WebSite на главной и WebSite на каждой странице; нет og:site_name",
+      "severity": "Medium",
+      "description": "На главных /en и /ru два блока WebSite: в head name=\"The UNUM\" (url=https://theunum.io, SearchAction), в body name=\"UNUM — Financial Markets and Real-Time News\" с publisher.name=\"TheUnum\". В статьях publisher.name=\"UNUM\", в title и H1 бренд пишется \"UNUM\". Head-блок WebSite с name \"The UNUM\" выводится на всех проверенных страницах (в seo.json на каждом из 353 шаблонов есть WebSite, в моей выборке он есть на всех 83 страницах), хотя Google требует WebSite для названия сайта только на главной странице. Google выбирает название сайта по нескольким сигналам (WebSite, og:site_name, title, заголовки), здесь они расходятся: \"The UNUM\", \"UNUM\", \"TheUnum\", в описании About — \"Theunum\". og:site_name на сайте отсутствует. Корень https://theunum.io/ отвечает 308 на локаль, а Google в документации говорит, что при редиректе название сайта берётся с целевой страницы.",
+      "recommendation": "Оставить один блок WebSite только на главных страницах локалей (см. пример ниже): name=\"UNUM\", alternateName=[\"The UNUM\"], единый publisher через @id Organization. Убрать WebSite с внутренних страниц. Добавить <meta property=\"og:site_name\" content=\"UNUM\">. SearchAction можно убрать: по данным плагина он машиночитаем и не даёт sitelinks search box.",
+      "evidence": "https://theunum.io/en (два блока WebSite: name \"The UNUM\" и name \"UNUM — Financial Markets and Real-Time News\", publisher.name \"TheUnum\"); https://theunum.io/ru (то же); ART (publisher.name \"UNUM\", head-блок WebSite name \"The UNUM\"). Документация: developers.google.com/search/docs/appearance/site-names (WebSite structured data must be on the home page; учитываются og:site_name, title, заголовки)."
+    },
+    {
+      "title": "Нет самостоятельной сущности Organization: publisher задан обезличенно, логотип непригоден",
+      "severity": "Medium",
+      "description": "Нигде на сайте нет Organization с logo, sameAs и contactPoint: в статьях publisher содержит только name и url. Ссылки на соцсети уже есть в шапке сайта (Telegram, X, Instagram, TikTok, YouTube), но в разметку не попадают. Единственный логотип /logo.png — белый знак на прозрачном фоне 954x348, на белом фоне он невидим, а Google для logo рекомендует проверять вид на белом фоне (минимум 112x112). Организационная разметка не обязательна (в документации Google нет обязательных свойств), поэтому это не ошибка, а упущенная возможность закрепить бренд-сущность.",
+      "recommendation": "Добавить Organization на главную (и на /about) по примеру ниже: name, alternateName, url, logo (подойдёт https://theunum.io/apple-touch-icon.png 180x180, чёрный квадрат с белым знаком, лучше отдельный квадратный логотип), sameAs из реальных официальных аккаунтов (ссылки из шапки EN-версии нужно подтвердить как официальные). В NewsArticle ссылаться на него через publisher.@id.",
+      "evidence": "https://theunum.io/en/analysis/read/apple-increases-revenue-but-loses-margin-whats-risk-stocks: \"publisher\":{\"url\":\"https://theunum.io\",\"name\":\"UNUM\",\"@type\":\"Organization\"} без logo/sameAs; https://theunum.io/logo.png = 954x348 RGBA, 113 739 непрозрачных пикселей, из них 110 507 чисто белые, остальное прозрачное; ссылки на соцсети в шапке https://theunum.io/en (t.me/unumeng, x.com/unum_io и др.). Документация: developers.google.com/search/docs/appearance/structured-data/organization."
+    },
+    {
+      "title": "Страница автора и автор в статье называют человека по-разному, Person без деталей",
+      "severity": "Medium",
+      "description": "В статьях author.name=\"Evgenia Sliv\" с url /en/authors/zheka, а на самой странице автора title=\"Жека | UNUM\", description=\"Жека\" и JSON-LD Person name=\"Жека\", при этом H1 на той же странице — \"Evgenia Sliv\". Аналогично /en/authors/kseniya-pivneva: title и Person name \"Ксения Пивнева\", в статье \"Ksenia Pivneva\". У Person нет image, jobTitle, sameAs, а description повторяет имя. Google в документации по Article просит, чтобы author.url вёл на страницу, однозначно идентифицирующую автора, и чтобы имя было согласованным.",
+      "recommendation": "Привести Person.name, title и H1 страницы автора к одному написанию для локали, добавить реальное описание, фото и sameAs, разметить страницу как ProfilePage с mainEntity Person (пример ниже, сгенерирован плагином schema_generate.py profile).",
+      "evidence": "https://theunum.io/en/authors/zheka: <title>Жека | UNUM</title>, JSON-LD {\"@type\":\"Person\",\"name\":\"Жека\",\"description\":\"Жека\"}, H1 \"Evgenia Sliv\"; https://theunum.io/en/authors/kseniya-pivneva: title \"Ксения Пивнева | UNUM\"; ART: author.name \"Ksenia Pivneva\"."
+    },
+    {
+      "title": "FinancialService у брокеров ссылается на несуществующий URL (404)",
+      "severity": "Medium",
+      "description": "На страницах /ratings/brokers/{slug} в JSON-LD FinancialService свойство url равно https://theunum.io/en/brokers/{slug}, а такого маршрута нет (HTTP 404); реальная страница живёт по /en/ratings/brokers/{slug}. Разметка есть на всех 42 страницах брокеров в seo.json (на 5 страницах списка /ratings/brokers стоит WebPage). Помимо url, блок содержит только name и description (\"Social trading · Israel\"), без mainEntityOfPage. Для брокерских страниц не нужно добавлять AggregateRating или Review: рейтинг составляется редакцией, а Google пишет, что рейтинги должны браться напрямую от пользователей и что для организаций и локальных бизнесов нельзя полагаться на оценки, составленные редакторами.",
+      "recommendation": "Заменить url на реальный адрес страницы (или на официальный сайт брокера, а страницу указать в mainEntityOfPage), добавить sameAs на официальные профили. Рейтинговую разметку (Review, AggregateRating) не добавлять.",
+      "evidence": "https://theunum.io/en/ratings/brokers/etoro: JSON-LD {\"url\":\"https://theunum.io/en/brokers/etoro\",\"name\":\"eToro\",\"@type\":\"FinancialService\",\"description\":\"Social trading · Israel\"}; curl https://theunum.io/en/brokers/etoro = 404 (2026-11-03); на ru: \"url\":\"https://theunum.io/ru/brokers/etoro\". Документация: developers.google.com/search/docs/appearance/structured-data/review-snippet (\"Ratings must be sourced directly from users\")."
+    },
+    {
+      "title": "Шаблоны pairs, exchanges, blog, support и часть topic несут только WebSite, хотя хлебные крошки на странице есть",
+      "severity": "Medium",
+      "description": "На /pairs/*, /ratings/exchanges/*, /blog, /support и части /news/topic/* (10 из 49 в seo.json) в JSON-LD есть лишь общий WebSite, нет ни WebPage, ни BreadcrumbList, хотя в DOM присутствует <nav aria-label=\"breadcrumb\"> (pairs, exchanges). То же на /de, /zh, /ko главных и на /{de,zh,ko}/tools/converter и /ratings/brokers/* (резервные метаданные без разметки). В выгрузке sitemap (extra/sitemap-sweep-live.json) это 325 URL /ratings/exchanges/*, 14 /pairs/*, 231 /news/topic/*. BreadcrumbList в документации Google требует itemListElement с position и name (item обязателен кроме последнего элемента); по данным плагина хлебные крошки показываются в выдаче только на десктопе.",
+      "recommendation": "Вывести для этих шаблонов тот же набор, что для остальных: WebPage (или CollectionPage) и BreadcrumbList, соответствующий видимой навигации; для de/zh/ko устранить причину резервных метаданных (см. раздел On-Page).",
+      "evidence": "Сырой HTML: https://theunum.io/en/pairs/btc-usd, /en/pairs/bnb-usd, /en/pairs/btc-usdt, /en/ratings/exchanges/gate-us, /en/ratings/exchanges/digital-x, /en/ratings/exchanges/edgex-spot, /en/news/topic/volatility, /en/blog, /en/support, /de, /zh/tools/converter, /de/ratings/brokers/etoro: единственный блок {\"@type\":\"WebSite\"}; у /en/pairs/btc-usd и /en/ratings/exchanges/gate-us в DOM есть nav aria-label=\"breadcrumb\". Документация: developers.google.com/search/docs/appearance/structured-data/breadcrumb."
+    },
+    {
+      "title": "NewsArticle: относительный @id, одно изображение на сторонней dev-ссылке, publisher без logo",
+      "severity": "Low",
+      "description": "Структура NewsArticle в целом корректна и отдаётся в сыром HTML (raw == rendered, JSON-LD серверный). Замечания: mainEntityOfPage.@id относительный (\"/en/news/read/...\"), тогда как чеклист требует абсолютных URL; image одна и ведёт на pub-*.r2.dev (см. раздел Images); publisher без logo (в актуальной документации Google publisher не входит в таблицу свойств Article, поэтому это Low); keywords на аналитике — до 12 фраз.",
+      "recommendation": "Сделать mainEntityOfPage.@id абсолютным, передавать image массивом (при наличии разных соотношений сторон 16x9, 4x3, 1x1) на собственном домене, publisher оформить через @id Organization.",
+      "evidence": "https://theunum.io/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov: \"mainEntityOfPage\":{\"@id\":\"/en/news/read/ikea-...\",\"@type\":\"WebPage\"}, \"image\":\"https://pub-54bb9d755d4e4b89b542ea9663ac7722.r2.dev/media/d2af84b6-86a9-4887-b130-acd54e67b387/desktop.webp\"."
+    },
+    {
+      "title": "datePublished у старых EN-новостей — время массового импорта (2026-08-29 12:34:27–30 UTC)",
+      "severity": "Low",
+      "description": "У всех 7 проверенных EN-новостей со старыми (транслитерированными) slug datePublished попадает в окно в 4 секунды 2026-08-29T12:34:27–12:34:30Z, тогда как у RU-оригиналов даты разные (2026-08-27, разное время). Видимый <time> на странице совпадает с разметкой, поэтому расхождения между разметкой и контентом нет, но дата отражает момент загрузки перевода, а не публикации новости. Свежие EN-материалы (03.11.2026) датированы корректно и различно.",
+      "recommendation": "Если известна дата первой публикации оригинала, использовать её в datePublished (и в видимой дате), а момент перевода отражать в dateModified. Решение за редакцией; проверить, не вводит ли это читателя в заблуждение о свежести.",
+      "evidence": "datePublished: /en/news/read/ikea-... 2026-08-29T12:34:30.538Z, /kompaniya-21shares-... 12:34:30.533Z, /microsoft-nachnet-... 12:34:30.392Z, /protokol-moonwell-... 12:34:29.301Z, /pravitelstvo-velikobritanii-... 12:34:29.898Z, /unstoppable-domains-... 12:34:28.891Z, /konsaltingovye-kompanii-... 12:34:27.698Z; RU: /ru/news/read/aws-i-nvidia-... 2026-08-27T11:29:58Z, /model-gpt-56-sol-... 2026-08-27T14:48:29Z."
+    },
+    {
+      "title": "Coin и stock размечены как Thing с текстовым additionalType; у stock description равен названию",
+      "severity": "Low",
+      "description": "Блок {\"@type\":\"Thing\",\"additionalType\":\"Cryptocurrency\"} (coin) и {\"@type\":\"Thing\",\"additionalType\":\"Corporation\"} (stock) синтаксически допустим (additionalType принимает Text или URL), но Cryptocurrency не является типом schema.org (по схеме schemaorg-current-https.jsonld не найден), а Thing не даёт ни одной функции в выдаче Google. У stock description совпадает с name (\"API\"). Rich-результатов для криптомонет и акций Google не предлагает, поэтому смысл разметки только в согласованности и привязке к сущности, не в расширенных сниппетах.",
+      "recommendation": "Для stock использовать Corporation c tickerSymbol и реальным названием компании внутри about у WebPage; для coin оставить WebPage с about (пример ниже). Не добавлять Product/Offer, FinancialProduct и подобное ради rich results: подтверждения эффекта в документации Google и плагина нет.",
+      "evidence": "https://theunum.io/en/coin/bnb: {\"url\":\"https://theunum.io/en/coin/bnb\",\"name\":\"BNB\",\"@type\":\"Thing\",\"additionalType\":\"Cryptocurrency\"}; https://theunum.io/en/stock/api: {\"name\":\"API\",\"@type\":\"Thing\",\"description\":\"API\",\"additionalType\":\"Corporation\"}. Типы проверены по https://schema.org/version/latest/schemaorg-current-https.jsonld."
+    },
+    {
+      "title": "Главная: BreadcrumbList из одного элемента",
+      "severity": "Low",
+      "description": "На главных страницах локалей выводится BreadcrumbList с единственным элементом Home, который не несёт информации о пути.",
+      "recommendation": "Убрать BreadcrumbList с главной.",
+      "evidence": "https://theunum.io/en: BreadcrumbList itemListElement=[{position:1,name:\"Home\",item:\"https://theunum.io/en\"}]; https://theunum.io/ru: [{position:1,name:\"Главная\"}]."
+    },
+    {
+      "title": "FAQPage на /currency/*: Google не показывает FAQ rich results (с 7 мая 2026)",
+      "severity": "Info",
+      "description": "На страницах /currency/{pair} в en, ru и de есть FAQPage из двух автогенерируемых вопросов (текущий курс и диапазон). Вопросы видны на странице в аккордеоне, а дословных ответов из разметки (\"The current USD/EUR exchange rate is 0.893304.\") в тексте main сырого HTML я не нашёл (ответы, судя по всему, монтируются при раскрытии). Google отключил FAQ rich results для всех сайтов 7 мая 2026, поэтому разметка не даёт эффекта в выдаче Google; польза для ИИ-поиска не подтверждена. В zh-версии FAQPage отсутствует (непоследовательность шаблона).",
+      "recommendation": "Не удалять только из-за отмены rich results и не добавлять новую ради выдачи. Если разметка остаётся, держать её синхронной с видимым текстом; для реальных пользовательских вопросов использовать QAPage.",
+      "evidence": "https://theunum.io/en/currency/usd-eur, /ru/currency/usd-eur, /de/currency/usd-eur: FAQPage с вопросами \"What is the current USD/EUR exchange rate?\" и \"What is the range for USD/EUR?\"; https://theunum.io/zh/currency/usd-eur: FAQPage нет. Источник по FAQ: правила плагина claude-seo (quality gates) со ссылкой на developers.google.com/search/updates."
+    },
+    {
+      "title": "Что не рекомендуется добавлять (решения по типам)",
+      "severity": "Info",
+      "description": "HowTo и SpecialAnnouncement не рекомендуются (выведены из rich results). Новый FAQPage не рекомендуется (см. выше). Review и AggregateRating на брокерах и биржах не добавлять: рейтинг редакционный (документация Google: оценки должны исходить от пользователей). Event для экономического календаря не подходит: rich result по Event допустим только для событий в физическом месте, доступных публике (данные плагина с 2025-06-05). Product и Offer для монет, валютных пар и акций неприменимы.",
+      "recommendation": "Приоритет разметки: исправить NewsArticle в ru, оформить Organization и единый WebSite, добавить BreadcrumbList на оставшиеся шаблоны, привести в порядок Person и ссылку FinancialService.",
+      "evidence": "Правила плагина: skills/seo/references/schema-types.md, skills/seo-schema/references/deprecated-types-2024-2026.md; Google: developers.google.com/search/docs/appearance/structured-data/review-snippet."
+    }
+  ],
+  "not_checked": [
+    "Google Rich Results Test, Schema.org Validator и отчёты Search Console (Enhancements, Discover) не запускались: требования сверены вручную с документацией Google, фактическое получение rich results не подтверждено.",
+    "Для es, kk, ar, ko JSON-LD смотрел только по типам в seo.json и по 1 странице ko; полной проверки полей по этим локалям нет.",
+    "Не проверял, получает ли Googlebot (по User-Agent) тот же JSON-LD: запросы шли с User-Agent seo-audit-claude и Accept-Language: en.",
+    "Не проверялись /events/economic/{uuid}, /company/{slug}, /analysis/{категория}, /brokers/type/*, страницы тегов и пагинация на наличие и качество разметки.",
+    "WebApplication для конвертера не оценивал как rich result: требования Google к SoftwareApplication (цена, оценки) не сверял; без оценок такой rich result не ожидается.",
+    "Требования Google к Person и ProfilePage сверял через правила плагина, а не по отдельной странице документации.",
+    "Количество NewsArticle без datePublished во всём ru-архиве неизвестно: проверено 8 свежих материалов /ru/analysis/read/ и 4 материала /ru/news/read/."
+  ]
+}

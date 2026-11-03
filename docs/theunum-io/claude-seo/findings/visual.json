@@ -1,0 +1,79 @@
+{
+  "name": "Visual & Mobile",
+  "score": 80,
+  "what_works": [
+    "Горизонтального скролла нет на 320/375/768/1366/1920 px на 5 страницах (scrollWidth равен ширине viewport; на 375 и 1920 и после прокрутки).",
+    "Корректный meta viewport (width=device-width, initial-scale=1); базовый шрифт 16 px.",
+    "На 4 из 5 страниц (coin, news, converter, usd-eur) единственный содержательный H1 виден в первом экране на всех проверенных размерах.",
+    "Основной контент (новости, цены, поля конвертера) виден без прокрутки; рекламный скин Axi контент не перекрывает; попапов и интерстициалов нет.",
+    "Cookie-плашка с равнозначными кнопками Accept/Reject и ссылкой на Cookie Policy; H1 и основной контент выше плашки.",
+    "Lighthouse accessibility (mobile): /en 98, coin 99, news 100, converter 99, usd-eur 96; viewport и target-size (axe) - pass.",
+    "Мобильная навигация: бургер-меню, поиск и переключатель языка в шапке."
+  ],
+  "findings": [
+    {
+      "title": "Аналитические и рекламные трекеры стартуют до выбора в cookie-плашке",
+      "severity": "Medium",
+      "description": "Плашка говорит 'You can accept or reject optional cookies', но свежий контекст браузера без кликов за 5 секунд обращается к googletagmanager.com, connect.facebook.net, mc.yandex.ru/.com, stats.g.doubleclick.net, region1.analytics.google.com и ставит _ga, _ga_NGFNL1SNTC, _fbp, _ym_uid, _ym_d, _ym_isad, yandexuid, yuidss, bh и др. Lighthouse third-party-cookies: 14 cookies на главной. Юридическая оценка вне рамок этого аудита, нужна передача владельцу категории Privacy/Compliance; попутно скрипты до согласия утяжеляют первый экран.",
+      "recommendation": "Не загружать и не инициализировать трекеры до согласия (consent mode/gating), после Reject не ставить cookie.",
+      "evidence": "work-perf/extra_results.json: preconsent_hosts, preconsent_cookies, preconsent_banner_visible=true (Chromium без взаимодействия на https://theunum.io/en); lh/home_r1_mobile.json -> third-party-cookies."
+    },
+    {
+      "title": "H1 главной скрыт и состоит только из названия бренда",
+      "severity": "Low",
+      "description": "На /en единственный H1 - <h1 class=\"sr-only\">UNUM</h1> размером 1x1 px (x=289,y=250 на desktop; x=11,y=175 на mobile). Видимый заголовок главной новости не размечен как заголовок; видимые заголовки: H2 'Markets now', 'Analysis'. Для скринридеров заголовок страницы - только 'UNUM'. Замечание: analyze_visual.py вернул h1_visible=true, так как проверяет только координату y.",
+      "recommendation": "Сделать H1 описательным (например, 'Crypto, currency and stock market news and live quotes') и/или видимым; согласовать с SEO-категорией.",
+      "evidence": "work-perf/visual_results.json -> /en analysis.h1 (cls 'sr-only', w=1, h=1), headingsInFold."
+    },
+    {
+      "title": "Много зон нажатия на mobile меньше 44 px",
+      "severity": "Low",
+      "description": "Mobile 375x812, блочные интерактивные элементы в пределах экрана: /en 74 всего, 2 <24 px, 40 <44 px; coin 55/7/35; news 53/2/31; converter 57/5/37; usd-eur 64/7/42. Примеры: логотип 64x14 px, ConverterQuotes-row высотой 21 px, FAQ Accordion-trigger высотой 17 px, переключатели периода Toggle, Badge-ссылки, значки соцсетей. Порог плагина 48x48 px; Lighthouse/axe target-size при этом проходит (исключение по отступам).",
+      "recommendation": "Увеличить область нажатия (padding / min-height 44px) для переключателей периода, строк котировок, FAQ-триггеров, ссылок-значков и логотипа без изменения визуального размера.",
+      "evidence": "work-perf/extra_results.json -> tap_home, tap_coin-bitcoin, tap_news-read, tap_converter, tap_currency-usd-eur; lh/*_mobile.json -> target-size (score 1)."
+    },
+    {
+      "title": "Cookie-плашка занимает 21% высоты mobile-экрана до выбора пользователя",
+      "severity": "Low",
+      "description": ".CookieAlert position: fixed, 375x172 px, y=640-812 из 812 (desktop: 93 из 1080 px, 8.6%). Скрыть без выбора нельзя. Основной контент и H1 остаются выше плашки, но график, карточки и поля конвертера в первом экране mobile обрезаются плашкой.",
+      "recommendation": "Компактнее вёрстка плашки на mobile (одна строка текста, кнопки в ряд), высота до ~100 px.",
+      "evidence": "screenshots/home-mobile.png, coin-bitcoin-mobile.png, converter-mobile.png; work-perf/visual_results.json -> fixedSticky (CookieAlert y=640 h=172)."
+    },
+    {
+      "title": "Слово 'Commodities' разрывается посередине в табах виджета Markets",
+      "severity": "Low",
+      "description": "На /en/news/read/... (1920x1080) кнопка button.TabsNav-tab шириной 78 px, шрифт 13 px, overflow-wrap: anywhere: текст занимает два фрагмента (64 и 18 px) и отображается как 'Commodit / ies'.",
+      "recommendation": "Увеличить ширину таба или сократить подпись/добавить горизонтальный скролл табов; не использовать overflow-wrap: anywhere для подписей табов.",
+      "evidence": "screenshots/news-read-desktop.png; DOM: TabsNav-tab w=78, overflowWrap=anywhere, два rect-фрагмента текста."
+    },
+    {
+      "title": "Результат конвертера обрезается в поле на mobile",
+      "severity": "Low",
+      "description": "/en/tools/converter, 375 px: поле #crypto-to со значением 77598.83482238 имеет clientWidth=140 и scrollWidth=183, часть цифр не видна (на скриншоте последняя цифра обрезана).",
+      "recommendation": "Подбирать размер шрифта под длину значения, ограничить показываемые знаки или увеличить ширину поля.",
+      "evidence": "screenshots/converter-mobile.png; DOM: #crypto-to cw=140 sw=183."
+    },
+    {
+      "title": "Служебная русская подпись рекламного баннера в aria-label на английской странице",
+      "severity": "Low",
+      "description": "На /en ссылка скина имеет aria-label=\"Axi · Сквозной — фон контента (skin) · 16 кат.\" (внутреннее название кампании на русском) и становится именем ссылки для скринридеров.",
+      "recommendation": "Использовать локализованную понятную подпись (например, 'Advertisement: Axi') и не выводить внутренние названия кампаний в публичную разметку.",
+      "evidence": "curl --compressed -H 'Accept-Language: en' https://theunum.io/en | grep -o 'aria-label=\"Axi[^\"]*\"'"
+    },
+    {
+      "title": "Ошибки CORS Яндекс.Метрики (Вебвизор) в консоли на странице новости",
+      "severity": "Info",
+      "description": "На /en/news/read/... (desktop и mobile): 'Access to fetch/XMLHttpRequest at https://mc.yandex.com/webvisor/105103294?... blocked', net::ERR_FAILED. На остальных четырёх страницах ошибок консоли нет; Lighthouse errors-in-console - pass.",
+      "recommendation": "Проверить настройки Вебвизора/домена в Метрике; на пользователя не влияет, но запись сессий для таких визитов, вероятно, не работает.",
+      "evidence": "work-perf/visual_results.json -> news-read console_errors, failed_requests."
+    }
+  ],
+  "not_checked": [
+    "Состояние после принятия/отклонения cookie-плашки (вид страницы без неё, виджет HelperBot, закреплённый внизу экрана).",
+    "Светлая тема (проверена только тёмная, class=dark), другие локали (ru, es, kk, ar с RTL, zh, ko, de), другие страницы сайта.",
+    "Safari/Firefox, реальные устройства, ландшафтная ориентация, системное масштабирование шрифта.",
+    "Контраст и порядок фокуса помимо результатов Lighthouse; accessibility-tree через render_page.py --a11y-tree не запускался.",
+    "Планшетный 768x1024 и ноутбучный 1366x768 размеры проверены только на горизонтальный скролл и положение H1, скриншоты не снимались.",
+    "Сдвиги раскладки CLS на /coin/* (0.132 на mobile в Chromium) описаны в категории Performance, здесь не дублируются."
+  ]
+}

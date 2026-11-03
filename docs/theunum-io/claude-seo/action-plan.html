@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План действий по SEO-аудиту theunum.io (claude-seo, 2026-11-03)</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p1: #b54708; --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p1: #f6c66a; --link: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15.5px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 24px 90px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 21px; margin: 48px 0 14px; letter-spacing: -.01em;
+       padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 30px 0 10px; }
+  p { margin: 12px 0; }
+  .sub { color: var(--muted); margin: 0 0 26px; font-size: 14px; }
+  a { color: var(--link); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; overflow-x: auto; margin: 14px 0; }
+  pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.55; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
+            background: var(--panel); margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+       letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  ul.plain, ol.plain { padding-left: 22px; margin: 12px 0; }
+  ul.plain li, ol.plain li { margin: 6px 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  nav.toc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 14px 18px; margin: 24px 0 34px; font-size: 14px; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc li.l3 { padding-left: 16px; font-size: 13.5px; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+</style>
+<div class="wrap">
+<p class="sub"><a href="../index.html">← сводка по theunum.io</a> · <a href="../../index.html">все сайты</a> · <a href="ACTION-PLAN.md">исходник .md</a></p>
+<nav class="toc"><ul><li class="l2"><a href="#s2">Фаза 1 — критичные исправления (неделя 1)</a></li><li class="l3"><a href="#s3">1.1. Sitemap: сначала генератор, потом статика · 3–6 ч · (TASKS 1)</a></li><li class="l3"><a href="#s4">1.2. Реклама и партнёрские ссылки · 2–4 ч</a></li><li class="l3"><a href="#s5">1.3. <code>/de</code>: юридические страницы и «О нас» отдают 500 · 1–2 ч</a></li><li class="l3"><a href="#s6">1.4. HTTP/2 и кэш статики · ~1 ч · (TASKS 9, шаги 1–2)</a></li><li class="l3"><a href="#s7">1.5. Hreflang в HTTP-заголовке <code>Link</code> · ~1 ч</a></li><li class="l3"><a href="#s8">1.6. «Мягкие 404» → настоящие 404 · 2–3 ч · (TASKS 4)</a></li><li class="l2"><a href="#s9">Фаза 2 — сильное влияние на ранжирование (недели 2–3)</a></li><li class="l3"><a href="#s10">2.1. Единый построитель метаданных для всех шаблонов · 4–8 ч · (TASKS 2, 8)</a></li><li class="l3"><a href="#s11">2.2. Локаль по умолчанию <code>en</code> · 2–4 ч · (TASKS 3)</a></li><li class="l3"><a href="#s12">2.3. Title статей без обрезки · ~1 ч</a></li><li class="l3"><a href="#s13">2.4. Structured data · 3–5 ч</a></li><li class="l3"><a href="#s14">2.5. Внутренние ссылки по локали и типу сущности · 3–5 ч</a></li><li class="l3"><a href="#s15">2.6. Медиа со своего домена/CDN · 4–6 ч · (TASKS 9, шаг 5)</a></li><li class="l3"><a href="#s16">2.7. React #418 на <code>/kk</code> · 1–2 ч · (TASKS 5)</a></li><li class="l2"><a href="#s17">Фаза 3 — контент и авторитет (месяц 2)</a></li><li class="l3"><a href="#s18">3.1. E-E-A-T: авторы, политики, методики · 1–2 недели (контент)</a></li><li class="l3"><a href="#s19">3.2. Программные страницы: меньше и лучше · 1–2 недели</a></li><li class="l3"><a href="#s20">3.3. SXO ключевых страниц · 3–5 дней</a></li><li class="l3"><a href="#s21">3.4. Сущность бренда · постоянно</a></li><li class="l2"><a href="#s22">Фаза 4 — мониторинг (постоянно)</a></li></ul></nav>
+<h1 id="s1">План действий по SEO-аудиту theunum.io (claude-seo, 2026-11-03)</h1>
+<p>План к <a href="report.html">FULL-AUDIT-REPORT.md</a>. Порядок — по зависимостям: сначала то, что разблокирует остальное, потом то, что сильнее всего влияет на ранжирование. У каждого пункта: что сделать, от чего зависит, как проверить, что сработало («провал, если…»), и что отслеживать без повторного аудита. Шаги одной фазы без общей зависимости можно раздавать параллельно.</p>
+<p>Технические задачи из <a href="../tasks.html">../TASKS.md</a> (план по техническому аудиту) здесь не дублируются, а указаны ссылками — номер подзадачи TASKS.md в скобках.</p>
+<h2 id="s2">Фаза 1 — критичные исправления (неделя 1)</h2>
+<h3 id="s3">1.1. Sitemap: сначала генератор, потом статика · 3–6 ч · (TASKS 1)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> починить индексный маршрут генератора (<code>/Sitemap.xml</code> → <code>500 DATABASE_ERROR</code>, кэшируется на час); затем удалить статические <code>sitemap.xml</code> и <code>sitemap/sitemap-{en,ru,es,kk,ar}-*.xml</code> из корня nginx/<code>public/</code> и убедиться, что сборка не кладёт их обратно; в генераторе исключить «мягкие 404», <code>noindex</code>, редиректы, <code>/quotes/{тикер}</code>-прокладки, дубли; lastmod — из реальной даты изменения.</li><li><strong>Разблокирует:</strong> индексацию всех новых разделов и трёх локалей; без этого шаги 2.x по <code>zh/ko/de</code> не дадут эффекта.</li><li><strong>Провал, если:</strong> <code>https://theunum.io/sitemap.xml</code> не отдаёт <code>x-powered-by: Express</code> или не перечисляет файлы 8 локалей; в полном обходе sitemap есть ответы ≠ 200 или «мягкие 404».</li><li><strong>Отслеживать:</strong> в GSC → Файлы Sitemap — число обнаруженных URL (ожидается ≈26 тыс. вместо ≈6 тыс.) и «Не найдено (404)» в отчёте об индексации.</li></ul>
+<h3 id="s4">1.2. Реклама и партнёрские ссылки · 2–4 ч</h3>
+<ul class="plain"><li><strong>Сделать:</strong> <code>rel=&quot;sponsored&quot;</code> на все ссылки <code>go.theunum.io/*</code> (сейчас 11 из 12 на <code>/en/quotes/crypto</code> без него, и в 5 статьях аналитики); видимая пометка «Реклама» / «Партнёрская ссылка» у блоков и в статьях; дисклеймер во всех 47 статьях аналитики; опубликовать «Advertising and Partnerships Policy», на которую ссылаются Disclaimer и Terms.</li><li><strong>Зависит:</strong> ни от чего; можно сразу.</li><li><strong>Провал, если:</strong> <code>curl -s -H 'Accept-Language: en' https://theunum.io/en/quotes/crypto | grep -o '&lt;a [^&gt;]*go\.theunum\.io[^&gt;]*&gt;' | grep -vc sponsored</code> ≠ 0.</li><li><strong>Отслеживать:</strong> раздел «Меры, принятые вручную» в GSC — должен оставаться пустым.</li></ul>
+<h3 id="s5">1.3. <code>/de</code>: юридические страницы и «О нас» отдают 500 · 1–2 ч</h3>
+<ul class="plain"><li><strong>Сделать:</strong> починить рендер <code>/de/{privacy-policy, cookie-policy, personal-data-policy, terms-of-use, disclaimer, public-offer, about}</code>; до перевода — отдавать английский текст с <code>lang=&quot;en&quot;</code>, а не 500.</li><li><strong>Провал, если:</strong> любой из 7 URL отвечает не 200.</li></ul>
+<h3 id="s6">1.4. HTTP/2 и кэш статики · ~1 ч · (TASKS 9, шаги 1–2)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> <code>http2 on;</code> в nginx; <code>Cache-Control: public, max-age=31536000, immutable</code> для <code>/flags/*</code>, <code>/fonts/*</code>, <code>/images/*</code>.</li><li><strong>Провал, если:</strong> <code>curl -s -o /dev/null -w '%{http_version}' --http2 https://theunum.io/en</code> ≠ <code>2</code>; Lighthouse mobile FCP на <code>/en/coin/bnb</code> не снизился хотя бы на 30 %.</li><li><strong>Отслеживать:</strong> CrUX FCP/LCP по origin (после подключения API-ключа).</li></ul>
+<h3 id="s7">1.5. Hreflang в HTTP-заголовке <code>Link</code> · ~1 ч</h3>
+<ul class="plain"><li><strong>Сделать:</strong> убрать hreflang из заголовка <code>Link</code> или строить его тем же кодом, что и <code>&lt;link rel=&quot;alternate&quot;&gt;</code> в HTML (сейчас в заголовке slug текущей страницы для всех локалей → 6–7 из 8 целей — «мягкие 404»; x-default в заголовке и HTML разный).</li><li><strong>Провал, если:</strong> у <code>/en/news/read/&lt;любая статья&gt;</code> набор hreflang в <code>curl -sI</code> отличается от набора в HTML.</li></ul>
+<h3 id="s8">1.6. «Мягкие 404» → настоящие 404 · 2–3 ч · (TASKS 4)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> <code>notFound()</code> до начала стриминга в <code>/news/read</code>, <code>/analysis/read</code>, <code>/quote</code>, <code>/commodity</code>; непереведённую статью в локали не показывать заглушкой с <code>index, follow</code> и не включать её в hreflang.</li><li><strong>Провал, если:</strong> <code>/en/news/read/no-such-article</code> отвечает не 404; на <code>de</code> есть hreflang-цели с телом «404».</li></ul>
+<h2 id="s9">Фаза 2 — сильное влияние на ранжирование (недели 2–3)</h2>
+<h3 id="s10">2.1. Единый построитель метаданных для всех шаблонов · 4–8 ч · (TASKS 2, 8)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> перевести статические страницы, биржи, пары, часть тем на тот же <code>generateMetadata</code>, что у карточек: переведённые title/description для <code>zh/ko/de</code> и <code>es/kk/ar</code>, полный hreflang (сейчас нет у всех 112 криптопар, 78 из 112 брокеров, en-версии бирж), <code>BreadcrumbList</code> и JSON-LD страницы; <code>/es/commodity/silver</code> без title и canonical.</li><li><strong>Зависит:</strong> от 1.1 (иначе страницы <code>zh/ko/de</code> всё равно не попадут в sitemap).</li><li><strong>Провал, если:</strong> на <code>/de</code>, <code>/zh/news</code>, <code>/ko/tools/converter</code> title = «UNUM»; у <code>/en/pairs/btc-usd</code> нет hreflang.</li><li><strong>Отслеживать:</strong> в GSC — показы по странам/языкам для <code>zh/ko/de</code> (до этого шага ≈0).</li></ul>
+<h3 id="s11">2.2. Локаль по умолчанию <code>en</code> · 2–4 ч · (TASKS 3)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> корень без <code>Accept-Language</code> → <code>/en</code>, x-default → <code>en</code>-версия; добавить <code>Vary: Accept-Language</code> к редиректу корня. Это решение владельца из UNM-247, сейчас не выполнено.</li><li><strong>Провал, если:</strong> <code>curl -s -o /dev/null -w '%{redirect_url}' https://theunum.io/</code> ≠ <code>https://theunum.io/en</code>.</li></ul>
+<h3 id="s12">2.3. Title статей без обрезки · ~1 ч</h3>
+<ul class="plain"><li><strong>Сделать:</strong> не резать title новостей по символам посреди слова (82 % новостей); полный заголовок + « | UNUM», при длине больше ~60 символов — без бренда.</li><li><strong>Провал, если:</strong> у свежих 20 новостей title заканчивается на предлог или неполное слово.</li><li><strong>Отслеживать:</strong> CTR новостей в GSC.</li></ul>
+<h3 id="s13">2.4. Structured data · 3–5 ч</h3>
+<ul class="plain"><li><strong>Сделать</strong> (эталонный JSON-LD — в <a href="findings/schema.md">findings/schema.md</a>): <code>datePublished</code> и <code>image</code> в <code>NewsArticle</code> русской аналитики; одна <code>Organization</code> (логотип на непрозрачном фоне, юрлицо, sameAs) и один <code>WebSite</code>; <code>og:site_name</code>; <code>Person</code> автора с тем же именем, что в подписи, и ссылкой на страницу автора; <code>FinancialService.url</code> брокеров — на живой URL (сейчас 404); <code>inLanguage</code>.</li><li><strong>Провал, если:</strong> Rich Results Test для <code>/ru/analysis/read/&lt;свежая&gt;</code> показывает отсутствие <code>datePublished</code>; на главной два <code>WebSite</code>.</li></ul>
+<h3 id="s14">2.5. Внутренние ссылки по локали и типу сущности · 3–5 ч</h3>
+<ul class="plain"><li><strong>Сделать:</strong> генератор ссылок в статьях — на ту же локаль (сейчас 89 из 89 ссылок EN-аналитики ведут на <code>/ru/</code>); автоссылки на компании — на <code>/stock/*</code>, не на одноимённые мем-токены (<code>Apple</code> → <code>/ru/coin/apple-2</code>); блок связанных материалов у новостей.</li><li><strong>Провал, если:</strong> в EN-статье есть ссылка на <code>/ru/</code>; «Apple» ведёт на <code>/coin/</code>.</li></ul>
+<h3 id="s15">2.6. Медиа со своего домена/CDN · 4–6 ч · (TASKS 9, шаг 5)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> перенести медиа с <code>pub-…r2.dev</code> на свой домен R2 / CDN по HTTP/2 с кэшем; рекламный фон — не LCP-элемент (или <code>fetchpriority=&quot;high&quot;</code> и одна тема); <code>srcset</code>/<code>sizes</code> у миниатюр; <code>og:image</code> 1200×630 на непрозрачном фоне вместо <code>/logo.png</code>; обложки ≥1200 px; <code>max-image-preview:large</code> в robots meta.</li><li><strong>Провал, если:</strong> LCP-элемент в Lighthouse mobile на <code>/en</code> — по-прежнему <code>ServedBanner-img</code>; <code>og:image</code> статей указывает на <code>r2.dev</code>.</li></ul>
+<h3 id="s16">2.7. React #418 на <code>/kk</code> · 1–2 ч · (TASKS 5)</h3>
+<h2 id="s17">Фаза 3 — контент и авторитет (месяц 2)</h2>
+<h3 id="s18">3.1. E-E-A-T: авторы, политики, методики · 1–2 недели (контент)</h3>
+<ul class="plain"><li><strong>Сделать:</strong> страницы авторов с биографией, опытом, ссылками; подпись и <code>Person</code> — одно имя; редакционная политика и методика рейтингов брокеров и бирж; в рейтинге — порядок по методике, партнёрство отмечено отдельно; страница контактов (сейчас <code>/en/contacts</code> — 404); ссылки на первоисточники в новостях; разметка подзаголовков <code>h2</code> вместо <code>&lt;p&gt;&lt;strong&gt;</code>.</li><li><strong>Провал, если:</strong> через 2–3 месяца нет роста показов статей аналитики в GSC при прочих равных.</li></ul>
+<h3 id="s19">3.2. Программные страницы: меньше и лучше · 1–2 недели</h3>
+<ul class="plain"><li><strong>Сделать:</strong> убрать из индекса мем-токены с ничтожной капитализацией (<code>memory</code>, <code>company</code>, <code>claude</code>…), склеить дубли (<code>bnb</code> = <code>binancecoin</code>, <code>xrp</code> = <code>ripple</code>) 301-редиректом; поднять уникальную часть шаблонов выше порога плагина 30 % (сейчас монеты 26–33 %, акции 18–24 %, валютные пары 13–20 %); title/H1 акций — название компании, а не тикер; <code>noindex</code> для почти пустых <code>de</code>-страниц монет и акций до наполнения.</li><li><strong>Зависит:</strong> от решения владельца по объёму (UNM-247: «все пары оставить»).</li><li><strong>Провал, если:</strong> в GSC растёт «Просканировано, но не проиндексировано» по программным шаблонам.</li></ul>
+<h3 id="s20">3.3. SXO ключевых страниц · 3–5 дней</h3>
+<ul class="plain"><li><strong>Сделать:</strong> конвертер первым блоком на <code>/currency/{пара}</code> (в выдаче «usd to eur» 9 из 9 — конвертеры); title «Bitcoin price…» у <code>/coin/bitcoin</code> и отличный от него у <code>/news/topic/bitcoin</code>; title конвертера = его H1; календарь — без дублей событий, с часовым поясом, прогнозами и странами кроме США; таблица брокеров в SSR.</li></ul>
+<h3 id="s21">3.4. Сущность бренда · постоянно</h3>
+<ul class="plain"><li><strong>Сделать:</strong> одно написание бренда везде; <code>Organization</code> с sameAs на официальные соцсети; страница бренда в Wikidata (отличить от Unum Group, Q143435); разрешить вопрос, какой X-аккаунт официальный.</li><li><strong>Отслеживать:</strong> упоминания бренда (Telegram, YouTube, X), branded queries в GSC.</li></ul>
+<h2 id="s22">Фаза 4 — мониторинг (постоянно)</h2>
+<ul class="plain"><li><strong>Подключить данные, которых не хватило этому аудиту:</strong> API-ключ Google (PSI + CrUX), доступ к Search Console, по возможности GA4. Без них нельзя ни подтвердить эффект шагов 1–3, ни измерить INP.</li><li><strong>Базовая линия для сравнения:</strong> зафиксировать текущее состояние (<code>seo-drift baseline</code> плагина или повторный прогон тулкита) и повторить аудит после фазы 1 и после фазы 2.</li><li><strong>Трекеры до согласия</strong> (<code>_ga</code>, <code>_fbp</code>, <code>_ym_*</code> ставятся до выбора в cookie-плашке) — передать в Privacy/Compliance; это не SEO, но риск для бизнеса.</li><li><strong>Что смотреть в следующем аудите:</strong> покрытие sitemap и долю 200 в нём; показы <code>zh/ko/de</code>; CrUX LCP/INP по origin; число страниц «Просканировано, но не проиндексировано»; E-E-A-T-оценку статей с новыми страницами авторов.</li></ul>
+</div>

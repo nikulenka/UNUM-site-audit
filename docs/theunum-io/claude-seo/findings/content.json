@@ -1,0 +1,133 @@
+{
+ "name": "Content Quality",
+ "score": 40,
+ "score_breakdown": {
+  "eeat_total": 36,
+  "experience": "7/20",
+  "expertise": "9/25",
+  "authoritativeness": "7/25",
+  "trustworthiness": "13/30",
+  "ai_citation_readiness": 50,
+  "note": "Эвристики claude-seo v2.5.0, не внутренние сигналы Google. YMYL. Основа — en: 19 новостей, 47 статей аналитики, 44 шаблонные страницы, 11 страниц доверия, 3 статьи в 2–8 локалях; проверено 03.11.2026."
+ },
+ "what_works": [
+  "Аналитика содержательная: медиана 2 615 слов (958–7 825), 8–12 H2, таблицы, собственные графики; в 38 из 47 статей есть ссылки на первоисточники (медиана 4) — opec.org, iea.org, eia.gov, sec.gov, federalreserve.gov, trendforce.com.",
+  "На всех текущих новостях и статьях видны автор со ссылкой на его страницу, дата публикации и дата правки; в NewsArticle есть author.url, datePublished, dateModified.",
+  "На юридических страницах (Disclaimer, Terms, Privacy) указаны юрлицо Unum Innovations FZCO, IFZA License No. 40871, адрес в Dubai Silicon Oasis, email и Last Updated 25 June 2026; Disclaimer прямо раскрывает, что сайт не финансовый советник и получает вознаграждение от партнёров.",
+  "На всех 15 текущих новостях есть дисклеймер «not financial advice».",
+  "10 из 14 страниц /commodity/* — с уникальным текстом на 1 955–5 125 слов; страницы брокеров пересекаются лишь на 24–32 % и разбирают типы счетов.",
+  "Переводы настоящие, а не копии: ar/zh/kk/ko версии написаны своим письмом.",
+  "metadata_template.py по 137 страницам en: site_risk low, templated_ratio 0.0, шаблонных CTA нет; content_quality.py не нашёл «воды» и ИИ-штампов в аналитике (filler 0, ai_pattern 0–10)."
+ ],
+ "findings": [
+  {
+   "title": "Партнёрские ссылки на CFD-брокера Axi в аналитике не помечены как реклама",
+   "severity": "High",
+   "description": "В 5 из 47 статей /en/analysis/read/* в редакционный текст встроена ссылка go.theunum.io/tmo2p4al (302 на axi-solaris.com/eu/live-account?…&affid=44272). У неё rel=\"noopener noreferrer\", без sponsored/nofollow, на странице нет пометки «реклама» или «партнёрский материал»; в 2 из 5 статей нет даже дисклеймера. Это противоречит собственным Disclaimer §4 («clearly labelled») и Terms («distinguished from editorial content at all times») и требованию Google помечать партнёрские ссылки.",
+   "recommendation": "Добавить rel=\"sponsored noopener\" ко всем go.theunum.io/* (и в редакторе, и в рендере); в статьях с партнёрскими ссылками поставить пометку «Advertising / Partner content» и предупреждение о рисках CFD; проверить переводы во всех локалях.",
+   "evidence": "/en/analysis/read/how-silver-prices-will-behave-after-fed-rate-hike — анкор «View CFD conditions for silver at AXI», дисклеймера нет; /en/analysis/read/what-will-happen-bitcoin-growth-factors-risks-three-scenarios-coming-months — «Axi Copy Trading», дисклеймера нет; плюс ai-boom-borrowed-money…, who-will-buy-bitcoin-next…, why-bitcoin-delivers-less-profit…; curl -sI https://go.theunum.io/tmo2p4al → 302, affid=44272."
+  },
+  {
+   "title": "В рейтинге брокеров партнёр стоит первым, хотя его оценка ниже, чем у пяти конкурентов",
+   "severity": "High",
+   "description": "/en/ratings/brokers (таблица рендерится на клиенте): №1 — Axi с меткой «TRUSTED PARTNER» и оценкой 8.7, кнопка «Open account» ведёт на go.theunum.io/z0lo3jsw (302 на партнёрский URL Axi, affid=44272), промо «Claim your First Deposit Bonus». Ниже стоят Pepperstone 9.2, IC Markets 9.0, Interactive Brokers, Vantage, Saxo Bank по 8.9. «Open account» есть только у партнёра. Методики нет (/en/methodology → 307 на /en/login), веса оценки не раскрыты («Weighted score, not the average of the bars»), у страниц брокеров нет автора и даты обзора.",
+   "recommendation": "Сортировать по оценке, а партнёра показывать отдельным блоком «Sponsored» вне нумерации (или переименовать метку и пояснить её рядом); опубликовать методику (критерии, веса, источники, дата пересмотра) и сослаться на неё; добавить автора и «Reviewed on» на страницы брокеров; рекламу CFD (бонус, плечо 1:1000) отдать на юридическую проверку.",
+   "evidence": "Playwright desktop и mobile 03.11.2026: строки таблицы «1 | Axi … 8.7 | Open account», «2 | Pepperstone … 9.2», «3 | IC Markets … 9»; в SSR — 3 раза «TRUSTED PARTNER» и одна запись isPartner\":true; curl -sI https://go.theunum.io/z0lo3jsw → 302 на axi-solaris.com, affid=44272."
+  },
+  {
+   "title": "Автоссылки ведут на мем-токены вместо компаний, о которых идёт речь",
+   "severity": "High",
+   "description": "Движок автоссылок привязывает названия компаний к одноимённым токенам с капитализацией в тысячи долларов, а страницы инструментов подбирают новости по совпадению строки. Для YMYL это фактическая ошибка.",
+   "recommendation": "Ограничить автоссылки словарём проверенных сущностей (тикер + тип актива) с учётом раздела статьи; не ссылаться на монеты ниже порога капитализации; новости подбирать по ID сущности; исправить найденные ссылки.",
+   "evidence": "/en/analysis/read/apple-increases-revenue-but-loses-margin-whats-risk-stocks: «Apple» → /ru/coin/apple-2 («Market-cap rank: #10102. Market cap for Apple: 17.44K»); /en/news/read/analysts-forecast-s-p-500-earnings-at-500-by-2028: «Oracle» → /ru/coin/oracle-4 (#11598, 10.08K); /en/stock/rtx (Raytheon) показывает новость «Nvidia GeForce RTX 5080 Prices Reach $2,000»; /en/stock/gold-2 (БПИФ, цена 2.65) — новости о спотовом золоте."
+  },
+  {
+   "title": "Массовые шаблонные страницы с одинаковым текстом, включая мем-токены и дубли",
+   "severity": "High",
+   "description": "Текст /coin/* совпадает на 86–96 % (6-словные шинглы после замены чисел и названия), /stock/rtx и /stock/msci — на 100 %, акции и монеты — на 85 %; шаблон сам говорит: «A consistent template makes it easier to scan different TheUnum hubs». В тексте сырые числа и ISO-время («77,644.9455332… updated at 2026-11-03T18:58:01.371Z»). В живом sitemap en 231 монета, среди них индексируемые мем-токены: memory (капитализация 0.32), company, blackrock, claude, elon-musk, scamcoin, eat-trade-fart. Полные дубли с canonical на себя: bnb = binancecoin, xrp = ripple. Пары — 94–112 слов, биржи — 85–217, 4 агротовара — 156–166 слов. Риск по политике о массовом контенте (scaled content abuse).",
+   "recommendation": "Индексировать монеты по порогу (капитализация или наличие своих материалов), остальным — noindex и исключение из sitemap; склеить дубли 301; заменить генерический блок данными сущности и своей аналитикой, округлять числа; добавить название компании в title, H1 и description акций; доработать 4 агротовара.",
+   "evidence": "overlap 6-gram: bitcoin vs dog-with-apple-in-mouth 91 %/95 %, rtx vs msci 100 %, bnb vs binancecoin 100 %, xrp vs ripple 100 %; /en/coin/memory — «Market-cap rank #16205», капитализация 0.32, robots index, follow; /en/commodity/corn — 156 слов, «What is Corn?» → «CBOT corn continuous front-month futures series.»"
+  },
+  {
+   "title": "Авторство без экспертизы: нет биографий, имя «Жека» в title, анонимный «Editor»",
+   "severity": "Medium",
+   "description": "Все 47 статей аналитики — Ksenia Pivneva, все 15 текущих новостей — Evgenia Sliv. На страницах авторов только список статей: ни фото, ни биографии, ни квалификации. /en/authors/zheka — title «Жека | UNUM», Person.name «Жека», при этом подпись «Evgenia Sliv»; /en/authors/kseniya-pivneva — title «Ксения Пивнева | UNUM»; /en/authors — title «UNUM». Имя пишется по-разному в разных локалях (Evgenia/Eugenia Sliv, Sliv Evgeniya; Ksenia/Kseniya). Старые новости подписаны «Editor» без ссылки и без author в JSON-LD.",
+   "recommendation": "Биография, фото, опыт и профили (sameAs) на страницах авторов; jobTitle, image, sameAs в Person; одно написание имени; title страницы автора — на языке локали; материалы от «Editor» привязать к реальным авторам или к странице редакции.",
+   "evidence": "curl /en/authors/zheka → <title>Жека | UNUM</title>, H1 «Evgenia Sliv»; /en/news/read/meta-plans-to-secure-nuclear-power-to-expand-ai-infrastructure — «2/12/2026 • Editor», author в JSON-LD нет."
+  },
+  {
+   "title": "Новости без ссылок на первоисточники",
+   "severity": "Medium",
+   "description": "В 19 из 19 проверенных новостей en нет ни одной внешней ссылки: источники названы только по имени (например, «said Ed Yardeni, president of Yardeni Research»). В аналитике первоисточники есть в 38 из 47 статей.",
+   "recommendation": "Добавить в шаблон новости обязательное поле Source со ссылкой на первоисточник и выводить его под текстом.",
+   "evidence": "/en/news/read/analysts-forecast-s-p-500-earnings-at-500-by-2028, /en/news/read/morgan-stanley-downgrades-coinbase-bearish-halves-price-target, /en/news/read/tom-lee-calls-binance-hack-constructive-ethereum — внешних ссылок в теле 0."
+  },
+  {
+   "title": "Нет редакционной политики, методики и обещанной рекламной политики; контакты — 404",
+   "severity": "Medium",
+   "description": "Disclaimer и Terms ссылаются на «Advertising and Partnerships Policy», но ссылки нет, а проверенные адреса отдают 404. Редакционной политики, политики исправлений и методики рейтингов нет. /en/contacts — 404, хотя есть в отдаваемом sitemap. About — 174 слова без команды и юрлица. Юрлицо и лицензия в подвале видны только после клиентского рендеринга (в SSR нет <footer>). На /en/advertising продаются «Native article … in editorial voice», но не сказано, как они помечаются.",
+   "recommendation": "Опубликовать Editorial Policy (источники, фактчекинг, машинный перевод и ИИ, исправления), Advertising and Partnerships Policy и Ratings Methodology и сослаться на них из подвала, About и статей; восстановить /en/contacts (или 301 на /en/support) с юрлицом и адресом; расширить About; отдавать подвал в SSR.",
+   "evidence": "404: /en/advertising-policy, /en/advertising-and-partnerships-policy, /en/partnership-policy, /en/partners-policy, /en/editorial-policy, /en/editorial, /en/contacts; /en/about — 174 слова; в SSR /en/about «FZCO» есть только в JSON (\"companyInfo\")."
+  },
+  {
+   "title": "Признаки непроверенного машинного перевода",
+   "severity": "Medium",
+   "description": "Локальные версии выходят почти одновременно и структурно идентичны: новость Tom Lee — ru/ko/de/es/en за 11 секунд (14:15:35–14:15:46 UTC); аналитика Apple — по 127 абзацев в 7 локалях. Исходник — ru (транслит-slug'и в en: rynok-truda-ssha-pod-mikroskopom…, kogda-traditsionnye-finansovye-rynki…; категории /en/analysis/ekonomika). Артефакты: «Robinhood has slashed 10% of the state», «12-kubitus and 16-kubitus codes», «reduced quantum calculus». Теги — транслитом: Vzlom, Vvp, Frs, Analitika, Rynok, Mstiteli. О машинном переводе нигде не сказано.",
+   "recommendation": "Вычитка носителем (хотя бы для en и аналитики), словарь терминов для MT, перевод тегов через справочник, en-slug'и из английского заголовка, упоминание процесса в Editorial Policy; старые новости с ошибками исправить или снять с индексации.",
+   "evidence": "/en/news/read/robinhood-has-reduced-its-staff-by-10-and-will-spend-28-million-to-simplify-its-governance-structure; /en/news/read/microsoft-and-quantinuum-reduced-quantum-calculus-logic-errors-by-800-times; время публикации ru 14:15:35.284Z, ko 14:15:37.967Z, de 14:15:40.586Z, es 14:15:42.262Z, en 14:15:46.760Z."
+  },
+  {
+   "title": "Внутренние ссылки из всех локалей ведут на русские страницы",
+   "severity": "Medium",
+   "description": "В статьях аналитики en 89 внутренних ссылок (в 27 из 47 статей), и все на /ru/; на /en/ — 0. В новостях en 17 ссылок в 11 из 19 статей, тоже все на /ru/. Анкоры английские, страницы — на русском. То же в de и es версиях.",
+   "recommendation": "При переводе переписывать внутренние ссылки на ту же локаль (по ID материала через карту hreflang) и пересобрать опубликованные материалы.",
+   "evidence": "/en/analysis/read/apple-increases-revenue-but-loses-margin-whats-risk-stocks: «“Export Price of DRAM Chips Increased by 401% Over the Year”» → https://theunum.io/ru/news/read/eksportnaya-tsena-mikroshem-operativnoy-pamyati-vyrosla-na-401percent-za-god."
+  },
+  {
+   "title": "Дисклеймер есть не везде",
+   "severity": "Medium",
+   "description": "В 9 из 47 статей аналитики en нет ни блока ArticleDisclaimer, ни текста «not financial advice» (в двух из них есть партнёрская ссылка Axi); ещё 4 старые новости без дисклеймера.",
+   "recommendation": "Выводить дисклеймер шаблоном на всех /news/read/* и /analysis/read/*.",
+   "evidence": "Без дисклеймера: fed-ecb-opec-what-will-drive-markets-from-october-5-11, how-silver-prices-will-behave-after-fed-rate-hike, what-will-happen-bitcoin-growth-factors-risks-three-scenarios-coming-months, rynok-truda-ssha-pod-mikroskopom-chto-budet-dvigat-rynki-28-sentyabrya-4 и ещё 5."
+  },
+  {
+   "title": "В meta description товаров попали служебные заметки разработчиков",
+   "severity": "Medium",
+   "description": "6 из 14 description /en/commodity/* содержат внутренние требования ТЗ вместо описания для сниппета.",
+   "recommendation": "Переписать 6 description и проверить источник данных CMS на другие служебные поля.",
+   "evidence": "gold, silver: «Provider methodology must be displayed with the quote.»; brent-crude, wti-crude, henry-hub-natural-gas: «The displayed contract and rollover rule must be shown with every quote.»; ttf-natural-gas: «Wave-2 fill via delayed Yahoo chart symbol TTF=F with source attribution.»"
+  },
+  {
+   "title": "Рейтинги бирж: оценки при пустых данных и неподтверждённых лицензиях",
+   "severity": "Medium",
+   "description": "/en/ratings/exchanges/binance-us — «3.4 / 10», «Regulation 1.5», «Safety 1.2» при пустых «Maker / taker —», «Spot maker —»; в лицензиях — «VARA · VL/24/04/001 · Verified in register: No»; описание обещает «over 100 cryptocurrencies», рядом — «Listed assets: 204». /en/ratings/exchanges/tokpie — 85 слов, «About: Spot · Hong Kong». /bitbaby — рекламный текст без источника. Автора и даты нет.",
+   "recommendation": "Не показывать итоговую оценку без минимума заполненных критериев; лицензии без подтверждения не показывать или помечать «не подтверждено»; указывать источник данных и дату; описания писать редакцией.",
+   "evidence": "curl -s -H 'Accept-Language: en' https://theunum.io/en/ratings/exchanges/binance-us → «VL/24/04/001 … Verified in register No»."
+  },
+  {
+   "title": "Непрофильный контент под финансовым дисклеймером",
+   "severity": "Low",
+   "description": "В финансовой ленте выходит новость о мече Таноса (рубрика World, тег «Mstiteli») с дисклеймером «does not constitute financial advice».",
+   "recommendation": "Не публиковать развлекательные новости в финансовой ленте или вынести их в раздел с noindex.",
+   "evidence": "/en/news/read/marvel-fans-have-been-speculating-seven-years-about-origin-thanos-sword-that"
+  },
+  {
+   "title": "Пометка «edited» ничего не значит; время без часового пояса",
+   "severity": "Low",
+   "description": "В 41 из 47 статей аналитики и во всех текущих новостях время правки отличается от публикации на 0–3 секунды; время показано без часового пояса (14:15:46Z выводится как «05:15 PM», то есть UTC+3).",
+   "recommendation": "Показывать «Updated» только при содержательной правке и указывать часовой пояс.",
+   "evidence": "/en/news/read/tom-lee-calls-binance-hack-constructive-ethereum: «11/3/2026, 05:15 PM • Evgenia Sliv (edited: 11/3/2026, 05:15 PM)»."
+  }
+ ],
+ "not_checked": [
+  "Внешний авторитет (ссылки, упоминания, отзывы о бренде) — данных нет.",
+  "Трафик, позиции, CTR — нет доступа к GSC, GA4, DataForSEO.",
+  "Сверка чисел в статьях с первоисточниками — проверены только привязки сущностей и наличие ссылок.",
+  "Точность данных брокеров и бирж (лицензии, спреды, депозиты) по реестрам регуляторов.",
+  "Качество перевода в ru/es/de/kk/ar/zh/ko носителем — сравнивались только структура и метаданные трёх статей.",
+  "Шаблоны проверены выборочно: монеты 15 из 231, акции 3 из 20, биржи 3 из 162, брокеры 3 из 21, пары 3 из 14.",
+  "Соответствие рекламы CFD (бонус за депозит, плечо 1:1000) требованиям регуляторов — нужна юридическая проверка.",
+  "Оригинальность изображений, подкасты из About, комментарии и UGC.",
+  "Что Googlebot видит из клиентского рендеринга (подвал, таблица рейтинга, ответы FAQ) — проверено только Playwright."
+ ]
+}

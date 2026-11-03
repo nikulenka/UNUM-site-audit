@@ -1,0 +1,110 @@
+{
+  "name": "Performance (CWV)",
+  "score": 40,
+  "what_works": [
+    "Статика /_next/static/* (117 проверенных файлов с главной: 75 CSS, 41 JS, 1 шрифт): все 200 и Cache-Control: public, max-age=31536000, immutable.",
+    "Текстовые ресурсы сжимаются gzip (Lighthouse uses-text-compression: pass; HTML /en 558767 Б -> 95953 Б по сети).",
+    "Скрипты загружаются с async, шрифт woff2 с preload, font-display: pass.",
+    "Размер DOM небольшой: 554-1155 элементов (порог плагина 1500).",
+    "CLS в lab в основном мал: 0-0.041 на 4 из 5 страниц (исключение: /coin/bitcoin, см. находку).",
+    "TTFB документа по Lighthouse: 214-843 мс по 30 прогонам (медиана 363 мс), в целом ниже порога 800 мс из плагина, но с выбросами.",
+    "На desktop-профиле Lighthouse TBT мал: 8-106 мс (медианы 37-90 мс).",
+    "Настроены preconnect/dns-prefetch на api.theunum.io и r2.dev."
+  ],
+  "findings": [
+    {
+      "title": "Сайт отдаётся только по HTTP/1.1 при 166-297 запросах на страницу",
+      "severity": "High",
+      "description": "nginx/1.28.3 не согласует HTTP/2: curl --http2 -v показывает 'ALPN: server accepted http/1.1', http_version=1.1; Alt-Svc нет; api.theunum.io тоже http/1.1. Lighthouse uses-http2: 173 (home mobile) - 255 (home desktop) запросов не по HTTP/2, по страницам 140-258. В Chromium на /en desktop 213 из 250 ресурсов по http/1.1; из 104 CSS-запросов 70-74 начинали отправку более чем через 200 мс после постановки в очередь (максимум 0.72-1.1 с по 4 страницам/профилям). На странице десятки CSS/JS-чанков, HTTP/1.1 сериализует их и ухудшает FCP/LCP, особенно на мобильной сети.",
+      "recommendation": "Включить http2 on; (nginx >= 1.25.1) на theunum.io и api.theunum.io, по возможности HTTP/3; после этого повторить замер.",
+      "evidence": "curl -sS -v --http2 -o /dev/null -H 'Accept-Language: en' https://theunum.io/en 2>&1 | grep ALPN -> 'ALPN: server accepted http/1.1'; Lighthouse 12.8.2 (локально) lh/*_mobile.json -> uses-http2 (home mobile 173 запросов)."
+    },
+    {
+      "title": "LCP-элемент - рекламный баннер-скин с fetchPriority=low, грузятся оба варианта темы, хост r2.dev",
+      "severity": "High",
+      "description": "LCP-элемент на 4 из 5 страниц в LH-mobile (/en, coin, converter, usd-eur) и на 5 из 5 в Chromium desktop - div.SiteShell > a.ServedBanner > picture > img.ServedBanner-img (rel=sponsored, ссылка go.theunum.io/tpgltbyy), разметка <img fetchPriority=\"low\" sizes=\"100vw\" width=\"2600\" height=\"1080\">. Lighthouse network-requests: оба варианта (light и dark) скачиваются сразу с приоритетом Low (desktop 185+71 КиБ, mobile 15+5 КиБ). LCP-подчасти (медианы LH): /en mobile TTFB 1029 / load delay 2882 / load time 1856 / render delay 4925 мс; coin mobile 679/1289/1941/3446; converter mobile 660/771/1609/4638; usd-eur mobile 840/1402/1555/5060; desktop render delay 998-2511 мс. Preload с fetchPriority=high на /en стоит на картинке первой новости (b11feb8f-.../large.webp), а не на баннере; preload_check.py 'preload_lcp_candidate: true' не соответствует фактическому LCP. Картинки раздаются с публичного r2.dev (Server: cloudflare, Cache-Control immutable, заголовка cf-cache-status нет); по документации Cloudflare r2.dev предназначен для разработки, сверить перед правкой.",
+      "recommendation": "Решить, что должно быть LCP: если баннер, то отдавать его с fetchPriority=high и preload (imagesrcset) только для активной темы/viewport; если контент, не дать баннеру конкурировать. Рендерить и грузить только вариант активной темы. Раздавать картинки через custom domain с CDN-кэшем вместо r2.dev.",
+      "evidence": "lh/home_r1_mobile.json -> largest-contentful-paint-element; /en HTML: <img class=\"ServedBanner-img\" ... fetchPriority=\"low\" ...>; curl -sI .../media/a6723ca1-ce3a-4c6a-a017-892465d244dc/desktop.webp (нет cf-cache-status); PerformanceObserver LCP: element img.ServedBanner-img, desktop 5104/4384/2948/1736/2412 мс."
+    },
+    {
+      "title": "Тяжёлый JS: на мобильном профиле TBT 594-1697 мс, main-thread 7.2-9.1 с",
+      "severity": "High",
+      "description": "На /en 41 <script src> (coin 34, converter 33, usd-eur 37, news 41), ~574.7 КБ по сети (gzip). Чанк 0-4srap-ffvu1.js (react-dom + hydrateRoot, 204607 Б распакованный, 64629 Б gzip) даёт 3388 мс scripting на home mobile (прогон 1) и 4481 мс на converter mobile; чанк 2k8p3x4l65g4t.js (697698 Б, 172 КиБ по сети, polyfill, core-js-pure 3.32.2) без source map. LH-mobile (медианы): TBT 832-1231 мс (разброс 594-1697), bootup-time 5.1-6.9 с, mainthread-work 7.2-9.1 с, unused-javascript 223-353 КиБ, legacy-javascript 26-27 КиБ. На LH-desktop TBT 37-90 мс, bootup 0.75-2.4 с, то есть проблема на слабом мобильном CPU (симуляция x4). INP по field недоступен.",
+      "recommendation": "Сократить клиентский JS: серверные компоненты, динамический import() для виджетов ниже первого экрана (графики, конвертер), убрать legacy-полифиллы через browserslist, разобрать состав 697 КБ-чанка; внедрить RUM web-vitals для INP.",
+      "evidence": "lh/*_mobile.json -> total-blocking-time, bootup-time, mainthread-work-breakdown, unused-javascript, legacy-javascript; curl --compressed https://theunum.io/_next/static/chunks/0-4srap-ffvu1.js | wc -c = 204607."
+    },
+    {
+      "title": "Много render-blocking CSS: 49-84 stylesheet-ссылок в head на страницу",
+      "severity": "High",
+      "description": "/en: 75 <link rel=stylesheet> в head (73 чанка Next с data-precedence + /flags/flags.css + /fonts/cryptofont.css); coin 61, converter 49, usd-eur 66, news 84. JS не блокирует (async), CSS блокирует рендер. Lighthouse render-blocking-resources: оценка экономии 2605-4415 мс на LH-mobile и 1168-2227 мс на LH-desktop (медианы по страницам), 24-59 ресурсов в списке. Суммарно 85.5 КБ CSS по сети на /en. В сочетании с HTTP/1.1 запросы стоят в очереди.",
+      "recommendation": "Уменьшить число CSS-чанков (объединить, проверить опцию Next.js для стратегии разбиения CSS, если версия поддерживает), встроить критический CSS, остальное подгружать неблокирующе; flags.css и cryptofont.css вынести с критического пути; пересчитать после включения HTTP/2.",
+      "evidence": "curl --compressed -H 'Accept-Language: en' https://theunum.io/en -> подсчёт <link rel=\"stylesheet\"> в <head> = 75; lh/*.json -> render-blocking-resources."
+    },
+    {
+      "title": "HTML не кэшируется (no-store): нет bfcache и CDN-кэша, документ крупный",
+      "severity": "Medium",
+      "description": "Для HTML: cache-control: private, no-store, no-cache, must-revalidate и cdn-cache-control: no-store; признаков CDN нет (nginx/1.28.3). Lighthouse server-response-time 214-843 мс по 30 прогонам (медиана 363), Chromium responseStart 358-895 мс; при конкурентных прогонах curl TTFB доходил до 1.3-2.2 с. /en: 558767 Б распакованный, 95953 Б gzip, из них ~274 КБ (49%) - inline RSC-payload (self.__next_f); coin 242649, usd-eur 301933, news 267631 Б. Lighthouse bf-cache: fail ('Pages with cache-control:no-store cannot enter back/forward cache'). preload_check.py: score 50 на /en и 25 на coin, Speculation Rules нет.",
+      "recommendation": "Для публичных страниц разрешить кэш (s-maxage + stale-while-revalidate / ISR), снять no-store там, где нет персональных данных; рассмотреть CDN; сократить RSC-payload на главной.",
+      "evidence": "curl -sS -D - -o /dev/null -H 'Accept-Language: en' https://theunum.io/en; lh/home_r1_mobile.json -> bf-cache; claude-seo run preload_check.py https://theunum.io/en --json."
+    },
+    {
+      "title": "Публичная статика отдаётся с no-store; два render-blocking CSS на каждой странице",
+      "severity": "Medium",
+      "description": "/flags/flags.css (200897 Б, ~48 КиБ по сети), /fonts/cryptofont.css (94171 Б, ~19 КиБ), /favicon.ico, /icons/*.svg, /flags/circle/*.svg приходят с Cache-Control: private, no-store, no-cache, must-revalidate (по-видимому, глобальная настройка заголовков), тогда как /_next/static/* - immutable. Оба CSS подключены в head как блокирующие, ~67 КиБ по сети повторно на каждый просмотр. Lighthouse unused-css-rules: 63 КиБ экономии.",
+      "recommendation": "Раздавать статику из public/ с max-age (лучше хэш в имени + immutable); flags.css загружать лениво/по необходимости; убрать с критического пути.",
+      "evidence": "curl -sI -H 'Accept-Encoding: gzip' https://theunum.io/flags/flags.css (Cache-Control: private, no-store, no-cache, must-revalidate; Content-Length 200897); то же для /fonts/cryptofont.css (94171), /favicon.ico."
+    },
+    {
+      "title": "Сторонние скрипты аналитики блокируют main-thread 313-604 мс (LH-mobile) и стартуют до выбора в cookie-плашке",
+      "severity": "Medium",
+      "description": "На старте: gtag (G-NGFNL1SNTC, 194 КиБ), Meta Pixel (fbevents 111 КиБ + конфиг 35 КиБ), Яндекс.Метрика (tag.js 69 КиБ, id 105103294, Вебвизор), в head <link rel=preload as=script> на gtag. Lighthouse third-party-summary, блокировка main-thread на LH-mobile (медианы по 3 прогонам): home 457 мс, coin 604, news 378, converter 523, usd-eur 313; в прогоне 1: GTM 402/673 мс (home/converter), Facebook 106/224, Яндекс 48/26. Неиспользуемый JS: GTM 78 КиБ, Facebook 43, Метрика 35. На LH-desktop блокировка 0-29 мс. Побочно (для Privacy/Compliance, юридическую оценку не даю): свежий Playwright-контекст без кликов при видимой cookie-плашке за 5 с обращается к googletagmanager.com, connect.facebook.net, mc.yandex.ru/.com, stats.g.doubleclick.net, region1.analytics.google.com и ставит _ga, _ga_NGFNL1SNTC, _fbp, _ym_uid, _ym_d, _ym_isad, yandexuid, yuidss и др.",
+      "recommendation": "Грузить аналитику и пиксели после согласия и после load/простоя, убрать preload gtag из head, рассмотреть серверный GTM/Partytown.",
+      "evidence": "lh/*_mobile.json -> third-party-summary, unused-javascript; work-perf/extra_results.json -> preconsent_hosts, preconsent_cookies."
+    },
+    {
+      "title": "Крупные нерезайзнутые изображения новостей: 0.8-2.2 МиБ потенциальной экономии",
+      "severity": "Medium",
+      "description": "large.webp карточек по 143-213 КиБ с r2.dev напрямую; на /en 11 картинок/1423 КиБ с r2.dev (mobile) и 18/2516 КиБ (desktop). Lighthouse uses-responsive-images: 1252 КиБ (home mobile), 2223 КиБ (home desktop), по остальным страницам 813-1139 КиБ; modern-image-formats 35-43 КиБ; offscreen-images 4-71 КиБ. Вес страницы (total-byte-weight): 2.49-3.03 МиБ mobile, 3.10-4.53 МиБ desktop. Картинки coingecko без Cache-Control (cacheLifetime 0).",
+      "recommendation": "Отдавать картинки в размерах отображения (srcset/sizes), использовать оптимизатор изображений или готовые размеры при загрузке в R2, лениво подгружать всё ниже первого экрана.",
+      "evidence": "lh/home_r1_mobile.json -> uses-responsive-images, network-requests (resource-summary: image 25 запросов, 1512 КиБ)."
+    },
+    {
+      "title": "CLS на /en/coin/bitcoin превышает 0.1 в реальном Chromium на мобильном размере",
+      "severity": "Medium",
+      "description": "Playwright Chromium 375x812 DPR2 mobile: CLS = 0.132 в 3 из 3 прогонов (порог good 0.1). Сдвиги: section.MarketHubMainExtras_section_news 0.0667 на 2186 мс, QuoteRelatedCards 0.0156, QuoteChartPanel-changes/QuoteRelatedCards 0.0496. Другие замеры: LH-mobile 0.07 (3/3), LH-desktop 0.037-0.072, Chromium desktop 0.0466; converter Chromium mobile 0.038-0.0555, LH 0.041 (норма). Это lab, не field.",
+      "recommendation": "Зарезервировать место (min-height/skeleton) под клиентски дорисовываемые секции новостей и похожих монет на /coin/*.",
+      "evidence": "work-perf/extra_results.json -> cls_coin-bitcoin_mobile [0.132, 0.132, 0.132], clsent_coin-bitcoin_mobile; lh/coin_r*_mobile.json -> cumulative-layout-shift 0.07."
+    },
+    {
+      "title": "Нет Brotli и Speculation Rules",
+      "severity": "Low",
+      "description": "При Accept-Encoding: br сервер отдаёт /en без сжатия (558735 Б), gzip работает (95637 Б). preload_check.py: speculation_rules.inline_blocks = 0.",
+      "recommendation": "Включить Brotli на nginx; добавить Speculation Rules для ключевых переходов (после снятия no-store).",
+      "evidence": "curl -sS -o /dev/null -H 'Accept-Encoding: br' -w '%{size_download}' https://theunum.io/en -> 558735."
+    },
+    {
+      "title": "Репозиторный Lighthouse-отчёт помечен desktop, но использует мобильный троттлинг",
+      "severity": "Info",
+      "description": "reports/theunum-io/lighthouse/*.json (03.11.2026, Lighthouse 12.8.2): formFactor desktop, но throttling rttMs 150, throughputKbps 1638.4, cpuSlowdownMultiplier 4 и UA moto g power. Для /en там perf 34, LCP 11053 мс, TBT 483 мс; мои LH-mobile медианы perf 37, LCP 10788, TBT 832; мои LH-desktop (--preset=desktop) perf 58, LCP 4644, TBT 66.",
+      "recommendation": "В сводках указывать профиль троттлинга; для настоящего desktop использовать --preset=desktop или явно задавать throttling в scripts/lighthouse.mjs.",
+      "evidence": "reports/theunum-io/lighthouse/en.json -> configSettings.throttling, emulatedUserAgent."
+    },
+    {
+      "title": "Field-данных (CrUX) нет: PSI без ключа недоступен, CrUX API требует ключ",
+      "severity": "Info",
+      "description": "PSI v5 отвечает 429 RESOURCE_EXHAUSTED, quota_limit defaultPerDayPerProject, quota_limit_value '0' (3 попытки). Нет loadingExperience (URL) и originLoadingExperience (origin). crux-only и lcp_subparts.py требуют ключ. CWV pass/fail по реальным пользователям и INP не определены.",
+      "recommendation": "Получить API-ключ Google (PSI+CrUX) или доступ к GSC/CrUX, либо внедрить RUM (web-vitals).",
+      "evidence": "curl 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https%3A%2F%2Ftheunum.io%2Fen&strategy=MOBILE' -> error.code 429, quota_limit_value '0'."
+    }
+  ],
+  "not_checked": [
+    "Field-данные CrUX (URL и origin), INP, LCP/CLS по реальным пользователям, подчасти LCP по CrUX: нет ключа, квота PSI = 0.",
+    "PSI-прогоны (Lighthouse 13.x): недоступны; цифры из локального Lighthouse 12.8.2, оценки сопоставимы, но не идентичны PSI.",
+    "Страницы вне выбранных пяти (charts, quotes, ratings и др.), другие локали (ru, es, kk, ar, zh, ko, de).",
+    "Реальные устройства и сети, Safari/Firefox, разные географические точки.",
+    "Поведение страниц после принятия/отклонения cookie-плашки.",
+    "Производительность интерактивных сценариев (конвертер, графики TradingView) и реальный INP.",
+    "Нагрузочное поведение сервера и влияние параллельных запросов на TTFB.",
+    "Реальный эффект правок: оценки Lighthouse 'Est savings' приблизительные."
+  ]
+}

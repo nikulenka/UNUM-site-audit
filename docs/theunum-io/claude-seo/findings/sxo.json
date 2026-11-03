@@ -1,0 +1,178 @@
+{
+ "name": "Search Experience (SXO)",
+ "score": 53,
+ "score_note": "SXO Gap Score, отдельно от SEO Health Score: среднее по 6 страницам (coin/bitcoin 64, currency/usd-eur 55, tools/converter 57, economic-calendar 41, ratings/brokers 39, news/topic/bitcoin 61). Выдача — WebSearch (США) на 03.11.2026, не Google: без PAA, рекламы, AI Overview; мусорные результаты отброшены.",
+ "page_type_alignment": [
+  {
+   "keyword": "bitcoin price",
+   "serp_dominant": "Blog/News «price today» 9/12 (многие устарели) + Tool 3/12",
+   "page": "/en/coin/bitcoin",
+   "page_type": "Tool",
+   "verdict": "ALIGNED по интенту, формат расходится"
+  },
+  {
+   "keyword": "usd to eur",
+   "serp_dominant": "Tool 9/9",
+   "page": "/en/currency/usd-eur",
+   "page_type": "Tool, конвертер последним блоком",
+   "verdict": "MISMATCH MEDIUM"
+  },
+  {
+   "keyword": "crypto converter",
+   "serp_dominant": "Tool ≈93%",
+   "page": "/en/tools/converter",
+   "page_type": "Tool",
+   "verdict": "ALIGNED"
+  },
+  {
+   "keyword": "economic calendar",
+   "serp_dominant": "смешанная: Tool 8/17, Blog 7/17",
+   "page": "/en/tools/economic-calendar",
+   "page_type": "Tool",
+   "verdict": "ALIGNED с большинством, без объясняющего слоя"
+  },
+  {
+   "keyword": "best forex brokers",
+   "serp_dominant": "Comparison 100%",
+   "page": "/en/ratings/brokers",
+   "page_type": "Comparison (таблица)",
+   "verdict": "ALIGNED по типу, нет редакционного слоя"
+  },
+  {
+   "keyword": "bitcoin news",
+   "serp_dominant": "фрагментированная: статьи 9/17, хабы 6/17",
+   "page": "/en/news/topic/bitcoin",
+   "page_type": "Хаб новостей",
+   "verdict": "ALIGNED с хабами"
+  }
+ ],
+ "personas": [
+  {
+   "persona": "Макротрейдер",
+   "page": "/en/tools/economic-calendar",
+   "relevance": 12,
+   "clarity": 12,
+   "trust": 5,
+   "action": 8,
+   "total": 37
+  },
+  {
+   "persona": "Покупатель брокера",
+   "page": "/en/ratings/brokers",
+   "relevance": 17,
+   "clarity": 14,
+   "trust": 5,
+   "action": 14,
+   "total": 50
+  },
+  {
+   "persona": "Отправитель денег",
+   "page": "/en/currency/usd-eur",
+   "relevance": 17,
+   "clarity": 11,
+   "trust": 15,
+   "action": 10,
+   "total": 53
+  },
+  {
+   "persona": "Читатель новостей о биткоине",
+   "page": "/en/news/topic/bitcoin",
+   "relevance": 18,
+   "clarity": 15,
+   "trust": 9,
+   "action": 12,
+   "total": 54
+  },
+  {
+   "persona": "Проверяющий цену",
+   "page": "/en/coin/bitcoin",
+   "relevance": 20,
+   "clarity": 21,
+   "trust": 11,
+   "action": 13,
+   "total": 65
+  },
+  {
+   "persona": "Держатель крипты",
+   "page": "/en/tools/converter",
+   "relevance": 22,
+   "clarity": 22,
+   "trust": 10,
+   "action": 12,
+   "total": 66
+  }
+ ],
+ "what_works": [
+  "Тип страницы совпадает с доминирующим или крупнейшим типом выдачи в 5 из 6 запросов (инструмент, котировка, сравнение, хаб новостей).",
+  "Первый экран mobile 375×812: на /en/coin/bitcoin видны цена и изменение (77,598.54, +0.91 %), на /en/tools/converter — конвертер целиком (From/To), на /en/ratings/brokers — регуляторы, депозит, спред и плечо.",
+  "Данные живые, с меткой времени; на /en/currency/usd-eur есть оговорка, что банк или обменник покажет другую сумму из-за спреда и комиссий, — это совпадает с сигналом выдачи «mid-market rate».",
+  "В таблице брокеров у каждого перечислены регуляторы (ASIC, FCA, CySEC…), а выдача выделяет регулирование как главный критерий.",
+  "В календаре есть фильтры Yesterday/Today/Tomorrow/Week и звёзды важности."
+ ],
+ "findings": [
+  {
+   "title": "«best forex brokers»: таблица без методики, партнёр первым, контент только на клиенте",
+   "severity": "High",
+   "description": "У всех сравнений в выдаче (fxempire «after testing 80 brokers», benzinga «best by category») есть методика, «best for», дата и автор. На /en/ratings/brokers ничего этого нет. Первое место — партнёр Axi с 8.7 выше Pepperstone 9.2 и IC Markets 9.0, с меткой «TRUSTED PARTNER» и единственной кнопкой «Open account» (go.theunum.io/z0lo3jsw). В серверном HTML таблицы нет (14 слов в main против 561 после рендеринга). H1 «Broker ratings», description 38 символов, schema WebPage.",
+   "recommendation": "Сортировать по оценке, партнёра вынести в блок «Sponsored»; 150–300 слов методики сверху со ссылкой на полную; разбивка «best for»; плюсы и минусы; дата Updated; таблица в SSR; интентный title; ItemList.",
+   "evidence": "Playwright desktop и mobile 03.11.2026: «TRUSTED PARTNER | 1 | Axi … 8.7 | Open account», «2 | Pepperstone … 9.2»; parse_html: h1 ['Broker ratings'], meta_description 'Compare brokers by rating and reviews.'"
+  },
+  {
+   "title": "«economic calendar»: ошибки в данных и одна страна",
+   "severity": "High",
+   "description": "Строка «FOMC 2026-11-03 4.00» повторяется в каждом дне с 03.11 по 10.11, включая субботу и воскресенье (8 строк в недельном виде); все события USD; Forecast везде «—»; числа без форматирования («163152000.00»); время без часового пояса; объясняющего текста нет, хотя 41 % выдачи — определения и гайды.",
+   "recommendation": "Убрать дубли событий; добавить страны с фильтром по стране и важности; заполнить Forecast или скрыть колонку; форматировать числа; показать часовой пояс и переключатель; добавить 150–250 слов «как читать календарь»; интентный title и description на 120–160 символов.",
+   "evidence": "https://theunum.io/en/tools/economic-calendar (Playwright): 'FOMC' — 8 вхождений, страны — только {'USD'}, раздел «Saturday, November 7th, 2026 … 15:00 | USD | FOMC | 2026-11-03 | 4.00»."
+  },
+  {
+   "title": "«usd to eur»: конвертер в конце страницы",
+   "severity": "Medium",
+   "description": "В выдаче 9 из 9 — конвертеры. На /en/currency/usd-eur первый экран mobile — курс и график, «Fiat converter» — последний блок main (символ 2 842 из 2 922), после «Latest news» и «About». H1 «USD/EUR», description склеен. Страницы /en/currency/* не попадают в отдаваемый sitemap (AUDIT P0-1).",
+   "recommendation": "Поставить конвертер сразу под курсом; H1 «US Dollar to Euro (USD/EUR) — rate and converter»; оговорку про mid-market и наценку банков — прямо под конвертером.",
+   "evidence": "Mobile-снимок 03.11.2026: первый экран — «USD/EUR 0.8933 -0.001709 (-0.19%)» и график; в DOM «Fiat converter | From | USD | To | EUR» в конце main."
+  },
+  {
+   "title": "«bitcoin price»: в title нет «price», каннибализация с хабом новостей и парами",
+   "severity": "Medium",
+   "description": "У /en/coin/bitcoin и /en/news/topic/bitcoin одинаковый title «Bitcoin | UNUM»; на тот же интент работают /en/pairs/btc-usd и /en/pairs/btc-usdt. В выдаче 9 из 12 — материалы «price today» с датой. Текст страницы шаблонный, с сырыми числами, источник котировок не назван.",
+   "recommendation": "Title «Bitcoin Price Today (BTC/USD) — Live Chart | UNUM», H1 «Bitcoin (BTC) price»; читаемая сводка цены с датой, округлением и источником; развести интенты coin/pairs/topic.",
+   "evidence": "parse_html: /en/coin/bitcoin title 'Bitcoin | UNUM', h1 ['Bitcoin']; /en/news/topic/bitcoin title 'Bitcoin | UNUM', description 'Bitcoin'; /en/pairs/btc-usd title 'BTC/USD: price, chart and performance'."
+  },
+  {
+   "title": "«crypto converter»: title не совпадает с H1, нет поясняющего слоя",
+   "severity": "Medium",
+   "description": "Конвертер на первом экране — хорошо. Но title «Currency converter | UNUM» против H1 «Crypto converter», description 32 символа, ни слова об источнике курса и комиссиях (ключевой сигнал выдачи: blockbee — «the displayed rate often omits transaction costs»), блок новостей на /en — на русском (AUDIT P1-7), schema без WebApplication.",
+   "recommendation": "Интентный title; 100–200 слов под конвертером (источник, частота обновления, комиссии не учтены); WebApplication.",
+   "evidence": "parse_html /en/tools/converter: title 'Currency converter | UNUM', h1 ['Crypto converter'], meta_description 'Convert crypto and fiat amounts.'; Playwright: «News | Криптовалюта | … Адам Бэк вновь раскритиковал BIP-110…»."
+  },
+  {
+   "title": "«bitcoin news»: хаб без слова «news» и без вводного текста",
+   "severity": "Low",
+   "description": "/en/news/topic/bitcoin: title «Bitcoin | UNUM», H1 «Bitcoin», description «Bitcoin», H2 нет, вводного текста нет.",
+   "recommendation": "Title «Bitcoin News Today — BTC Market Updates | UNUM», H1 «Bitcoin news», вводный абзац, ссылки на /en/coin/bitcoin и аналитику.",
+   "evidence": "parse_html /en/news/topic/bitcoin: h1 ['Bitcoin'], h2 [], meta_description 'Bitcoin'."
+  },
+  {
+   "title": "Короткие description у ключевых страниц",
+   "severity": "Low",
+   "description": "У 89 из 137 страниц en description короче 70 символов: конвертер (32), календарь (30), рейтинг брокеров (38), страницы брокеров («High leverage · Cyprus»).",
+   "recommendation": "Шаблонные description на 120–160 символов, где сказано, что получит пользователь.",
+   "evidence": "seo.json + extra/seo-live-sample.json, en: 89/137 с description < 70 символов."
+  },
+  {
+   "title": "Первый экран: рекламный баннер над H1",
+   "severity": "Info",
+   "description": "На всех 5 снятых mobile-страницах под шапкой сначала идёт баннер «axi | Trade your edge», затем хлебные крошки и H1; нижнюю пятую часть экрана занимает cookie-баннер. Основной контент всё равно виден на первом экране.",
+   "recommendation": "Учесть при приоритизации UX; блокером не считать.",
+   "evidence": "capture_screenshot.py mobile 375×812: /en/coin/bitcoin, /en/tools/converter, /en/ratings/brokers, /en/currency/usd-eur, /en/tools/economic-calendar."
+  }
+ ],
+ "not_checked": [
+  "Реальная выдача Google (PAA, реклама, связанные запросы, AI Overview, колдунщики, целевые страны) — WebSearch её не воспроизводит; классификацию стоит повторить через SERP API или DataForSEO.",
+  "Позиции theunum.io, частотность и CTR — нет GSC, GA4, DataForSEO. В шести наборах WebSearch theunum.io не встретился (это наблюдение по инструменту, не по Google).",
+  "Локали кроме en и запросы вне шести (eur usd, gold price, crypto news и т.п.).",
+  "Schema конкурентов — баллы Schema нейтральные.",
+  "Wireframe IST/SOLL — не запрашивались.",
+  "Поведенческие метрики (отказы, время на странице) — нет данных."
+ ]
+}

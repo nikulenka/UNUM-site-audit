@@ -2,7 +2,7 @@
 
 Задача собрана по результатам повторного технического аудита ([AUDIT.md](AUDIT.md)). Большая часть списка от 05.10 (UNM-246) подтвердилась на живом сайте; ниже — то, что осталось, вернулось или появилось заново. Подзадачи идут в порядке выполнения: сначала sitemap (он откатил индексацию на август), потом быстрые правки, потом крупные работы по скорости и локализации. Каждую можно делать и выкатывать отдельно.
 
-**Общая оценка:** P0 — 2–4 ч, P1 — 23–39 ч, P2 — 4–6 ч.
+**Общая оценка:** P0 — 3–6 ч, P1 — 23–39 ч, P2 — 4–6 ч.
 
 **Как проверять.** У каждой подзадачи есть команда для самопроверки и критерии «Готово, когда». Все `curl` выполняются с заголовком `Accept-Language: en`, кроме тех, где проверяется именно поведение без него. После выкатки всех подзадач аудит перезапускается целиком (подзадача 10).
 
@@ -15,18 +15,20 @@
 
 ---
 
-## 1. Вернуть живой sitemap вместо статического снимка `P0` · 2–4 ч
+## 1. Вернуть живой sitemap вместо статического снимка `P0` · 3–6 ч
 
 **Проблема.** С 02.11 `sitemap.xml` и 21 файл `sitemap/sitemap-{en,ru,es,kk,ar}-{static,news,topics,currencies,brokers,entities}-1.xml` отдаются nginx как статические файлы (`Accept-Ranges: bytes`, `Last-Modified: Mon, 02 Nov 2026 12:44:35 GMT`, `<lastmod>` внутри — конец августа). Они перекрывают маршрут генератора. Остальные файлы (`sitemap-en-coins-1.xml`, все файлы `zh/ko/de`) отдаёт Express — генератор работает правильно, но индекс на эти файлы не ссылается.
 
 В итоге в отдаваемом sitemap 996 нерабочих URL из 6 126: 810 × `/{loc}/currency/{iso}` (404), 81 «мягкий 404» (`/news/read/*-2`), 69 тем-редиректов, 11 тем 404, 25 × `/tools/events-calendar`, `/tools/stocks-calendar`, `/companies`, `/contacts`, `/brokers`, `/brokers/type/*` (404), плюс 5 × `/blog` с `noindex`. И в нём нет монет (кроме 7), пар, индексов, акций, товаров, аналитики, бирж и вообще локалей `zh/ko/de`.
 
 **Что сделать.**
+0. **Сначала** починить индексный маршрут генератора: `curl https://theunum.io/Sitemap.xml` (заглавная S обходит статику) сейчас отдаёт `500 {"error":"DATABASE_ERROR"}`, причём с `Cache-Control: public, max-age=3600`. Без этого шаг 1 заменит устаревший sitemap на ошибку 500.
 1. Найти, откуда nginx берёт статические `sitemap.xml` и `sitemap/*.xml` (корень раздачи или `public/` Next.js), и удалить их. Проверить, не кладёт ли их туда шаг сборки (например, `next-sitemap` в `postbuild`) — иначе вернутся со следующей выкаткой.
 2. Убедиться, что индекс `sitemap.xml` собирает генератор и он перечисляет файлы всех 8 локалей и всех типов (`static, news, topics, analysis, analysis_categories, brokers, coins, crypto_pairs, currencies, indices, stocks, commodities, exchanges`).
 3. В генераторе не включать в sitemap: страницы с `noindex` (`/blog`), «мягкие 404» (новости со slug на `-2`, которых нет в этой локали), редиректы, дубли (`/tools/converter` и `/news` в static сейчас по два раза), темы, которые отдают 404 (`de/news/topic/{ai,crypto,regulation,stock-market}`).
 
 **Готово, когда:**
+- [ ] `curl -s -o /dev/null -w '%{http_code}' https://theunum.io/Sitemap.xml` → `200` (до удаления статики);
 - [ ] у `sitemap.xml` и `sitemap/sitemap-en-static-1.xml` нет `Accept-Ranges`/nginx-`ETag`, они отдаются генератором;
 - [ ] индекс содержит файлы всех 8 локалей, включая `coins`, `crypto_pairs`, `stocks`, `analysis`, `exchanges`;
 - [ ] в sitemap нет URL `/currency/{трёхбуквенный код}`, `events-calendar`, `stocks-calendar`, `/companies`, `/contacts`, `/brokers`, `/brokers/type/*`, `/blog`;
@@ -166,14 +168,14 @@ curl -s https://theunum.io/sitemap/sitemap-en-indices-1.xml | grep -o '<loc>[^<]
 - российские бумаги и индексы MOEX с русскими title на всех локалях: `/en/stock/gold-2` → «БПИФ Золото.Биржевой УК ВИМ», `/en/quote/AKAIA.MOEX` → «Расчётная цена одного пая…»;
 - на `ar/es/kk` title статических разделов английские и совпадают с `en` («Currency converter | UNUM», «News | UNUM», «Charts | UNUM» и ещё 14 групп);
 - товары: английские title на `es/kk/ar/zh/ko` («Coffee Arabica price»), «Corn price» на `ru`; двойной бренд «… | Unum | UNUM», «… | UNUM | UNUM»;
-- `alt` рекламного фона — служебная русская подпись «Axi · Сквозной — фон контента (skin) · 16 кат.».
+- `aria-label` ссылки рекламного фона — служебная русская подпись «Axi · Сквозной — фон контента (skin) · 16 кат.» (у картинки `alt=""`, это правильно).
 
 **Что сделать.**
 1. `.ConverterNews` — передавать `locale` текущей страницы.
 2. Для бумаг и индексов MOEX — латинское название (поле `shortName`/`latName` из данных биржи, если есть) для всех локалей, кроме `ru`.
 3. Переводы title/description статических разделов для `ar/es/kk` (в одном словаре с подзадачей 2).
 4. Товары: переводы title; убрать добавление бренда, если title из CMS уже его содержит.
-5. Баннер: `alt=""` (декоративный фон) вместо служебной подписи.
+5. Баннер: в `aria-label` ссылки — переведённая понятная подпись («Реклама: Axi» на языке локали) вместо служебной метки кампании.
 
 **Готово, когда:**
 - [ ] `npx playwright test -g "русских подписей"` проходит;
@@ -197,7 +199,7 @@ curl -s https://theunum.io/sitemap/sitemap-en-indices-1.xml | grep -o '<loc>[^<]
 **Готово, когда:**
 - [ ] `curl -s -o /dev/null -w '%{http_version}' --http2 https://theunum.io/en` → `2`;
 - [ ] у `flags.css`, `cryptofont.css`, `cryptofont.woff` долгий публичный кэш;
-- [ ] Lighthouse desktop на `/en/coin/bnb`, `/en/tools/converter`, `/en/quotes`: FCP < 2,5 с, LCP < 4 с, Performance ≥ 50.
+- [ ] Lighthouse в мобильном профиле (`npm run lh`, по умолчанию mobile) на `/en/coin/bnb`, `/en/tools/converter`, `/en/quotes`: FCP < 2,5 с, LCP < 4 с, Performance ≥ 50.
 
 **Проверка.**
 ```bash

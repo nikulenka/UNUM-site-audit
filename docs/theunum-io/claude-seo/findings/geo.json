@@ -1,0 +1,134 @@
+{
+  "name": "AI Search Readiness",
+  "score": 65,
+  "score_breakdown": {
+    "method": "Эвристика claude-seo v2.5.0, не внутренние сигналы Google. Итог = 0,75 × GEO Health + 0,25 × агентная готовность (локальная эвристика, НЕ Lighthouse X/N).",
+    "geo_health": 58,
+    "geo_dimensions": {
+      "citability_25": 55,
+      "structural_readability_20": 60,
+      "multi_modal_15": 60,
+      "authority_brand_20": 30,
+      "technical_accessibility_20": 85
+    },
+    "agentic_heuristic": 85,
+    "agent_ux_heuristic": "100/100 на /en, /en/tools/converter, /en/tools/economic-calendar, /en/analysis/read/why-oil-prices-… (agent_ux_check.py, 03.11.2026)",
+    "lighthouse_agentic_browsing": "не измерено: PSI HTTP 429 (дневная квота), локальный Lighthouse 12.8.2 не содержит категории (нужен ≥13.2)",
+    "platform_scores": "не измерялись (нет DataForSEO/SE Ranking); только качественная оценка готовности"
+  },
+  "what_works": [
+    "robots.txt (200, 8 групп): все AI-боты попадают в группу `*` и допущены к корню — и поисковые (OAI-SearchBot, Claude-SearchBot, PerplexityBot), и обучающие (GPTBot, ClaudeBot, CCBot); закрыты только /api/, *.json, *.txt (кроме robots/ads/llms), ?page=, ?etext=. Googlebot — своя группа, корень разрешён.",
+    "Сервер не режет по User-Agent: /en с браузерным UA и 8 AI-UA (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User) — 200, одинаковые 555 772 байт, без челленджа (agentic_check.py --ua-matrix); статья /en/news/read/morgan-stanley-… с 10 UA (плюс CCBot, Bytespider, Applebot, Googlebot) — 200, 267 594 байт (Applebot 267 330), текст статьи на месте. Проверены непроверенные UA-строки, не настоящие боты.",
+    "Серверный рендер: на /en без JS 723 слова (agentic_check server-rendered = pass); текст статей, таблица котировок, строки календаря, карточка монеты есть в сыром HTML; trafilatura извлекает таблицу котировок без JS.",
+    "Нет ограничений сниппетов: meta robots «index, follow», нет nosnippet/max-snippet/data-nosnippet и X-Robots-Tag — страницы формально подходят под минимальное условие Google для AI-функций (индексация и право на сниппет). Индексацию не проверял.",
+    "У статей есть видимая подпись автора, <time datetime>, NewsArticle JSON-LD с author (Person + url), publisher, datePublished/dateModified, inLanguage, BreadcrumbList.",
+    "Аналитика (/en/analysis/read/…, 6 из 6 в выборке): вопросительные H2, прямой ответ в начале раздела, таблицы (5/6), списки, ссылки на первоисточники (1–9 внешних ссылок, 1–8 доменов: iea.org, opec.org, eia.gov, federalreserve.gov, justice.gov, reuters.com…), 2 000–4 300 слов — это хороший цитируемый формат.",
+    "llms.txt (200, text/plain, 2 111 байт): H1, описание, разделы со ссылками — проходит правила Lighthouse; все 20 ссылок отвечают 200. Google Search его игнорирует — это опция для не-Google систем.",
+    "Агентная доступность: Agent-UX 100/100 на 4 страницах, 0 div-onclick, 0 интерактивных узлов без имени, поля с подписями; Lighthouse 12.8.2 (desktop, 03.11) — 0 нарушений из 30 доступных правил дерева доступности на 10 EN-страницах, CLS 0,0006–0,038.",
+    "Неизвестные URL и /.well-known/* отдают настоящий 404 (не мягкий 404) — не ломает discovery-клиентов."
+  ],
+  "findings": [
+    {
+      "title": "Страница автора не раскрывает экспертизу, имя автора расходится между страницами",
+      "severity": "High",
+      "description": "Финансовый сайт — тема YMYL. Подписи у статей есть, но ведут на страницы без биографии и с другим именем. В NewsArticle автор — «Evgenia Sliv» (подпись «Editor»), а его страница /en/authors/zheka имеет title «Жека | UNUM», Person JSON-LD name «Жека», description «Жека», без jobTitle, биографии, опыта, sameAs. На /en/authors всего два автора; все 10 новостей выборки подписаны одним автором, все 6 аналитик — другим. Почему важно: Google в руководстве helpful content спрашивает «Do bylines lead to further information about the author or authors involved» и пишет, что для YMYL системы придают больший вес E-E-A-T. Разные имена одной персоны мешают связать автора как сущность. Эффект на цитирование в AI-ответах не измерялся.",
+      "recommendation": "Сделать полноценные страницы авторов в каждой локали: настоящее имя в нужной транслитерации (на EN — «Evgenia Sliv»), роль, опыт, тематика, ссылки на профессиональные профили. Person JSON-LD с тем же name, что в NewsArticle.author, плюс jobTitle, sameAs, worksFor → Organization. Описать редакционный процесс: кто пишет, кто проверяет. Регалии не выдумывать: Google прямо пишет «avoid using deceptive authorship information».",
+      "evidence": "curl -s -H 'Accept-Language: en' https://theunum.io/en/authors/zheka → <title>Жека | UNUM</title>, JSON-LD {\"@type\":\"Person\",\"name\":\"Жека\",\"description\":\"Жека\"}; https://theunum.io/en/news/read/morgan-stanley-downgrades-coinbase-bearish-halves-price-target → \"author\":{\"name\":\"Evgenia Sliv\",\"url\":\"https://theunum.io/en/authors/zheka\"}; /en/editorial-policy → 404. Источник: developers.google.com/search/docs/fundamentals/creating-helpful-content (проверено 03.11.2026)."
+    },
+    {
+      "title": "Организация как сущность размыта: четыре написания бренда, в разметке нет логотипа, юрлица и sameAs",
+      "severity": "Medium",
+      "description": "В разметке бренд записан четырьмя способами: WebSite.name «The UNUM» (на всех страницах), publisher на /en — «TheUnum», publisher в NewsArticle — «UNUM», описание /en/about — «About Theunum platform». Нет узла Organization с logo, legalName, sameAs, contactPoint. Юрлицо (Unum Innovations FZCO, IFZA License No. 40871, Dubai) указано только текстом на /en/public-offer. Страница /en/about описывает миссию, но не говорит, кто стоит за проектом: нет редакции, редполитики и контактов (/en/contacts, /en/editorial-policy → 404). Ссылки на соцсети в HTML разнобойные: Instagram встречается в трёх вариантах — theunum_io (ссылка в футере), theunum.io и the_unum.io (в данных /en/blog). Имя «Unum» совпадает с Unum Group, страховой компанией США (Wikidata Q143435). WebSearch по «theunum.io» 03.11.2026 вернул посторонние «Unum» и ни одного стороннего упоминания сайта. Почему важно: при совпадении имени с крупной компанией машинам (поиску и LLM) нужны однозначные сигналы, что UNUM-медиа — отдельная сущность. Google использует разметку Organization (logo, sameAs, legalName и т. п.), чтобы понять, что это за организация. Влияние на AI-ответы не доказано.",
+      "recommendation": "Один узел Organization с \"@id\": \"https://theunum.io/#organization\": name «UNUM», alternateName «theunum.io», legalName «Unum Innovations FZCO», url, logo, email/contactPoint, sameAs (только реально официальные профили: t.me/unumeng, t.me/unum_news, youtube.com/@unum_io, youtube.com/@theunum.io_ENG, x.com/unum_io, linkedin.com/company/the-unum-io и один Instagram). Ссылаться на него из WebSite.publisher и NewsArticle.publisher и писать бренд везде одинаково. На /about добавить, кто стоит за проектом, редакцию, редполитику, контакты и ссылку на политику партнёрств. Дубли Instagram свести к одному.",
+      "evidence": "Сырой HTML /en: JSON-LD {\"@type\":\"WebSite\",\"name\":\"The UNUM\"…} и {\"publisher\":{\"name\":\"TheUnum\",\"@type\":\"Organization\"}}; NewsArticle на статьях: \"publisher\":{\"url\":\"https://theunum.io\",\"name\":\"UNUM\",\"@type\":\"Organization\"} без logo и sameAs; /en/public-offer: «Company: Unum Innovations FZCO License: IFZA License No. 40871»; Wikidata wbsearchentities «Unum» → Q143435 «Unum | company»."
+    },
+    {
+      "title": "Новости: источники названы, но не связаны ссылками; подзаголовки не размечены",
+      "severity": "Medium",
+      "description": "Выборка — 10 свежих новостей с /en/news (03.11.2026). Во всех 10 в теле статьи 0 внешних ссылок: источник назван только текстом («According to BCG Institute», «according to Yahoo Finance»). В 9 из 10 подзаголовки размечены как <p><strong>…</strong></p>, а не h2/h3 — в статье только h1. Объём — 191–405 слов. Тот же сайт умеет делать иначе: в 6 из 6 аналитик есть H2, ссылки на первоисточники и таблицы. Почему важно: в вопросах Google о качестве есть «clear sourcing, evidence of the expertise involved». Явные заголовки — структура, которую видит любой парсер. Google при этом пишет: «There's no requirement to break your content into tiny pieces for AI» — поэтому речь о разметке, а не о нарезке текста.",
+      "recommendation": "В шаблон и редакционный стандарт новости добавить: ссылку на первоисточник (отчёт, пресс-релиз, регуляторный документ, биржевые данные) для каждой атрибуции и подзаголовки как h2 (редактор CMS должен выдавать заголовок, а не жирный абзац). Проверка — повторить выборку и подсчитать внешние ссылки и h2 в .NewsArticleBody-content.",
+      "evidence": "https://theunum.io/en/news/read/morgan-stanley-downgrades-coinbase-bearish-halves-price-target: <p><strong>Report and sell-off</strong></p>, заголовки страницы: h1 + «Related articles»/«Popular news», внешних ссылок в .NewsArticleBody-content — 0; выборка — 10 ссылок /en/news/read/… со страницы /en/news и 6 /en/analysis/read/… с главной на 03.11.2026, подсчёт по .NewsArticleBody-content / .AnalysisArticleContent (BeautifulSoup)."
+    },
+    {
+      "title": "Английские статьи ссылаются на русские страницы",
+      "severity": "Medium",
+      "description": "Ссылки на /ru/… есть в 6 из 10 новостей и в 6 из 6 аналитик EN-выборки: по 1–2 в новостях (автоссылки на сущности: /ru/coin/bitcoin, /ru/company/microsoft, /ru/company/openai) и по 2–8 в аналитике (монеты, котировки, статьи). Англоязычный читатель и краулер по контекстной ссылке уходят на русскую версию, а у страницы смешиваются языковые сигналы. В AUDIT.md п. 7 («Непереведённый контент») этого пункта нет.",
+      "recommendation": "При рендере (или сохранении в CMS) переписывать внутренние ссылки https://theunum.io/{locale}/… на локаль текущей статьи, если перевод есть, а иначе вести на английский раздел-хаб. Проверка — grep '/ru/' по .NewsArticleBody-content и .AnalysisArticleContent на EN-страницах.",
+      "evidence": "https://theunum.io/en/analysis/read/why-oil-prices-are-falling-what-factors-will-determine-prices-until-end-2026 → в теле ссылки https://theunum.io/ru/commodity/brent-crude, https://theunum.io/ru/commodity/wti-crude, https://theunum.io/ru/analysis/read/rynki-zhdali-deshevyh-deneg-poluchili-novyy-vitok-inflyatsii, https://theunum.io/ru/quotes/commodities."
+    },
+    {
+      "title": "Внешних сигналов бренда почти нет",
+      "severity": "Medium",
+      "description": "Наблюдения на 03.11.2026. Wikidata: элемента нет (поиск theunum.io / TheUnum — 0, haswbstatement:P856=https://theunum.io — 0). en- и ru-Wikipedia: 0 страниц со ссылкой на theunum.io и 0 упоминаний «theunum». WebSearch не нашёл сторонних упоминаний сайта. Собственные каналы: Telegram UNUM_EN — 4 509 подписчиков, UNUM_RU — 4 672; YouTube @unum_io — 169 подписчиков и 373 видео, @theunum.io_ENG — 22 и 67. Common Crawl (июль–сентябрь 2026): ранг домена 32,7 млн из 133,2 млн. Почему важно: стороннее исследование Ahrefs (75 000 брендов, 12.12.2025, по справочнику плагина) показало, что упоминания бренда коррелируют с видимостью в AI-ответах сильнее, чем ссылки. Это корреляция, не причинность, и я её не перепроверял.",
+      "recommendation": "Зарабатывать упоминания содержанием, которого нет у других: аналитика с первоисточниками, собственные данные из котировок и календаря, регулярные обзоры. Плюс PR и комментарии экспертов редакции. Элемент Wikidata создавать только после появления независимых источников о проекте (критерии значимости). Не покупать и не «накручивать» упоминания. Google в руководстве по AI-оптимизации: «seeking inauthentic \"mentions\" across the web isn't as helpful as it might seem».",
+      "evidence": "Wikidata API wbsearchentities (theunum.io, TheUnum) → []; query list=search srsearch=haswbstatement:P856=https://theunum.io → totalhits 0; en/ru.wikipedia exturlusage euquery=theunum.io → []; curl https://t.me/unumeng → «4 509 subscribers», og:title «UNUM_EN»; https://www.youtube.com/@unum_io → «169 subscribers», «373 videos»."
+    },
+    {
+      "title": "Новости в основном пересказывают чужие материалы",
+      "severity": "Low",
+      "description": "Сам llms.txt описывает контент так: «Content is curated from many sources». Новости выборки — короткие (191–405 слов) пересказы отчётов и материалов третьих сторон (BCG, Morgan Stanley со ссылкой на Yahoo Finance и т. п.), без собственных данных или комментария редакции. Почему важно: в вопросах Google о качестве есть «Does the content provide original information, reporting, research, or analysis?». ИИ-системе при прочих равных проще сослаться на первоисточник, но это вывод, а не измерение.",
+      "recommendation": "Добавлять в новости то, чего нет у источника: данные сайта (котировка, график, событие календаря), контекст и последствия, ссылку на собственную аналитику. Вкладываться в формат аналитики — он уже оригинальный.",
+      "evidence": "https://theunum.io/llms.txt: «Content is curated from many sources»; /en/news/read/bcg-institute-by-2030-ai-ecosystem-will-require-26-trillion-annual-spending — 336 слов, пересказ отчёта BCG без ссылки на него."
+    },
+    {
+      "title": "Корень и x-default уводят клиентов без Accept-Language на /ru (дубль AUDIT.md п. 3)",
+      "severity": "Low",
+      "description": "Запросы с UA GPTBot и OAI-SearchBot без Accept-Language: https://theunum.io/ → 308 на /ru, x-default-адрес статьи /news/read/… → 308 на /ru/news/read/…. Какие заголовки шлют реальные AI-краулеры, не документировано. Главная находка уже в AUDIT.md п. 3, здесь только подтверждение для AI-краулеров, чтобы не считать её дважды.",
+      "recommendation": "Как в AUDIT.md п. 3 и решении UNM-247: язык по браузеру, по умолчанию en, x-default не должен перенаправлять на ru.",
+      "evidence": "curl -sI -A 'Mozilla/5.0 … GPTBot/1.3 …' https://theunum.io/ → HTTP/1.1 308, location: /ru; curl -sI -A '… OAI-SearchBot/1.3 …' https://theunum.io/news/read/morgan-stanley-downgrades-coinbase-bearish-halves-price-target → 308, location: /ru/news/read/morgan-stanley-…"
+    },
+    {
+      "title": "/en/quotes/*: без JS в <main> только скелетон «Loading quotes»",
+      "severity": "Low",
+      "description": "В сыром HTML /en/quotes/crypto внутри <main> лежит только заглушка <div aria-busy=\"true\" aria-label=\"Loading quotes\" class=\"QuotesHubSkeleton\">. H1 «Cryptocurrency Quotes» и таблица находятся в <div hidden id=\"S:2\"> вне main, и в main их переносит скрипт (потоковый SSR Next.js). Текстовые экстракторы данные видят — trafilatura извлекла таблицу. Но агент, который разбирает DOM без JS по ориентирам, найдёт в main только скелетон. На главной, в ленте, календаре, карточке монеты и статьях h1 находится в main.",
+      "recommendation": "Для хабов котировок не отдавать первый экран через Suspense-заглушку верхнего уровня: дождаться данных до первой отправки HTML или опустить границу Suspense ниже, чтобы h1, вводный текст и каркас таблицы были в main сразу.",
+      "evidence": "curl -s -A '…GPTBot/1.3…' -H 'Accept-Language: en' https://theunum.io/en/quotes/crypto → <main class=\"SiteShell-main SiteShell-main_backdrop\">…<div aria-busy=\"true\" aria-label=\"Loading quotes\" class=\"QuotesHubSkeleton\">; h1 внутри <div hidden id=\"S:2\">."
+    },
+    {
+      "title": "Lighthouse Agentic Browsing X/N не получен — только реконструкция по компонентам",
+      "severity": "Info",
+      "description": "PSI вернул HTTP 429 (исчерпана дневная квота анонимного ключа). Локальный Lighthouse 12.8.2 категории agentic-browsing не содержит. Что известно о компонентах: (1) agent-accessibility-tree — из 33 правил axe в Lighthouse 12.8.2 есть 30, и на 10 EN-страницах (desktop, 03.11) нарушений 0; (2) CLS 0,0006–0,038 на desktop; (3) llms-txt проходит правила (H1, ссылка, больше 50 символов); WebMCP и ai-catalog отсутствуют, значит N/A. Это не замена официальной дроби X/N: знаменатель не измерен, mobile не проверен.",
+      "recommendation": "Получить X/N с ключом Google API (lighthouse_agentic.py --strategy both) или локально через Lighthouse ≥13.2 (npx lighthouse@13.5.0 <url> --only-categories=agentic-browsing) для mobile и desktop.",
+      "evidence": "lighthouse_agentic.py https://theunum.io/en → «PSI returned HTTP 429: Quota exceeded … Queries per day»; node_modules/lighthouse/package.json → 12.8.2; reports/theunum-io/lighthouse/*.json."
+    },
+    {
+      "title": "robots.txt: осознанной политики по AI-ботам нет, Content-Signal отсутствует",
+      "severity": "Info",
+      "description": "Именованных групп для AI-агентов нет: обучающие (GPTBot, ClaudeBot, CCBot, Applebot-Extended, Google-Extended), поисковые (OAI-SearchBot, Claude-SearchBot, PerplexityBot) и пользовательские (ChatGPT-User, Claude-User, Perplexity-User) подчиняются общей группе `*` и допущены одинаково. Ошибкой это не является. Просто решение «разрешаем ли обучение» явно не принято. Content-Signal — политика Cloudflare (CC0), IETF-черновик истёк 04.04.2026, заявлений Google о нём не найдено (данные плагина на 23.09.2026).",
+      "recommendation": "Владельцу решить, разрешать ли обучение моделей на контенте: это бизнес-решение, на Google Search оно не влияет, Google-Extended не влияет на AI Overviews. Поисковых ботов оставить разрешёнными. При желании добавить Content-Signal в каждую группу как заявленное предпочтение без подтверждённого эффекта.",
+      "evidence": "https://theunum.io/robots.txt (200, Last-Modified 02.11.2026): группы *, Googlebot, AdsBot-Google, Mediapartners-Google, Google-AdWords-Instant, Yandex, YandexBot, YandexDirect; agentic_check.py: robots-ai-groups = info (named_groups: []), content-signal = info."
+    },
+    {
+      "title": "llms.txt не упоминает аналитику; /llms-full.txt перенаправляется в 404",
+      "severity": "Info",
+      "description": "llms.txt корректен, но в нём нет раздела /en/analysis — самого цитируемого контента сайта — и рейтинга бирж. /llms-full.txt отвечает 308 на /en/llms-full.txt, а там 404. Google Search llms.txt игнорирует (руководство Google по AI-оптимизации). Ни один крупный AI-поисковик не подтвердил, что его читает. Приоритет минимальный.",
+      "recommendation": "Добавить в llms.txt раздел Analysis (/en/analysis и рубрики). /llms-full.txt либо отдавать 404 сразу без локального редиректа, либо сделать файл. Не представлять это как рычаг ранжирования или цитирования.",
+      "evidence": "curl -sI https://theunum.io/llms-full.txt → 308, location: /en/llms-full.txt; agentic_check.py → llms_full_status 404; содержимое https://theunum.io/llms.txt — разделы Main/Tools/Company/Optional без /en/analysis."
+    },
+    {
+      "title": "Markdown-версий, WebMCP и discovery-файлов нет — возможность, не дефект",
+      "severity": "Info",
+      "description": "/en.md → 404. Accept: text/markdown → text/html (согласования нет). WebMCP нет: 0 registerTool и 0 размеченных форм. /.well-known/api-catalog, oauth-*, agent-card.json, ucp, ai-catalog.json → 404. По справочнику плагина (23.09.2026) ни один потребительский агент публично не подтвердил запросы Markdown. WebMCP — черновик W3C CG, вызывает инструменты только ChatGPT desktop. Замечание к инструменту: agentic_check.py показал vary_accept=true ложно — в заголовке Vary есть только Accept-Encoding, а проверка ищет подстроку «accept».",
+      "recommendation": "Ничего не делать в приоритетном порядке. Если появятся ресурсы: конвертер и календарь — естественные кандидаты на WebMCP-инструменты только для чтения. Markdown — через Accept-согласование с Vary: Accept, не по User-Agent.",
+      "evidence": "agentic_check.py https://theunum.io/en --json: markdown-delivery info (negotiation content_type text/html; md_sibling 404), webmcp-tools info (0/0), well-known:* na (404); curl -sI -H 'Accept: text/markdown' https://theunum.io/en → Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding."
+    },
+    {
+      "title": "В статьях нет видео, хотя у бренда два YouTube-канала",
+      "severity": "Info",
+      "description": "В 16 статьях выборки 0 iframe и 0 video. Изображения с подписями есть: 21 figure с figcaption, у главного изображения осмысленный alt. На YouTube @unum_io — 373 видео, у @theunum.io_ENG — 67. Мультимодальность у плагина — эвристика (15% веса), а не подтверждённый фактор.",
+      "recommendation": "Где видео по теме уже есть, встраивать его в статью (с VideoObject-разметкой). Это усилит и связь сайта с каналом.",
+      "evidence": "16 статей выборки (10 /en/news/read/…, 6 /en/analysis/read/…), подсчёт по <article>: iframe 0, video 0, figure+figcaption 21; https://www.youtube.com/@unum_io → «373 videos»."
+    }
+  ],
+  "not_checked": [
+    "Lighthouse Agentic Browsing X/N (mobile и desktop): PSI 429, локальный Lighthouse 12.8.2 без категории.",
+    "Поведение настоящих AI-краулеров: проверены только непроверенные UA-строки с нашего IP. Логи сервера и WAF, верификация по IP и Web Bot Auth недоступны.",
+    "Фактическое цитирование и упоминания в ChatGPT, Perplexity, Google AI Overviews/AI Mode, Copilot: инструментов нет (DataForSEO и т. п.), сам я этого не наблюдал.",
+    "Google Search Console: настройка «Search generative AI», покрытие индексации статей, Preferred Sources.",
+    "Reddit (поиск отдаёт 403, WebSearch не пускает reddit.com). Содержимое профилей X, Instagram, TikTok, LinkedIn (нужен JS или логин): в выдаче WebSearch был x.com/unum_news с заголовком «UNUM», а сайт ссылается на x.com/unum_io — какой аккаунт официальный, не проверено.",
+    "Цитируемость в локалях ru, es, kk, ar, zh, ko, de: выборка только EN (10 новостей и 6 аналитик с главных лент на 03.11.2026).",
+    "Транзитное нарушение aria-prohibited-attr на /en/news из AUDIT.md п. 9 в моём рендере не воспроизвелось. В сыром SSR статей есть скелетон <div aria-busy=\"true\" aria-label=\"Loading\" class=\"MarketQuoteGrid\"> без роли, после гидрации он исчезает.",
+    "RSL 1.0: в robots.txt нет директивы License — признано отсутствующим, глубже не проверял.",
+    "Common Crawl CDX (сколько страниц захвачено): index.commoncrawl.org отвечал 504."
+  ]
+}

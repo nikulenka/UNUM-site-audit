@@ -1,0 +1,46 @@
+{
+  "name": "Backlinks & Authority",
+  "score": null,
+  "score_status": "INSUFFICIENT DATA (0/7 факторов). По правилу seo-backlinks («MUST NOT: score what you did not measure») при данных только из Common Crawl числовую оценку не ставим. Валидатор validate_backlink_report.py: PASS.",
+  "data_sources": {
+    "tier": "0 (Common Crawl + проверочный краулер). backlinks_auth.py --check: ключей Moz, Bing Webmaster, Keywords Everywhere и DataForSEO нет.",
+    "commoncrawl": "cc-main-2026-jul-aug-sep (обходы CC-MAIN-2026-30/34/39, опубликован 22.09.2026), уверенность 0,50 (только ранг и присутствие)",
+    "verify_crawler": "4 собственных профиля (не редакционные ссылки)"
+  },
+  "what_works": [
+    "Домен есть в доменном графе Common Crawl за июль–сентябрь 2026: ранг по гармонической центральности 32 748 426 из ~133,2 млн доменов (примерно верхние 25%), ранг PageRank 29 506 504, 3 хоста. Уверенность 0,50 — это присутствие и положение, а не число ссылающихся доменов.",
+    "Собственные профили ссылаются на сайт. В JSON-LD канала YouTube @theunum.io_ENG есть sameAs [\"https://theunum.io/\"], @unum_io ведёт на theunum.io/?utm_source=youtube, в описании t.me/unumeng — «website: theunum.io», страница t.me/unum_news содержит theunum.io/ru. Это не редакционные обратные ссылки, а связка сущности.",
+    "Рекламный баннер (ссылка на go.theunum.io/tpgltbyy) помечен rel=\"noopener noreferrer sponsored\" на всех 7 проверенных страницах.",
+    "Аналитика ссылается наружу на авторитетные первоисточники (iea.org, opec.org, eia.gov, federalreserve.gov, imf.org, justice.gov, reuters.com) с обычными ссылками — нормальная исходящая редакционная практика."
+  ],
+  "findings": [
+    {
+      "title": "Партнёрские кнопки «Trade on Axi» и «Open account» без rel=\"sponsored\"",
+      "severity": "Medium",
+      "description": "На /en/quotes/crypto 11 кнопок «Trade on Axi» ведут на https://go.theunum.io/tpgltbyy. Оттуда 302 на www.axi-solaris.com/eu/live-account?…&affid=44272. У кнопок только rel=\"noopener noreferrer\". Кнопка «Open account» на /en (https://go.theunum.io/nskz9fgr → тот же партнёрский URL) тоже без sponsored. При этом рекламный баннер на тот же адрес помечен sponsored, то есть разметка непоследовательна. Страница сама называет кнопки партнёрскими: «\"Trade on Axi\" buttons are affiliate links». У go.theunum.io нет robots.txt (404) и нет X-Robots-Tag. Почему важно: политика Google о ссылочном спаме считает оплачиваемые ссылки нарушением, если они передают ранжирующий вес, и прямо пишет: «It's not a violation of our policies to have such links as long as they are qualified with a rel=\"nofollow\" or rel=\"sponsored\" attribute». Ссылка идёт через собственный поддомен-редиректор, но вознаграждение от этого не перестаёт быть вознаграждением.",
+      "recommendation": "Добавить rel=\"sponsored\" (можно вместе с nofollow) всем ссылкам на go.theunum.io: кнопкам в таблицах котировок, на страницах брокеров и бирж, «Open account» на главной — по тому же шаблону, что у баннера. Проверка: на хабах котировок и /en подсчитать <a href^=\"https://go.theunum.io\"> без sponsored — ожидается 0.",
+      "evidence": "curl -s -H 'Accept-Language: en' https://theunum.io/en/quotes/crypto → 11 × <a href=\"https://go.theunum.io/tpgltbyy\" rel=\"noopener noreferrer\" …>Trade on Axi</a> и 1 × rel=\"noopener noreferrer sponsored\" (баннер); curl -sI https://go.theunum.io/tpgltbyy → HTTP/2 302, location: https://www.axi-solaris.com/eu/live-account?token=CXD44272_556439_Axi&affid=44272…; источник: developers.google.com/search/docs/essentials/spam-policies (раздел Link spam, проверено 03.11.2026)."
+    },
+    {
+      "title": "Ссылочный профиль не оценён: нет источников данных о ссылающихся доменах",
+      "severity": "Info",
+      "description": "Ни одного источника уровня Moz, Bing Webmaster или DataForSEO не настроено, поэтому неизвестны число ссылающихся доменов, анкоры, доля nofollow, токсичные ссылки, динамика и география. Все 7 факторов Backlink Health Score — Not Assessed. Common Crawl даёт только ранг и присутствие домена. WebSearch на 03.11.2026 не нашёл сторонних страниц, упоминающих theunum.io, но поисковая выдача ссылочный профиль не заменяет.",
+      "recommendation": "Бесплатно и из первых рук: отчёт «Ссылки» в Google Search Console и входящие ссылки в Bing Webmaster Tools (сайт свой, подтвердить и в Bing). Для данных в формате плагина — бесплатный ключ Moz API (tier 1) или DataForSEO. После этого повторить /seo backlinks.",
+      "evidence": "backlinks_auth.py --check --json → tier 0 «Basic (Common Crawl + Verify only)», moz/bing/keywordseverywhere: available=false."
+    },
+    {
+      "title": "Common Crawl: домен в длинном хвосте графа; скрипт плагина дал ложное «не найден»",
+      "severity": "Info",
+      "description": "Полный поток файла рангов cc-main-2026-jul-aug-sep-domain-ranks.txt.gz нашёл io.theunum в строке 32 748 426: harmonic centrality 1,06×10⁷, ранг 32 748 426; PageRank 4,2×10⁻⁹, ранг 29 506 504; n_hosts 3. Всего в графе 133,2 млн доменов. Значит, у домена есть входящие ссылки в графе CC, но положение — середина хвоста. Оценкой качества или числом ссылающихся доменов это не является. Ограничение метода: commoncrawl_graph.py из плагина вернул in_rankings=false («Domain not found»), потому что читает не больше 500 МиБ сжатого файла (2,5 ГБ), а домен лежит дальше. Закэшированный ложный результат (~/.cache/claude-seo/commoncrawl/theunum.io-cc-main-2026-jul-aug-sep-combined.json) я удалил, чтобы он не попал в следующие прогоны.",
+      "recommendation": "Использовать как фоновый ориентир для сравнения с прошлыми и будущими релизами CC, не как KPI. Для решений нужны источники из предыдущей находки.",
+      "evidence": "curl -sS https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2026-jul-aug-sep/domain/cc-main-2026-jul-aug-sep-domain-ranks.txt.gz | gzip -dc | awk -F'\\t' '$5==\"io.theunum\"' → «32748426\t1.0634566E7\t29506504\t4.208743641677973E-9\tio.theunum\t3» (162 с); статистика релиза: «The domain-level graph has 133.2 million nodes»."
+    }
+  ],
+  "not_checked": [
+    "Число ссылающихся доменов, анкоры, доля follow/nofollow, токсичные ссылки и кандидаты в disavow, динамика (новые и потерянные), география, топ страниц по ссылкам, 404-страницы с входящими ссылками — нет Moz, Bing, DataForSEO и доступа к GSC.",
+    "Сравнение с конкурентами (gap): нет источника данных.",
+    "Common Crawl CDX (сколько страниц домена захвачено в октябрьском обходе): index.commoncrawl.org отвечал 504.",
+    "Упоминания на Reddit (403 и ограничения WebSearch), в X и LinkedIn (нужен JS или логин).",
+    "Остальные исходящие партнёрские ссылки (страницы брокеров и бирж, все локали): проверены /en, /en/quotes/crypto, /en/ratings/brokers/etoro, /en/coin/bitcoin, календарь и 2 статьи."
+  ]
+}
