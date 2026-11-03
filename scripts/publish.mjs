@@ -55,6 +55,13 @@ const main = () => {
     copied.push(['lighthouse/', dirSize(`${REPORTS}/lighthouse`)]);
   }
 
+  // extra/ — сырые данные ручных проверок сверх тулкита (полный обход sitemap,
+  // выборки страниц вне sitemap). AUDIT.md на них ссылается.
+  if (existsSync(`${REPORTS}/extra`)) {
+    cpSync(`${REPORTS}/extra`, `${OUT}/extra`, { recursive: true });
+    copied.push(['extra/', dirSize(`${REPORTS}/extra`)]);
+  }
+
   // Отчёт Playwright публикуется только целиком и только если он лёгкий.
   //
   // Выкинуть из него трейсы и видео нельзя: их страницы на них ссылаются, и на

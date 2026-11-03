@@ -44,8 +44,10 @@ test('переключатель языка ведёт на ту же стран
   // Ждём гидратацию: до неё кнопка есть в разметке, но обработчик ещё не навешен.
   await page.waitForLoadState('networkidle').catch(() => {});
 
-  // Переключателей в разметке два — десктопный и мобильный; кликать нужно видимый.
-  const trigger = page.locator('.LanguageSwitcher-trigger').filter({ visible: true }).first();
+  // Переключателей в разметке может быть два — десктопный и мобильный; кликать нужно видимый.
+  // С редизайна шапки (2026-11) триггер — `button.LanguageSwitcher` (aria-haspopup=menu),
+  // раньше был `.LanguageSwitcher-trigger`; оба сняты разведкой с живого DOM.
+  const trigger = page.locator('button.LanguageSwitcher, .LanguageSwitcher-trigger').filter({ visible: true }).first();
   await expect(trigger, 'переключатель языка должен быть на странице').toBeVisible();
 
   const menu = page.locator('.DropdownMenu-item').first();

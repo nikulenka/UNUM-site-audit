@@ -28,8 +28,11 @@ for (const s of SECTIONS) {
     expect(res?.status()).toBeLessThan(400);
     await page.waitForLoadState('networkidle').catch(() => {});
 
-    const canvasOrSvg = page.locator('canvas, svg').first();
-    await expect(canvasOrSvg, `на /en/charts/${s} должен появиться график`).toBeVisible({ timeout: 30000 });
+    // График — виджет TradingView во iframe (разведка 2026-11-03: canvas в самом документе нет).
+    // Раньше здесь был `canvas, svg`, и проверка проходила за счёт SVG-логотипа в шапке,
+    // а на мобильном падала, потому что первым попадался скрытый десктопный логотип.
+    const chart = page.locator('canvas, iframe[src*="tradingview"]').filter({ visible: true }).first();
+    await expect(chart, `на /en/charts/${s} должен появиться график`).toBeVisible({ timeout: 30000 });
   });
 }
 
