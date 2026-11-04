@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNUM — SEO-правки для разработки</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p1: #b54708; --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p1: #f6c66a; --link: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15.5px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 24px 90px; }
+  h1 { font-size: 28px; margin: 0 0 8px; letter-spacing: -.02em; }
+  h2 { font-size: 21px; margin: 48px 0 14px; letter-spacing: -.01em;
+       padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 30px 0 10px; }
+  p { margin: 12px 0; }
+  .sub { color: var(--muted); margin: 0 0 26px; font-size: 14px; }
+  a { color: var(--link); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+        padding: 14px 16px; overflow-x: auto; margin: 14px 0; }
+  pre code { background: none; border: 0; padding: 0; font-size: 13px; line-height: 1.55; }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px;
+            background: var(--panel); margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12.5px; text-transform: uppercase;
+       letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  ul.plain, ol.plain { padding-left: 22px; margin: 12px 0; }
+  ul.plain li, ol.plain li { margin: 6px 0; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+  nav.toc { background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+            padding: 14px 18px; margin: 24px 0 34px; font-size: 14px; }
+  nav.toc ul { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { margin: 4px 0; }
+  nav.toc li.l3 { padding-left: 16px; font-size: 13.5px; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+</style>
+<div class="wrap">
+<p class="sub"><a href="../index.html">← сводка по theunum.io</a> · <a href="../../index.html">все сайты</a> · <a href="masha-dev-tasks-2026-11-04.md">исходник .md</a></p>
+<nav class="toc"><ul><li class="l2"><a href="#s2">Зачем это всё</a></li><li class="l2"><a href="#s3">Блок А. До 12 ноября</a></li><li class="l3"><a href="#s4">1. Починить генератор sitemap</a></li><li class="l3"><a href="#s5">2. Проверить noindex на 497 новостях</a></li><li class="l3"><a href="#s6">3. Сократить валютные пары</a></li><li class="l3"><a href="#s7">4. Один адрес у каждой страницы</a></li><li class="l3"><a href="#s8">5. Ошибки 500</a></li><li class="l2"><a href="#s9">Блок Б. До 20 ноября</a></li><li class="l3"><a href="#s10">6. Теги</a></li><li class="l3"><a href="#s11">7. hreflang, x-default и язык корня сайта</a></li><li class="l3"><a href="#s12">8. 301 со старых адресов после перезапуска</a></li><li class="l3"><a href="#s13">9. Пагинация обычными ссылками</a></li><li class="l3"><a href="#s14">10. Мелкие быстрые правки</a></li><li class="l3"><a href="#s15">11. Скорость на мобильных</a></li><li class="l2"><a href="#s16">Блок В. Декабрь</a></li><li class="l3"><a href="#s17">12. Разметка</a></li><li class="l3"><a href="#s18">13. IndexNow</a></li><li class="l2"><a href="#s19">Как проверить, что помогло</a></li><li class="l2"><a href="#s20">Что нужно от тебя в ответ</a></li></ul></nav>
+<h1 id="s1">UNUM — SEO-правки для разработки</h1>
+<p><strong>Для:</strong> Сергей, Саша<br><strong>От:</strong> Мария Фадеева<br><strong>Дата:</strong> 4 ноября 2026<br><strong>Основано на:</strong> Google Search Console (Страницы, Sitemaps, Статистика сканирования, Эффективность), аудит UNM-447 (2.11), автоматический аудит от 3.11, PageSpeed от 4.11.</p>
+<hr>
+<h2 id="s2">Зачем это всё</h2>
+<p>В индексе Google сейчас <strong>250 страниц</strong> (в августе было 1 379), а <strong>151 611 страниц не проиндексированы</strong>. Google сканирует около 40–45 HTML-страниц в день, а сайт создаёт сотни новых адресов в день и держит в sitemap ~150 тыс. пустых страниц валютных пар. До новостей робот просто не доходит.</p>
+<p>Новых функций делать не нужно. Нужно убрать мусор, оставить каждой странице один адрес и отдать Google правильную карту сайта. Пока это не сделано, любой новый контент в поиск не попадёт.</p>
+<p><strong>Порядок:</strong> блок А — до 12.11, блок Б — до 20.11, блок В — декабрь. Оценки трудозатрат предварительные, без знания кода: поправь, если видишь иначе.</p>
+<p><strong>Сводка</strong></p>
+<div class="scroll"><table><tr><th>№</th><th>Задача</th><th>Блок</th><th>Оценка</th><th>Кто</th></tr><tr><td>1</td><td>Починить генератор sitemap</td><td>А</td><td>3–6 ч</td><td>Сергей</td></tr><tr><td>2</td><td>Проверить noindex на 497 новостях</td><td>А</td><td>1–2 ч</td><td>Сергей</td></tr><tr><td>3</td><td>Сократить валютные пары</td><td>А</td><td>3–5 ч</td><td>Сергей</td></tr><tr><td>4</td><td>Один адрес у страницы: www, http, /news без языка</td><td>А</td><td>2–4 ч</td><td>Сергей</td></tr><tr><td>5</td><td>Ошибки 500</td><td>А</td><td>1–3 ч</td><td>Сергей</td></tr><tr><td>6</td><td>Теги: пустые, несуществующие, кириллица в /en</td><td>Б</td><td>3–5 ч</td><td>Саша</td></tr><tr><td>7</td><td>hreflang и x-default, язык корня сайта</td><td>Б</td><td>4–8 ч</td><td>Сергей</td></tr><tr><td>8</td><td>301 со старых адресов после перезапуска</td><td>Б</td><td>4–8 ч</td><td>Сергей</td></tr><tr><td>9</td><td>Пагинация обычными ссылками</td><td>Б</td><td>2–4 ч</td><td>Саша</td></tr><tr><td>10</td><td>Мелкие быстрые правки</td><td>Б</td><td>1–2 ч</td><td>Саша</td></tr><tr><td>11</td><td>Скорость на мобильных (задачи 1–4 из файла PageSpeed)</td><td>Б</td><td>11–19 ч</td><td>Сергей, Саша</td></tr><tr><td>12</td><td>Разметка NewsArticle, Organization, BreadcrumbList</td><td>В</td><td>4–6 ч</td><td>Сергей</td></tr><tr><td>13</td><td>IndexNow для Яндекса и Bing</td><td>В</td><td>1–2 ч</td><td>Сергей</td></tr></table></div>
+<p>Блок А — около 10–20 часов. Это минимум, без которого не работает всё остальное.</p>
+<hr>
+<h2 id="s3">Блок А. До 12 ноября</h2>
+<h3 id="s4">1. Починить генератор sitemap</h3>
+<p><strong>Что не так.</strong> По аудиту 3.11 индекс генератора отдаёт ошибку 500, а вместо него работает статичный снимок августа: 6 126 адресов, из них 996 не открываются. В GSC отправлены карты с ~150 тыс. валютных пар, файлы <code>currencies-2</code> и <code>currencies-3</code> на всех языках Google получить не может. Карт для DE, ZH, KO нет. Отдельной карты новостей нет.</p>
+<p><strong>Что сделать.</strong></p>
+<ul class="plain"><li>Убрать статичный файл августа, чтобы отдавался генератор.</li><li>В sitemap только страницы, которые: отвечают 200, не закрыты noindex, указывают canonical сами на себя. Без редиректов, без www, без адресов без языка.</li><li>Разбить по языку и типу: <code>sitemap-en-news.xml</code>, <code>sitemap-en-coins.xml</code> и т. д., до 50 000 адресов в файле. Добавить DE, ZH, KO.</li><li>Валютные пары — только из белого списка (задача 3).</li><li><code>lastmod</code> — настоящая дата изменения страницы, а не текущая у всех.</li><li>Отдельная карта новостей за последние 48 часов на каждый язык (пример ниже).</li><li>Все карты указать в robots.txt.</li></ul>
+<pre><code>&lt;!-- sitemap-news-en.xml: только статьи за последние 48 часов --&gt;
+&lt;urlset xmlns=&quot;http://www.sitemaps.org/schemas/sitemap/0.9&quot;
+        xmlns:news=&quot;http://www.google.com/schemas/sitemap-news/0.9&quot;&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://theunum.io/en/news/read/deutsche-bank-lowered-its-gold-forecast&lt;/loc&gt;
+    &lt;news:news&gt;
+      &lt;news:publication&gt;
+        &lt;news:name&gt;UNUM&lt;/news:name&gt;
+        &lt;news:language&gt;en&lt;/news:language&gt;
+      &lt;/news:publication&gt;
+      &lt;news:publication_date&gt;2026-11-04T10:15:00+03:00&lt;/news:publication_date&gt;
+      &lt;news:title&gt;Deutsche Bank lowered its gold forecast to $4,800&lt;/news:title&gt;
+    &lt;/news:news&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</code></pre>
+<pre><code># в robots.txt
+Sitemap: https://theunum.io/sitemap.xml
+Sitemap: https://theunum.io/sitemap-news.xml</code></pre>
+<p><strong>Готово, когда:</strong></p>
+<ul class="plain"><li>https://theunum.io/sitemap.xml отвечает 200 и ссылается только на работающие файлы;</li><li>выборочная проверка 50 адресов из sitemap: все 200, без редиректов и noindex;</li><li>в GSC → Файлы Sitemap у всех файлов статус «Успешно»; Маша удаляет из GSC старые файлы <code>currencies-2/3</code>;</li><li>новость, опубликованная сегодня, есть в карте новостей.</li></ul>
+<h3 id="s5">2. Проверить noindex на 497 новостях</h3>
+<p><strong>Что не так.</strong> В GSC 497 обычных новостей помечены «Индексирование запрещено тегом noindex». В августе таких было 2. Примеры:</p>
+<ul class="plain"><li>https://theunum.io/ru/news/read/v-belarusi-obsudili-vozvraschenie-kulturnyh-tsennostey-i-sotrudnichestvo-s-rossiey</li><li>https://theunum.io/ru/news/read/ftse-100-pereshel-k-snizheniyu-iz-za-korporativnoy-otchetnosti</li><li>https://theunum.io/en/news/read/rubl-stal-silneyshey-valyutoy-kvartala-neftyanye-dohody-razognali-kurs-do-maksimuma-s-2023-goda</li></ul>
+<p><strong>Что сделать.</strong> Найти, по какому правилу ставится noindex (мета-тег или заголовок <code>X-Robots-Tag</code>). Если это ошибка — убрать. Если намеренно (например, на дублях со суффиксом <code>-2</code> или на непереведённых статьях) — написать Маше, какое правило, чтобы мы решили, оставлять ли его.</p>
+<p>Отдельно: у части статей в /en транслитерированный русский slug, а в /ru — английский slug. Сообщить, это переводы или копии оригинала на чужом языке.</p>
+<p><strong>Готово, когда:</strong> «Проверка URL» в GSC на трёх примерах показывает «Индексирование разрешено»; Маша получила ответ про правило noindex.</p>
+<h3 id="s6">3. Сократить валютные пары</h3>
+<p><strong>Что не так.</strong> 136 698 страниц со статусом «Обнаружена, не проиндексирована» — почти все пары: <code>/{lang}/currency/jep-isk</code>, <code>/{lang}/coin/currency-pairs/aero-sek</code> на пяти языках. Google считает их пустыми шаблонами и из-за них реже приходит на весь сайт.</p>
+<p><strong>Что сделать.</strong></p>
+<ul class="plain"><li>Белый список: около 100–150 пар. Топ-20 криптовалют × USD, USDT, EUR, RUB, KZT плюс основные фиатные (USD/RUB, USD/KZT, EUR/USD, USD/AED). Список согласовать с Машей и Богданом.</li><li>Страницы 40 базовых валют (<code>/ru/currency/vuv</code> и т. п.) <strong>оставить</strong>: по ним уже есть клики в Яндексе.</li><li>Все остальные пары: <code>&lt;meta name=&quot;robots&quot; content=&quot;noindex, follow&quot;&gt;</code>, убрать из sitemap, убрать внутренние ссылки на них (списки, блоки «похожие пары»). Сами страницы для пользователей могут работать.</li><li>Мем-токены и монеты без данных — так же.</li></ul>
+<p><strong>Готово, когда:</strong> в sitemap только пары из белого списка; проверка 10 случайных пар не из списка — noindex и ни одной ссылки на них с главной, страниц монет и конвертера.</p>
+<h3 id="s7">4. Один адрес у каждой страницы</h3>
+<p><strong>Что не так.</strong> Одна статья открывается по шести адресам:</p>
+<pre><code>https://theunum.io/ru/news/read/&lt;slug&gt;
+https://theunum.io/en/news/read/&lt;slug&gt;
+https://theunum.io/news/read/&lt;slug&gt;
+https://www.theunum.io/ru/news/read/&lt;slug&gt;
+https://www.theunum.io/en/news/read/&lt;slug&gt;
+https://www.theunum.io/news/read/&lt;slug&gt;</code></pre>
+<p>В GSC 609 копий без canonical и 433 www-варианта. На www 41% запросов Google получает 404.</p>
+<p><strong>Что сделать.</strong></p>
+<ul class="plain"><li><code>www.theunum.io/*</code> → 301 на <code>theunum.io/*</code> за один шаг, с сохранением пути.</li><li><code>http://</code> → 301 на <code>https://</code>, тоже одним шагом вместе с www.</li><li>Адреса без языка (<code>/news/read/&lt;slug&gt;</code>, <code>/news/topic/…</code>, <code>/events/…</code>) → 301 на версию на языке оригинала статьи (<code>/ru/...</code> или <code>/en/...</code>), а не на главную.</li><li>На каждой странице canonical на саму себя (полный адрес без параметров).</li><li>Внутренние ссылки — только на канонические адреса.</li></ul>
+<pre><code>server {
+    listen 80;
+    listen 443 ssl;
+    server_name www.theunum.io;
+    return 301 https://theunum.io$request_uri;
+}
+server {
+    listen 80;
+    server_name theunum.io;
+    return 301 https://theunum.io$request_uri;
+}</code></pre>
+<p><strong>Готово, когда:</strong></p>
+<pre><code>curl -sI https://www.theunum.io/ru/news         → 301, Location: https://theunum.io/ru/news
+curl -sI http://theunum.io/ru/news              → 301, Location: https://theunum.io/ru/news
+curl -sI https://theunum.io/news/read/&lt;slug&gt;    → 301 на /ru/... или /en/..., дальше 200</code></pre>
+<p>Ни одной цепочки из двух и более редиректов.</p>
+<h3 id="s8">5. Ошибки 500</h3>
+<p><strong>Что не так.</strong> В GSC 122 страницы с ошибкой сервера, 2,8% всех запросов Google — 5xx. По аудиту 3.11 юридические страницы и «О нас» на /de отдают 500. Есть ошибки на api.theunum.io.</p>
+<p><strong>Что сделать.</strong> Посмотреть логи по адресам из выгрузки GSC «Ошибка сервера (5xx)» (файл Coverage-Drilldown 1 в проекте), исправить /de, проверить нагрузку 21–27 сентября: среднее время ответа тогда было 744 мс, максимум за 3 месяца.</p>
+<p><strong>Готово, когда:</strong> страницы /de/privacy-policy, /de/about (и аналоги) отвечают 200; в GSC → Статистика сканирования доля 5xx за неделю меньше 0,5%.</p>
+<hr>
+<h2 id="s9">Блок Б. До 20 ноября</h2>
+<h3 id="s10">6. Теги</h3>
+<p><strong>Что не так.</strong> 4 732 ошибки 404 и 314 «ложных 404» — в основном теги: <code>/en/news/topic/Клубника</code>, <code>/news/topic/Кофейня</code>, <code>/news/tag/PMI</code>. Теги на русском создаются в английской версии, пустые теги отдают 200 с пустой страницей.</p>
+<p><strong>Что сделать.</strong></p>
+<ul class="plain"><li>Несуществующий тег → настоящий ответ 404 (или 410), а не 200 с пустой страницей.</li><li>Тег с менее чем 5 материалами → <code>noindex, follow</code>, не в sitemap.</li><li>Тег на одном языке не создаёт страницу на другом (никакой кириллицы в /en).</li><li>Адреса тегов — латиницей (<code>/en/news/topic/innovations</code>).</li></ul>
+<p><strong>Готово, когда:</strong> <code>curl -sI https://theunum.io/en/news/topic/Клубника</code> → 404 или 301 на правильный тег; пустой тег отдаёт noindex.</p>
+<h3 id="s11">7. hreflang, x-default и язык корня сайта</h3>
+<p><strong>Что не так.</strong> По аудиту 3.11 hreflang есть, но заголовок <code>Link</code> в ответе сервера противоречит тегам в HTML, x-default ведёт на /ru (316 страниц), на 4 страницах ссылки не взаимные. Корень theunum.io без языка браузера отдаёт русскую версию, хотя главный рынок — международный.</p>
+<p><strong>Что сделать.</strong></p>
+<ul class="plain"><li>Оставить один способ: теги в <code>&lt;head&gt;</code> <strong>или</strong> заголовок <code>Link</code>, не оба.</li><li>На каждой странице: ссылка на себя, на каждый <strong>реально существующий</strong> перевод и <code>x-default</code> на английскую версию.</li><li>Взаимность: если EN ссылается на RU, RU обязан ссылаться на EN.</li><li>Корень theunum.io: робот и пользователь без языка браузера получают EN (или 302 по языку браузера, но x-default = /en).</li><li><code>&lt;html lang=&quot;en&quot;&gt;</code>, <code>lang=&quot;ru&quot;</code>, для арабского <code>dir=&quot;rtl&quot;</code>.</li></ul>
+<pre><code>&lt;!-- на https://theunum.io/en/news/read/&lt;slug&gt;, если есть только EN и RU --&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://theunum.io/en/news/read/&lt;slug&gt;&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;en&quot; href=&quot;https://theunum.io/en/news/read/&lt;slug&gt;&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;ru&quot; href=&quot;https://theunum.io/ru/news/read/&lt;slug-ru&gt;&quot;&gt;
+&lt;link rel=&quot;alternate&quot; hreflang=&quot;x-default&quot; href=&quot;https://theunum.io/en/news/read/&lt;slug&gt;&quot;&gt;</code></pre>
+<p><strong>Готово, когда:</strong> на 10 случайных статьях hreflang только в одном месте, взаимный, x-default → /en; «Проверка URL» в GSC для theunum.io показывает английскую версию.</p>
+<h3 id="s12">8. 301 со старых адресов после перезапуска</h3>
+<p><strong>Что не так.</strong> Сайт перезапустили на новом коде около 20–25 августа. Если адреса статей поменялись, старые отдают 404, и их позиции потеряны.</p>
+<p><strong>Что сделать.</strong> Богдан выгружает из GSC страницы с кликами и показами за май–июль. Сергей сравнивает их с текущими адресами и делает 301 на ту же статью на том же языке. Если статьи больше нет — 410 или 301 на рубрику, не на главную.</p>
+<p><strong>Готово, когда:</strong> 20 самых посещаемых старых адресов из выгрузки отвечают 301 → 200 на нужную статью.</p>
+<h3 id="s13">9. Пагинация обычными ссылками</h3>
+<p><strong>Что не так.</strong> В ленте /ru/news 455 страниц, но номера страниц и «Показать ещё» работают на JavaScript. Робот видит только первые ~20 новостей.</p>
+<p><strong>Что сделать.</strong> Номера страниц — обычные ссылки <code>&lt;a href=&quot;/ru/news?page=2&quot;&gt;</code> (или <code>/ru/news/page/2</code>), canonical каждой страницы на саму себя, не на первую. Так же в рубриках и тегах.</p>
+<p><strong>Готово, когда:</strong> в исходном коде (Ctrl+U) /ru/news есть ссылки на /ru/news?page=2…; страница 2 отвечает 200 и содержит другие новости.</p>
+<h3 id="s14">10. Мелкие быстрые правки</h3>
+<ul class="plain"><li>og:image и twitter:image на рейтинге брокеров ведут на <code>http://localhost:3000/logo.png</code> → заменить на настоящую картинку 1200×630.</li><li>Ссылки go.theunum.io (партнёрские) → <code>rel=&quot;sponsored nofollow&quot;</code>.</li><li><code>/login</code>, <code>/register</code>, личный кабинет, поиск по сайту → <code>noindex</code>, не в sitemap.</li><li>Мета-тег для крупных картинок в Discover на всех статьях:</li></ul>
+<pre><code>&lt;meta name=&quot;robots&quot; content=&quot;max-image-preview:large&quot;&gt;</code></pre>
+<p><strong>Готово, когда:</strong> все четыре пункта видны в исходном коде.</p>
+<h3 id="s15">11. Скорость на мобильных</h3>
+<p>Подробно — в файле <strong>UNUM_SEO_скорость_PageSpeed_2026-11-04.md</strong> (задачи 1–4: блокирующие CSS и скрипты, главное изображение, место под баннер Axi, кеширование). Дополнение из аудита 3.11: на странице подключено <strong>107 CSS-файлов</strong> — их стоит собрать в несколько. Это ускорит и сайт, и сканирование: сейчас 64% запросов Google уходит на JS и CSS, а не на страницы.</p>
+<hr>
+<h2 id="s16">Блок В. Декабрь</h2>
+<h3 id="s17">12. Разметка</h3>
+<p>На статьях — NewsArticle, на главной — Organization и WebSite, везде — BreadcrumbList (хлебные крошки уже есть на странице). Автор — настоящий человек со ссылкой на страницу автора, не «Editor».</p>
+<pre><code>&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;NewsArticle&quot;,
+  &quot;headline&quot;: &quot;Deutsche Bank lowered its gold forecast to $4,800&quot;,
+  &quot;image&quot;: [&quot;https://media.theunum.io/news/cover-1200.webp&quot;],
+  &quot;datePublished&quot;: &quot;2026-11-04T10:15:00+03:00&quot;,
+  &quot;dateModified&quot;: &quot;2026-11-04T12:40:00+03:00&quot;,
+  &quot;inLanguage&quot;: &quot;en&quot;,
+  &quot;author&quot;: { &quot;@type&quot;: &quot;Person&quot;, &quot;name&quot;: &quot;Kseniya ...&quot;, &quot;url&quot;: &quot;https://theunum.io/en/authors/kseniya&quot; },
+  &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;UNUM&quot;,
+    &quot;logo&quot;: { &quot;@type&quot;: &quot;ImageObject&quot;, &quot;url&quot;: &quot;https://theunum.io/logo-512.png&quot; }
+  }
+}
+&lt;/script&gt;</code></pre>
+<p><strong>Готово, когда:</strong> Rich Results Test (search.google.com/test/rich-results) на трёх статьях — без ошибок.</p>
+<h3 id="s18">13. IndexNow</h3>
+<p>Протокол, которым сайт сам сообщает Яндексу и Bing о новой или изменённой странице. Для новостей — индексация за минуты вместо дней. Ключ-файл в корне сайта + запрос при публикации и изменении статьи. Документация: indexnow.org.</p>
+<p><strong>Готово, когда:</strong> в Яндекс Вебмастере (когда восстановится) → Индексирование → IndexNow видны полученные адреса.</p>
+<hr>
+<h2 id="s19">Как проверить, что помогло</h2>
+<div class="scroll"><table><tr><th>Что</th><th>Где</th><th>Сейчас</th><th>Ждём</th></tr><tr><td>Проиндексировано страниц</td><td>GSC → Страницы</td><td>250</td><td>Рост через 2–3 недели после блока А</td></tr><tr><td>«Обнаружена, не проиндексирована»</td><td>GSC → Страницы</td><td>136 698</td><td>Снижение по мере выпадения пар</td></tr><tr><td>Доля HTML в сканировании</td><td>GSC → Настройки → Статистика сканирования</td><td>16%</td><td>Рост</td></tr><tr><td>Доля 404 и 5xx в сканировании</td><td>Там же</td><td>10,4% и 2,8%</td><td>Меньше 3% и 0,5%</td></tr><tr><td>Клики из Google</td><td>GSC → Эффективность</td><td>41 в октябре</td><td>Рост через 4–8 недель</td></tr></table></div>
+<p>После каждой выкатки напиши в чат, что выкачено и когда: Маша сразу нажмёт «Проверить исправление» в GSC и отправит ключевые страницы на переобход.</p>
+<h2 id="s20">Что нужно от тебя в ответ</h2>
+<ol class="plain"><li>Ответ по noindex на новостях (задача 2): ошибка или правило, и какое.</li><li>Текст robots.txt.</li><li>На чём фронтенд и есть ли CDN — от этого зависят оценки по скорости.</li><li>Твои оценки по часам, если они сильно отличаются от моих.</li></ol>
+</div>
