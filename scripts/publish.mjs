@@ -62,6 +62,13 @@ const main = () => {
     copied.push(['extra/', dirSize(`${REPORTS}/extra`)]);
   }
 
+  // sources/ — сторонние материалы, вошедшие в сводный аудит (например, документы
+  // команды с данными Search Console). Копируются как есть; .md рендерятся в HTML ниже.
+  if (existsSync(`${REPORTS}/sources`)) {
+    cpSync(`${REPORTS}/sources`, `${OUT}/sources`, { recursive: true });
+    copied.push(['sources/', dirSize(`${REPORTS}/sources`)]);
+  }
+
   // claude-seo/ — отдельный SEO-аудит плагином claude-seo (FULL-AUDIT-REPORT.md,
   // ACTION-PLAN.md, findings/, audit-data.json, скриншоты). Полностраничные
   // скриншоты (*-full.png, по ~3 МБ) не публикуем — хватает снимков первого экрана.
@@ -113,6 +120,17 @@ const main = () => {
       stdio: 'inherit',
     });
     copied.push(['tasks.html', statSync(`${OUT}/tasks.html`).size]);
+  }
+
+  if (existsSync(`${OUT}/sources`)) {
+    for (const f of readdirSync(`${OUT}/sources`).filter((n) => n.endsWith('.md'))) {
+      const out = `sources/${f.replace(/\.md$/, '.html')}`;
+      execFileSync('node', ['scripts/audit_html.mjs'], {
+        env: { ...process.env, INDEX_BASE: OUT, AUDIT_MD: `${OUT}/sources/${f}`, AUDIT_HTML_OUT: out },
+        stdio: 'inherit',
+      });
+      copied.push([out, statSync(`${OUT}/${out}`).size]);
+    }
   }
 
   for (const [src, out] of [['FULL-AUDIT-REPORT.md', 'report.html'], ['ACTION-PLAN.md', 'action-plan.html']]) {

@@ -35,6 +35,18 @@ const load = (p) => {
 };
 const has = (p) => existsSync(at(p));
 // PDF аудита плагином claude-seo — имя файла содержит дату, ищем любой .pdf в папке.
+// sources/*.html — сторонние материалы сводного аудита; заголовок плашки — из <title>.
+const sourcePages = (() => {
+  try {
+    return readdirSync(at('sources')).filter((f) => f.endsWith('.html')).sort().map((f) => {
+      const t = (readFileSync(at(`sources/${f}`), 'utf8').match(/<title>([^<]*)<\/title>/) || [])[1] || f;
+      return [`sources/${f}`, t];
+    });
+  } catch { return []; }
+})();
+// sources/metrics.json — внешние метрики (например, Search Console), которых тулкит
+// снаружи не видит: { source, cards: [{ n, l }] }. Показываются карточками наверху.
+const extMetrics = load('sources/metrics.json');
 const seoPdf = (() => { try { return readdirSync(at('claude-seo')).find((f) => f.endsWith('.pdf')) || null; } catch { return null; } })();
 
 const esc = (s) => String(s ?? '')
@@ -313,7 +325,7 @@ const html = `<title>UNUM — отчёт аудита</title>
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>${unified.length ? 'Аудит' : 'Технический аудит'} ${esc(new URL(BASE).hostname)}</h1>
-  <p class="sub">${unified.length ? 'Сводный: технический тулкит + SEO-плагин claude-seo, дубли убраны · ' : ''}Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a></p>
+  <p class="sub">${unified.length ? `Сводный: технический тулкит + SEO-плагин claude-seo${sourcePages.length ? ' + материалы команды' : ''}, дубли убраны · ` : ''}Прогон ${esc(generated)} · <a href="${esc(BASE)}">${esc(BASE)}</a></p>
 
   ${unified.length ? `<nav class="quick">
     ${has('audit.html') ? '<a class="main" href="audit.html">Полный отчёт</a>' : has('AUDIT.md') ? '<a class="main" href="AUDIT.md">Полный отчёт</a>' : ''}
@@ -329,6 +341,7 @@ const html = `<title>UNUM — отчёт аудита</title>
     <div class="card p1"><div class="n">${uCounts.P1 || 0}</div><div class="l">P1 — заметно вредит</div></div>
     <div class="card p2"><div class="n">${uCounts.P2 || 0}</div><div class="l">P2 — гигиена</div></div>
     <div class="card"><div class="n">${uHours[0]}–${uHours[1]} ч</div><div class="l">оценка работ по всем пунктам</div></div>
+    ${(extMetrics?.cards || []).map((c) => `<div class="card"><div class="n">${esc(c.n)}</div><div class="l">${esc(c.l)}</div></div>`).join('')}
     ${sweepStat ? `<div class="card"><div class="n">${sweepStat.bad}/${sweepStat.total}</div><div class="l">URL в sitemap не работают</div></div>` : ''}` : `
     <div class="card p0"><div class="n">${counts.P0 || 0}</div><div class="l">P0 — ломает продукт</div></div>
     <div class="card p1"><div class="n">${counts.P1 || 0}</div><div class="l">P1 — заметно вредит</div></div>
@@ -339,7 +352,7 @@ const html = `<title>UNUM — отчёт аудита</title>
 
   ${unified.length ? `
   <h2>Проблемы</h2>
-  <p class="sub" style="margin-bottom:14px">Каждая проблема — один раз, из обоих аудитов. Номер ведёт к описанию с воспроизведением, задача — к шагам исправления.</p>
+  <p class="sub" style="margin-bottom:14px">Каждая проблема — один раз, из всех источников. Номер ведёт к описанию с воспроизведением, задача — к шагам исправления.</p>
   <div class="scroll"><table>
     <tr><th>Приоритет</th><th>№</th><th>Проблема</th><th>Источник</th><th>Оценка</th><th>Задача</th></tr>
     ${unified.map((f) => `
@@ -441,6 +454,7 @@ const html = `<title>UNUM — отчёт аудита</title>
       ['claude-seo/report.html', 'SEO-аудит плагином claude-seo', 'Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой', has('claude-seo/report.html')],
       ['claude-seo/FULL-AUDIT-REPORT.md', 'SEO-аудит плагином claude-seo', 'Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой', has('claude-seo/FULL-AUDIT-REPORT.md') && !has('claude-seo/report.html')],
       [`claude-seo/${seoPdf}`, 'SEO-аудит, PDF', 'тот же аудит claude-seo в PDF (генератор плагина)', !!seoPdf],
+      ...sourcePages.map(([href, t]) => [href, t, 'материал команды, вошедший в сводный аудит', true]),
       ['audit.xlsx', 'Сводная таблица', 'находки, страницы, DNS, Lighthouse, покрытие', has('audit.xlsx')],
       ['playwright/index.html', 'Отчёт Playwright', 'каждый тест, трейсы, скриншоты и видео падений', has('playwright/index.html')],
       ['playwright-results.json', 'Результаты тестов', 'playwright-results.json — статус каждого теста и текст падения', has('playwright-results.json') && !has('playwright/index.html')],
