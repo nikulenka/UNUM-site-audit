@@ -43,7 +43,7 @@ const main = () => {
   const copied = [];
   const skipped = [];
 
-  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json', 'AUDIT.md', 'TASKS.md']) {
+  for (const f of ['dns.json', 'crawl.json', 'seo.json', 'captured-rates.json', 'audit.xlsx', 'playwright-results.json', 'AUDIT.md', 'TASKS.md', 'comparison.html']) {
     if (existsSync(`${REPORTS}/${f}`)) {
       copyFileSync(`${REPORTS}/${f}`, `${OUT}/${f}`);
       copied.push([f, statSync(`${REPORTS}/${f}`).size]);

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение аудитов theunum.io: 03–04.11.2026 → 08.12.2026</title>
+<style>
+  :root {
+    --bg: #f7f7f8; --panel: #ffffff; --ink: #16181d; --muted: #5c6270; --line: #e3e5ea;
+    --p0: #b42318; --p0-bg: #fef3f2; --p1: #b54708; --p1-bg: #fffaeb;
+    --ok: #067647; --ok-bg: #ecfdf3; --info: #1550c5; --info-bg: #eff4ff;
+    --link: #1550c5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101216; --panel: #181b21; --ink: #e8eaee; --muted: #9aa1ae; --line: #2a2f38;
+      --p0: #ff9c93; --p0-bg: rgba(180,35,24,.22); --p1: #f6c66a; --p1-bg: rgba(181,71,8,.22);
+      --ok: #6ce9a6; --ok-bg: rgba(6,118,71,.22); --info: #8ab4ff; --info-bg: rgba(21,80,197,.22);
+      --link: #8ab4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 36px 24px 80px; }
+  .back { display: inline-block; margin-bottom: 16px; font-size: 13.5px; text-decoration: none; color: var(--link); }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: 27px; margin: 0 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 20px; margin: 40px 0 14px; letter-spacing: -.01em; padding-top: 14px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 8px; }
+  p { margin: 10px 0; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 14px; }
+  a { color: var(--link); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+         background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .card .val { font-size: 22px; font-weight: 700; margin: 4px 0; letter-spacing: -.01em; }
+  .card .delta { font-size: 12.5px; color: var(--muted); }
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); margin: 14px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  .badge { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .b-ok { color: var(--ok); background: var(--ok-bg); }
+  .b-p0 { color: var(--p0); background: var(--p0-bg); }
+  .b-p1 { color: var(--p1); background: var(--p1-bg); }
+  .b-info { color: var(--info); background: var(--info-bg); }
+  .b-muted { color: var(--muted); background: var(--bg); border: 1px solid var(--line); }
+  ul.plain { padding-left: 20px; margin: 10px 0; }
+  ul.plain li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Назад к сводному отчёту (index.html)</a>
+  <h1>Сравнение аудитов theunum.io</h1>
+  <p class="sub">Предыдущий прогон: <strong>03–04 ноября 2026</strong> · Актуальный прогон: <strong>08 декабря 2026</strong> · <a href="https://theunum.io">https://theunum.io</a></p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="lbl">SEO-находки</div>
+      <div class="val">900 → 62</div>
+      <div class="delta">На 353 → 166 страницах (−93%)</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Playwright E2E</div>
+      <div class="val">93 → 100</div>
+      <div class="delta">Упавших тестов: 14 → 7 (из 108)</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Lighthouse BP</div>
+      <div class="val">74–78 → 100</div>
+      <div class="delta">Performance (mobile): 28–34 → 38–50</div>
+    </div>
+    <div class="card">
+      <div class="lbl">CSS на /en</div>
+      <div class="val">75 → 3</div>
+      <div class="delta">Включён HTTP/2 вместо HTTP/1.1</div>
+    </div>
+    <div class="card">
+      <div class="lbl">Битые в обходе</div>
+      <div class="val">29,4% → 17,0%</div>
+      <div class="delta">34 из 200 (таймауты stock/quote/company)</div>
+    </div>
+  </div>
+
+  <h2>1. Сводная таблица изменений</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Направление</th>
+          <th>03–04 ноября 2026</th>
+          <th>08 декабря 2026</th>
+          <th>Статус</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>DNS и доступность</strong></td>
+          <td>Живой IP <code>79.132.142.7</code>, расщепления нет, 0 находок</td>
+          <td>Живой IP <code>79.132.142.7</code>, расщепления нет, 0 находок</td>
+          <td><span class="badge b-muted">Стабильно</span></td>
+        </tr>
+        <tr>
+          <td><strong>Sitemap и robots.txt</strong></td>
+          <td>Статика августа: 21 файл, 6 126 URL, 5 локалей; генератор отдавал 500; <code>news-sitemap.xml</code> не объявлен</td>
+          <td>Динамика Express: 35 файлов, 14 085 URL (<code>en</code>/<code>ru</code> + <code>news-sitemap</code> 169); оба sitemap объявлены в <code>robots.txt</code></td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>Битые URL в обходе</strong></td>
+          <td>147 из 500 (29,4 %): массовые 404 и мягкие 404</td>
+          <td>34 из 200 (17,0 %): все 34 — таймауты &gt;15 с на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code></td>
+          <td><span class="badge b-p0">Новый блокер (P0)</span></td>
+        </tr>
+        <tr>
+          <td><strong>Ошибки 500 на /de/*</strong></td>
+          <td>7 из 7 юр. страниц <code>/de</code> отдавали HTTP 500</td>
+          <td><code>/de</code> и <code>/de/privacy-policy</code> отдают HTTP 200</td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>Мягкие 404</strong></td>
+          <td>Несуществующие <code>/news/read/*</code> отдавали 200 с телом «404»</td>
+          <td>Несуществующие URL отдают честный 404; но старые русские slug новостей отдают 404 без 301</td>
+          <td><span class="badge b-p1">Частично</span></td>
+        </tr>
+        <tr>
+          <td><strong>Корень / и hreflang</strong></td>
+          <td>Корень <code>/</code> → 308 на <code>/ru</code>; заголовок <code>Link</code> противоречил HTML</td>
+          <td>Корень <code>/</code> → 308 на <code>/en</code>; противоречивый заголовок <code>Link</code> убран</td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>Протокол и CSS</strong></td>
+          <td>Только HTTP/1.1; 75 <code>&lt;link rel="stylesheet"&gt;</code> на <code>/en</code> (107 всего)</td>
+          <td>HTTP/2 включён; 3 <code>&lt;link rel="stylesheet"&gt;</code> на <code>/en</code></td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>Партнёрские ссылки Axi</strong></td>
+          <td>11 из 12 ссылок на <code>/en/quotes/crypto</code> без <code>rel="sponsored"</code></td>
+          <td>0 ссылок без <code>rel="sponsored"</code></td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>Прокладки /quotes/{X}</strong></td>
+          <td>200 с <code>&lt;meta refresh&gt;</code> и цепочкой</td>
+          <td>Прямой 308-редирект</td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>i18n на английской локали</strong></td>
+          <td>Русские подписи и русский формат чисел на <code>/en</code></td>
+          <td>Оба теста <code>i18n</code> на <code>/en</code> зелёные (desktop и mobile)</td>
+          <td><span class="badge b-ok">Исправлено</span></td>
+        </tr>
+        <tr>
+          <td><strong>a11y котировок (/en/quotes/crypto)</strong></td>
+          <td>Нарушения доступности в тесте <code>a11y.spec.ts</code></td>
+          <td><code>a11y</code> котировок проходит (desktop и mobile), но появилась 404-ошибка ресурса в консоли</td>
+          <td><span class="badge b-p1">Регрессия в консоли</span></td>
+        </tr>
+        <tr>
+          <td><strong>Календарь (/en/tools/economic-calendar)</strong></td>
+          <td><code>a11y</code> проходил без нарушений</td>
+          <td><code>color-contrast (8)</code> на desktop</td>
+          <td><span class="badge b-p1">Регрессия</span></td>
+        </tr>
+        <tr>
+          <td><strong>React #418 на /kk</strong></td>
+          <td>Падает в <code>smoke.spec.ts</code> (desktop и mobile)</td>
+          <td>Падает в <code>smoke.spec.ts</code> (desktop и mobile)</td>
+          <td><span class="badge b-muted">Без изменений</span></td>
+        </tr>
+        <tr>
+          <td><strong>Кэш /flags/flags.css</strong></td>
+          <td><code>cache-control: private, no-store</code></td>
+          <td><code>cache-control: private, no-store</code></td>
+          <td><span class="badge b-muted">Без изменений</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Lighthouse (mobile): ноябрь vs декабрь</h2>
+  <p class="sub">В ноябре проверено 10 страниц (Perf 28–34, Best Practices 74–78, LCP 6,6–19,1 с, CLS 0,001–0,038). В декабре — 6 страниц в чистом профиле <code>mobile</code>:</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Страница (08.12)</th>
+          <th>Perf</th>
+          <th>A11y</th>
+          <th>BP</th>
+          <th>SEO</th>
+          <th>LCP</th>
+          <th>CLS</th>
+          <th>TBT</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>/en/news/read/nyt-openai-anthropic-discovered-weakness-elliptic-cryptography</code></td>
+          <td>42</td><td>100</td><td><strong>100</strong></td><td>92</td><td>11.8 s</td><td>0</td><td>690 ms</td>
+        </tr>
+        <tr>
+          <td><code>/en/ratings/brokers/axi</code></td>
+          <td>50</td><td>100</td><td><strong>100</strong></td><td>100</td><td>9.0 s</td><td>0</td><td>770 ms</td>
+        </tr>
+        <tr>
+          <td><code>/en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves</code></td>
+          <td>41</td><td>100</td><td><strong>100</strong></td><td>100</td><td>5.1 s</td><td><span class="badge b-p1">0.226</span></td><td>1,000 ms</td>
+        </tr>
+        <tr>
+          <td><code>/en/commodity/brent-crude</code></td>
+          <td>38</td><td>100</td><td><strong>100</strong></td><td>100</td><td>11.5 s</td><td>0</td><td>980 ms</td>
+        </tr>
+        <tr>
+          <td><code>/en/currency/rub-usd</code></td>
+          <td>47</td><td>99</td><td><strong>100</strong></td><td>100</td><td>10.1 s</td><td>0</td><td>580 ms</td>
+        </tr>
+        <tr>
+          <td><code>/en/pairs/usdc-cny</code></td>
+          <td>45</td><td>99</td><td><strong>100</strong></td><td>100</td><td>10.3 s</td><td>0</td><td>620 ms</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Что осталось и что появилось нового (приоритеты на 08.12)</h2>
+  <ul class="plain">
+    <li><span class="badge b-p0">P0-1</span> <strong>Таймауты (&gt;15 с) на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code>:</strong> 34 из 34 ошибок обхода (в sitemap таких страниц 334).</li>
+    <li><span class="badge b-p0">P0-2</span> <strong>Старые slug новостей без 301:</strong> отдают 404 вместо редиректа на новые адреса.</li>
+    <li><span class="badge b-p1">P1-1</span> <strong>Мобильный LCP (5,1–11,8 с) и CLS 0,226</strong> на статье аналитики; <code>no-store</code> на <code>/flags/flags.css</code>.</li>
+    <li><span class="badge b-p1">P1-2</span> <strong>404-ресурс в консоли на <code>/en/quotes/crypto</code></strong> (регрессия в Playwright <code>quotes.spec.ts</code>).</li>
+    <li><span class="badge b-p1">P1-3</span> <strong>Доступность (WCAG 2 A/AA):</strong> <code>color-contrast (8)</code> на календаре, <code>aria-prohibited-attr (1)</code> на <code>/en/news</code>, <code>scrollable-region-focusable (1)</code> на статье аналитики (mobile).</li>
+    <li><span class="badge b-p1">P1-4</span> <strong>React #418 на <code>/kk</code></strong> при гидратации.</li>
+    <li><span class="badge b-p1">P1-5</span> <strong>Новый раздел <code>/knowledge</code> и часть топиков</strong> без <code>meta description</code> и без <code>hreflang</code>; 3 русских топика с <code>x-default</code> на <code>/ru</code>.</li>
+    <li><span class="badge b-p1">P1-6</span> <strong>Дубли метаданных и отсутствие H1:</strong> <code>/ru/analysis/news/geopolitics</code> дублирует <code>title</code> и <code>description</code> категории <code>tehnologii</code>; у бирж/брокеров/пары <code>usdc-cny</code> на <code>ru</code> английские <code>title</code>; нет H1 на <code>/{en,ru}/help/help-analytics-news</code>.</li>
+  </ul>
+
+  <p class="sub" style="margin-top:36px;">
+    Полный текст отчёта: <a href="AUDIT.md">AUDIT.md</a> · Таблица находок: <a href="audit.xlsx">audit.xlsx</a> · Главная отчёта: <a href="index.html">index.html</a>
+  </p>
+</div>
+</body>
+</html>

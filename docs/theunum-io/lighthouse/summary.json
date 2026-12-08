@@ -1,102 +1,68 @@
 [
   {
-    "url": "/en/coin/bnb",
-    "perf": 29,
-    "a11y": 96,
-    "bp": 78,
-    "seo": 100,
-    "LCP": "8.0 s",
-    "CLS": "0.038",
-    "TBT": "740 ms"
-  },
-  {
-    "url": "/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov",
-    "perf": 30,
+    "url": "/en/news/read/nyt-openai-anthropic-discovered-weakness-elliptic-cryptography",
+    "formFactor": "mobile",
+    "perf": 42,
     "a11y": 100,
-    "bp": 74,
-    "seo": 100,
-    "LCP": "8.7 s",
-    "CLS": "0.002",
-    "TBT": "630 ms"
+    "bp": 100,
+    "seo": 92,
+    "LCP": "11.8 s",
+    "CLS": "0",
+    "TBT": "690 ms"
   },
   {
-    "url": "/en/tools/converter",
-    "perf": 31,
-    "a11y": 99,
-    "bp": 78,
-    "seo": 100,
-    "LCP": "7.1 s",
-    "CLS": "0.023",
-    "TBT": "630 ms"
-  },
-  {
-    "url": "/en/charts",
-    "perf": 28,
+    "url": "/en/ratings/brokers/axi",
+    "formFactor": "mobile",
+    "perf": 50,
     "a11y": 100,
-    "bp": 78,
+    "bp": 100,
     "seo": 100,
-    "LCP": "19.1 s",
-    "CLS": "0.019",
+    "LCP": "9.0 s",
+    "CLS": "0",
     "TBT": "770 ms"
   },
   {
-    "url": "/en/ratings/brokers/etoro",
-    "perf": 32,
+    "url": "/en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves",
+    "formFactor": "mobile",
+    "perf": 41,
     "a11y": 100,
-    "bp": 78,
+    "bp": 100,
     "seo": 100,
-    "LCP": "6.6 s",
-    "CLS": "0.001",
-    "TBT": "620 ms"
+    "LCP": "5.1 s",
+    "CLS": "0.226",
+    "TBT": "1,000 ms"
   },
   {
-    "url": "/en/quotes",
-    "perf": 30,
-    "a11y": 97,
-    "bp": 78,
-    "seo": 100,
-    "LCP": "18.9 s",
-    "CLS": "0.002",
-    "TBT": "650 ms"
-  },
-  {
-    "url": "/en/currency/usd-eur",
-    "perf": 31,
-    "a11y": 96,
-    "bp": 74,
-    "seo": 100,
-    "LCP": "8.0 s",
-    "CLS": "0.02",
-    "TBT": "640 ms"
-  },
-  {
-    "url": "/en/analysis",
-    "perf": 32,
-    "a11y": 98,
-    "bp": 78,
-    "seo": 100,
-    "LCP": "10.6 s",
-    "CLS": "0.009",
-    "TBT": "560 ms"
-  },
-  {
-    "url": "/en",
-    "perf": 34,
+    "url": "/en/commodity/brent-crude",
+    "formFactor": "mobile",
+    "perf": 38,
     "a11y": 100,
-    "bp": 78,
+    "bp": 100,
     "seo": 100,
-    "LCP": "11.1 s",
-    "CLS": "0.001",
-    "TBT": "480 ms"
+    "LCP": "11.5 s",
+    "CLS": "0",
+    "TBT": "980 ms"
   },
   {
-    "url": "/en/pairs/btc-usd",
-    "perf": 30,
+    "url": "/en/currency/rub-usd",
+    "formFactor": "mobile",
+    "perf": 47,
     "a11y": 99,
-    "bp": 78,
+    "bp": 100,
     "seo": 100,
-    "LCP": "7.4 s",
-    "CLS": "0.021",
-    "TBT": "680 ms"
+    "LCP": "10.1 s",
+    "CLS": "0",
+    "TBT": "580 ms"
+  },
+  {
+    "url": "/en/pairs/usdc-cny",
+    "formFactor": "mobile",
+    "perf": 45,
+    "a11y": 99,
+    "bp": 100,
+    "seo": 100,
+    "LCP": "10.3 s",
+    "CLS": "0",
+    "TBT": "620 ms"
   }
 ]

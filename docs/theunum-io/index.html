@@ -74,7 +74,7 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Аудит theunum.io</h1>
-  <p class="sub">Сводный: технический тулкит + SEO-плагин claude-seo + материалы команды, дубли убраны · Прогон 2026-11-04 15:24 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+  <p class="sub">Сводный: технический тулкит + SEO-плагин claude-seo + материалы команды, дубли убраны · Прогон 2026-12-08 12:31 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
 
   <nav class="quick">
     <a class="main" href="audit.html">Полный отчёт</a>
@@ -86,13 +86,13 @@
 
   <div class="cards">
     
-    <div class="card p0"><div class="n">3</div><div class="l">P0 — ломает индексацию или продукт</div></div>
-    <div class="card p1"><div class="n">20</div><div class="l">P1 — заметно вредит</div></div>
-    <div class="card p2"><div class="n">15</div><div class="l">P2 — гигиена</div></div>
-    <div class="card"><div class="n">105–184 ч</div><div class="l">оценка работ по всем пунктам</div></div>
+    <div class="card p0"><div class="n">2</div><div class="l">P0 — ломает индексацию или продукт</div></div>
+    <div class="card p1"><div class="n">6</div><div class="l">P1 — заметно вредит</div></div>
+    <div class="card p2"><div class="n">0</div><div class="l">P2 — гигиена</div></div>
+    <div class="card"><div class="n">18–33 ч</div><div class="l">оценка работ по всем пунктам</div></div>
     <div class="card"><div class="n">250</div><div class="l">страниц в индексе Google (в августе — 1 379), GSC 04.11</div></div><div class="card"><div class="n">136 698</div><div class="l">«Обнаружена, не проиндексирована» — в основном валютные пары, GSC</div></div><div class="card"><div class="n">16 %</div><div class="l">запросов Googlebot — HTML-страницы (64 % — JS и CSS), GSC</div></div><div class="card"><div class="n">41</div><div class="l">клик из Google за октябрь, GSC</div></div>
     <div class="card"><div class="n">996/6126</div><div class="l">URL в sitemap не работают</div></div>
-    <div class="card"><div class="n">14/107</div><div class="l">тестов упало</div></div>
+    <div class="card"><div class="n">7/107</div><div class="l">тестов упало</div></div>
   </div>
 
   
@@ -104,305 +104,65 @@
     <tr>
       <td><span class="badge p0">P0</span></td>
       <td class="id"><a href="audit.html#p0-1">P0-1</a></td>
-      <td>Sitemap: статика августа перекрывает генератор, в GSC — 150 тыс. пустых пар</td>
-      <td class="src">тулкит + claude-seo + Маша/GSC</td>
-      <td class="eff">3–6 ч</td>
-      <td class="id"><a href="tasks.html#t-1">1</a></td>
+      <td>Таймауты (&gt;15 с) на /stock/*, /quote/* и /company/*</td>
+      <td class="src">`crawl.json` + проверка `curl`</td>
+      <td class="eff">4–8 ч</td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p0">P0</span></td>
       <td class="id"><a href="audit.html#p0-2">P0-2</a></td>
-      <td>Ошибки 500: /de и ещё 122 страницы по данным GSC</td>
-      <td class="src">claude-seo + Маша/GSC</td>
+      <td>Статьи со старыми slug отдают 404 без 301-редиректа</td>
+      <td class="src">проверка `curl` (продолжение ноябрьского P0-3)</td>
       <td class="eff">2–4 ч</td>
-      <td class="id"><a href="tasks.html#t-2">2</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p0">P0</span></td>
-      <td class="id"><a href="audit.html#p0-3">P0-3</a></td>
-      <td>Статьи сменили адреса без 301: старые адреса — «мягкие 404» с noindex</td>
-      <td class="src">Маша/GSC + проверка 04.11</td>
-      <td class="eff">4–8 ч</td>
-      <td class="id"><a href="tasks.html#t-3">3</a></td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-1">P1-1</a></td>
-      <td>Реклама и партнёрства не раскрыты</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">3–5 ч</td>
-      <td class="id"><a href="tasks.html#t-11">11</a></td>
+      <td>Мобильный LCP 5,1–11,8 с, CLS 0,226 на аналитике и no-store на статике</td>
+      <td class="src">`lighthouse/summary.json` + `curl`</td>
+      <td class="eff">4–8 ч</td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-2">P1-2</a></td>
-      <td>Скорость и бюджет обхода: 107 CSS-файлов по HTTP/1.1</td>
-      <td class="src">тулкит + claude-seo + Маша/GSC</td>
-      <td class="eff">10–16 ч</td>
-      <td class="id"><a href="tasks.html#t-12">12</a>, <a href="tasks.html#t-13">13</a>, <a href="tasks.html#t-14">14</a></td>
+      <td>404-ресурс в консоли на /en/quotes/crypto (регрессия)</td>
+      <td class="src">`playwright-results.json` (`quotes.spec.ts`)</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-3">P1-3</a></td>
-      <td>Урезанные метаданные у части шаблонов: zh/ko/de, биржи, пары</td>
-      <td class="src">тулкит + claude-seo</td>
-      <td class="eff">4–8 ч</td>
-      <td class="id"><a href="tasks.html#t-7">7</a></td>
+      <td>Нарушения доступности WCAG 2 A/AA на новостях, календаре и аналитике</td>
+      <td class="src">`playwright-results.json` (`a11y.spec.ts`)</td>
+      <td class="eff">2–3 ч</td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-4">P1-4</a></td>
-      <td>hreflang: заголовок Link противоречит HTML, x-default и корень ведут на /ru</td>
-      <td class="src">тулкит + claude-seo + Маша</td>
-      <td class="eff">3–5 ч</td>
-      <td class="id"><a href="tasks.html#t-6">6</a></td>
+      <td>Ошибка гидратации React #418 на /kk</td>
+      <td class="src">`playwright-results.json` (`smoke.spec.ts`)</td>
+      <td class="eff">1–2 ч</td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-5">P1-5</a></td>
-      <td>«Мягкие 404»: несуществующие страницы отдают 200</td>
-      <td class="src">тулкит + claude-seo + Маша/GSC</td>
+      <td>Раздел /knowledge и часть топиков без description и hreflang</td>
+      <td class="src">`seo.json`</td>
       <td class="eff">2–3 ч</td>
-      <td class="id"><a href="tasks.html#t-8">8</a></td>
+      <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td class="id"><a href="audit.html#p1-6">P1-6</a></td>
-      <td>Один адрес у страницы: адреса без локали, цепочки, дубли</td>
-      <td class="src">Маша/GSC + claude-seo + проверка 04.11</td>
-      <td class="eff">2–4 ч</td>
-      <td class="id"><a href="tasks.html#t-5">5</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-7">P1-7</a></td>
-      <td>Пагинация без ссылок: архив новостей недоступен роботу</td>
-      <td class="src">Маша + claude-seo + проверка 04.11</td>
-      <td class="eff">2–4 ч</td>
-      <td class="id"><a href="tasks.html#t-10">10</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-8">P1-8</a></td>
-      <td>Теги: тысячи 404 и пустые страницы</td>
-      <td class="src">Маша/GSC + проверка 04.11</td>
-      <td class="eff">3–5 ч</td>
-      <td class="id"><a href="tasks.html#t-9">9</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-9">P1-9</a></td>
-      <td>Непереведённый контент и качество перевода</td>
-      <td class="src">тулкит + claude-seo + Маша</td>
-      <td class="eff">6–10 ч</td>
-      <td class="id"><a href="tasks.html#t-22">22</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-10">P1-10</a></td>
-      <td>Программные страницы: 136 698 пустых пар, шаблонный текст, мем-токены</td>
-      <td class="src">claude-seo + Маша/GSC</td>
-      <td class="eff">8–16 ч</td>
-      <td class="id"><a href="tasks.html#t-4">4</a>, <a href="tasks.html#t-23">23</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-11">P1-11</a></td>
-      <td>E-E-A-T и доверие: авторы, источники, политики, бренд</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">16–32 ч</td>
-      <td class="id"><a href="tasks.html#t-24">24</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-12">P1-12</a></td>
-      <td>On-page: обрезанные title, тикеры вместо названий, сломанные description</td>
-      <td class="src">тулкит + claude-seo + Маша</td>
-      <td class="eff">4–6 ч</td>
-      <td class="id"><a href="tasks.html#t-16">16</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-13">P1-13</a></td>
-      <td>Внутренние ссылки: на /ru/ и на мем-токены</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">3–5 ч</td>
-      <td class="id"><a href="tasks.html#t-17">17</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-14">P1-14</a></td>
-      <td>Структурированные данные: доработать существующую разметку</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">3–5 ч</td>
-      <td class="id"><a href="tasks.html#t-15">15</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-15">P1-15</a></td>
-      <td>Медиа на dev-адресе R2 и картинки для соцсетей и Discover</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">4–6 ч</td>
-      <td class="id"><a href="tasks.html#t-13">13</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-16">P1-16</a></td>
-      <td>Трекеры стартуют до выбора в cookie-плашке</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">2–4 ч</td>
-      <td class="id"><a href="tasks.html#t-14">14</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-17">P1-17</a></td>
-      <td>React #418 на /kk и «-8 h» вместо «8 сағат бұрын»</td>
-      <td class="src">тулкит</td>
-      <td class="eff">1–2 ч</td>
-      <td class="id"><a href="tasks.html#t-18">18</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-18">P1-18</a></td>
-      <td>Индексы /quotes/{X}: прокладка и цепочка редиректов</td>
-      <td class="src">тулкит + claude-seo</td>
+      <td>Дубли title/description и страницы без H1</td>
+      <td class="src">`seo.json`, `crawl.json`</td>
       <td class="eff">2–3 ч</td>
-      <td class="id"><a href="tasks.html#t-19">19</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-19">P1-19</a></td>
-      <td>Экономический календарь, конвертер, рейтинг брокеров</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">4–8 ч</td>
-      <td class="id"><a href="tasks.html#t-20">20</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td class="id"><a href="audit.html#p1-20">P1-20</a></td>
-      <td>Доступность (WCAG 2 A/AA)</td>
-      <td class="src">тулкит</td>
-      <td class="eff">1–2 ч</td>
-      <td class="id"><a href="tasks.html#t-21">21</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-1">P2-1</a></td>
-      <td>Нет HSTS и базовых security-заголовков</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-2">P2-2</a></td>
-      <td>robots.txt: именованные группы не наследуют запреты</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">~0,5 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-3">P2-3</a></td>
-      <td>Лишние 200 и служебные пути</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">1–2 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-4">P2-4</a></td>
-      <td>URL: длинные адреса</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">решение, без срочной работы</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-5">P2-5</a></td>
-      <td>Мобильный интерфейс</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">2–3 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-6">P2-6</a></td>
-      <td>Иерархия заголовков</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-7">P2-7</a></td>
-      <td>Изображения: мелочи</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">1–2 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-8">P2-8</a></td>
-      <td>Даты и метки в статьях</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-9">P2-9</a></td>
-      <td>Служебные и дублирующиеся slug</td>
-      <td class="src">тулкит</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-10">P2-10</a></td>
-      <td>Сторонние ошибки в консоли и Best Practices</td>
-      <td class="src">тулкит + claude-seo</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-11">P2-11</a></td>
-      <td>Производительность: мелочи</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-12">P2-12</a></td>
-      <td>Непрофильный контент</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">редакционное решение</td>
-      <td class="id"><a href="tasks.html#t-24">24</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-13">P2-13</a></td>
-      <td>IndexNow и готовность для AI-агентов</td>
-      <td class="src">claude-seo + Маша</td>
-      <td class="eff">1–2 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-14">P2-14</a></td>
-      <td>Числа в разных форматах на одной странице</td>
-      <td class="src">Маша + проверка 04.11</td>
-      <td class="eff">~1 ч</td>
-      <td class="id"><a href="tasks.html#t-25">25</a></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td class="id"><a href="audit.html#p2-15">P2-15</a></td>
-      <td>Lighthouse в тулките мерил гибридный профиль</td>
-      <td class="src">claude-seo</td>
-      <td class="eff">исправлено</td>
       <td class="id">—</td>
     </tr>
   </table></div>
@@ -423,25 +183,25 @@
     <tr>
       <td>Обход ссылок</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 500 из 6126 в sitemap</td>
+      <td>страниц: 200 из 14085 в sitemap</td>
       <td><code>npm run crawl</code></td>
     </tr>
     <tr>
       <td>SEO-снапшот</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 353, находок: 900</td>
+      <td>страниц: 166, находок: 62</td>
       <td><code>npm run seo</code></td>
     </tr>
     <tr>
       <td>Playwright</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>прошло 93, упало 14, нестабильных 0</td>
+      <td>прошло 100, упало 7, нестабильных 0</td>
       <td><code>npm run test:e2e</code></td>
     </tr>
     <tr>
       <td>Lighthouse</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 10</td>
+      <td>страниц: 6</td>
       <td><code>npm run lh</code></td>
     </tr>
   </table></div>
@@ -457,14 +217,10 @@
       <td><span class="badge p0">P0</span></td>
       <td>SEO</td>
       <td>
-        <strong>Страница в noindex — 26</strong>
-        <div class="why">Правило «noindex», затронуто страниц: 26. Где именно:
-https://theunum.io/es/news/read/korporatsiya-softbank-group-planiruet-razmeschenie-obligatsiy-na-summu-do-20-2
-https://theunum.io/kk/news/read/korporatsiya-softbank-group-planiruet-razmeschenie-obligatsiy-na-summu-do-20-2
-https://theunum.io/kk/news/read/piter-brandt-soobschil-o-voprosah-k-binance-posle-rezkogo-otkloneniya-tseny-2
-https://theunum.io/ar/blog
-https://theunum.io/en/blog
-…и ещё 21</div>
+        <strong>Страница в noindex — 2</strong>
+        <div class="why">Правило «noindex», затронуто страниц: 2. Где именно:
+https://theunum.io/en/login
+https://theunum.io/en/register</div>
         <div class="why"><em>Исключена из индекса — возможно, по ошибке. Убрать &lt;meta name=&quot;robots&quot; content=&quot;noindex&quot;&gt; из &lt;head&gt;, если это не осознанное скрытие.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;noindex&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -473,8 +229,8 @@ https://theunum.io/en/blog
       <td><span class="badge p0">P0</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битые страницы: 147 из 500 обойдённых</strong>
-        <div class="why">Все 147 заявлены в sitemap. Чаще всего: /{loc}/brokers/type (6), /{loc}/tools/events-calendar (5), /{loc}/tools/stocks-calendar (5), /{loc}/currency/zwl (3), /{loc}/currency/zmw (3), /{loc}/currency/yer (3)</div>
+        <strong>Битые страницы: 34 из 200 обойдённых</strong>
+        <div class="why">Все 34 заявлены в sitemap. Чаще всего: /{loc}/quote/MREDC.INDX (2), /{loc}/company/nvidia (2), /{loc}/company/tesla (2), /{loc}/company/microstrategy (2), /{loc}/company/mara-holdings (2), /{loc}/stock/f (1)</div>
         <div class="why"><em>Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.</em></div>
       </td>
       <td><code>npm run crawl → crawl.json, поле brokenInternal</code></td>
@@ -483,30 +239,30 @@ https://theunum.io/en/blog
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>H1 не единственный — 29</strong>
-        <div class="why">Правило «h1», затронуто страниц: 29. Где именно:
-https://theunum.io/ar/charts
-https://theunum.io/en/charts
-https://theunum.io/es/charts
-https://theunum.io/kk/charts
-https://theunum.io/ru/charts
-…и ещё 24</div>
-        <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
+        <strong>hreflang только на себя — 6</strong>
+        <div class="why">Правило «hreflang-self-only», затронуто страниц: 6. Где именно:
+https://theunum.io/en/news/topic/perpetual-futures
+https://theunum.io/en/news/topic/php
+https://theunum.io/ru/news/topic/inflation
+https://theunum.io/en/commodity/cocoa
+https://theunum.io/ru/news/topic/jensen-huang
+…и ещё 1</div>
+        <div class="why"><em>Связи с другими локалями нет — сигнал бесполезен. Добавить hreflang-ссылки на остальные языковые версии, не только на саму страницу.</em></div>
       </td>
-      <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-self-only&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Нет description — 37</strong>
-        <div class="why">Правило «no-description», затронуто страниц: 37. Где именно:
-https://theunum.io/en/news/topic/volatility
-https://theunum.io/en/news/topic/kompaniya
-https://theunum.io/ru/news/topic/krizis
-https://theunum.io/es/news/read/korporatsiya-softbank-group-planiruet-razmeschenie-obligatsiy-na-summu-do-20-2
-https://theunum.io/en/news/topic/po
-…и ещё 32</div>
+        <strong>Нет description — 8</strong>
+        <div class="why">Правило «no-description», затронуто страниц: 8. Где именно:
+https://theunum.io/en/knowledge
+https://theunum.io/ru/knowledge
+https://theunum.io/en/knowledge/dictionary
+https://theunum.io/ru/knowledge/dictionary
+https://theunum.io/en/news/topic/prices
+…и ещё 3</div>
         <div class="why"><em>Сниппет в выдаче собирается наугад. Заполнить meta description для перечисленных страниц (поле в CMS/SEO-плагине).</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;no-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -515,14 +271,14 @@ https://theunum.io/en/news/topic/po
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Нет hreflang — 37</strong>
-        <div class="why">Правило «no-hreflang», затронуто страниц: 37. Где именно:
-https://theunum.io/en/news/topic/volatility
-https://theunum.io/en/news/topic/kompaniya
-https://theunum.io/ru/news/topic/krizis
-https://theunum.io/es/news/read/korporatsiya-softbank-group-planiruet-razmeschenie-obligatsiy-na-summu-do-20-2
-https://theunum.io/en/news/topic/po
-…и ещё 32</div>
+        <strong>Нет hreflang — 8</strong>
+        <div class="why">Правило «no-hreflang», затронуто страниц: 8. Где именно:
+https://theunum.io/en/knowledge
+https://theunum.io/ru/knowledge
+https://theunum.io/en/knowledge/dictionary
+https://theunum.io/ru/knowledge/dictionary
+https://theunum.io/en/news/topic/prices
+…и ещё 3</div>
         <div class="why"><em>Языковые версии не связаны. Добавить &lt;link rel=&quot;alternate&quot; hreflang=&quot;...&quot;&gt; с перекрёстными ссылками на остальные локали.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;no-hreflang&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -531,24 +287,21 @@ https://theunum.io/en/news/topic/po
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Нет canonical — 2</strong>
-        <div class="why">Правило «no-canonical», затронуто страниц: 2. Где именно:
-https://theunum.io/ru/news/topic/bitcoin
-https://theunum.io/en/news/finance</div>
-        <div class="why"><em>Дубли не склеиваются. Добавить &lt;link rel=&quot;canonical&quot; href=&quot;...&quot;&gt; в шаблон.</em></div>
+        <strong>H1 не единственный — 2</strong>
+        <div class="why">Правило «h1», затронуто страниц: 2. Где именно:
+https://theunum.io/en/help/help-analytics-news
+https://theunum.io/ru/help/help-analytics-news</div>
+        <div class="why"><em>Структура документа сломана. Оставить один &lt;h1&gt; на странице: лишние понизить до &lt;h2&gt;/&lt;h3&gt;, отсутствующий — добавить.</em></div>
       </td>
-      <td><code>seo.json → findings, где rule=&quot;no-canonical&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+      <td><code>seo.json → findings, где rule=&quot;h1&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>hreflang без взаимности — 4</strong>
-        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 4. Где именно:
-https://theunum.io
-https://theunum.io/en/news/topic/mayning
-https://theunum.io/ru/news/topic/mayning
-https://theunum.io/en/news/topic/bitcoin</div>
+        <strong>hreflang без взаимности — 1</strong>
+        <div class="why">Правило «hreflang-not-reciprocal», затронуто страниц: 1. Где именно:
+https://theunum.io</div>
         <div class="why"><em>Односторонние ссылки поисковик игнорирует целиком. Добавить обратную hreflang-ссылку на странице-цели.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;hreflang-not-reciprocal&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -557,14 +310,14 @@ https://theunum.io/en/news/topic/bitcoin</div>
       <td><span class="badge p1">P1</span></td>
       <td>SEO</td>
       <td>
-        <strong>Дубли title — 52</strong>
-        <div class="why">Правило «duplicate-title», затронуто страниц: 52. Где именно:
-https://theunum.io/ar/tools/converter
-https://theunum.io/en/coin/bnb
+        <strong>Дубли title — 14</strong>
+        <div class="why">Правило «duplicate-title», затронуто страниц: 14. Где именно:
 https://theunum.io/
-https://theunum.io/en/news/topic/mayning
-https://theunum.io/ar/news
-…и ещё 47</div>
+https://theunum.io/en/ratings/exchanges/bingx
+https://theunum.io/en/ratings/brokers/axi
+https://theunum.io/ru/analysis/news/tehnologii
+https://theunum.io/en/pairs/usdc-cny
+…и ещё 9</div>
         <div class="why"><em>Страницы конкурируют друг с другом в выдаче. Прописать уникальный &lt;title&gt; для каждой из перечисленных страниц.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;duplicate-title&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -573,41 +326,11 @@ https://theunum.io/ar/news
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: /en/coin/bnb без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /en/coin/bnb</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+        <strong>a11y: /en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves</div>
+        <div class="why"><em>Проверка не прошла в проектах: mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: /en/coin/bnb без нарушений уровня A и AA&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>a11y: /ar/charts без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /ar/charts</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;a11y: /ar/charts без нарушений уровня A и AA&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>смоук: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;смоук: /ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya открывается без ошибок&quot;</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p1">P1</span></td>
-      <td>Тесты</td>
-      <td>
-        <strong>смоук: /ar/charts открывается без ошибок</strong>
-        <div class="why">Error: ошибки консоли на /ar/charts</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
-      </td>
-      <td><code>npx playwright test -g &quot;смоук: /ar/charts открывается без ошибок&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: /en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -623,21 +346,21 @@ https://theunum.io/ar/news
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>a11y: котировки без нарушений уровня A и AA</strong>
-        <div class="why">Error: критичные нарушения на /en/quotes/crypto</div>
-        <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
+        <strong>a11y: календарь без нарушений уровня A и AA</strong>
+        <div class="why">Error: критичные нарушения на /en/tools/economic-calendar</div>
+        <div class="why"><em>Проверка не прошла в проектах: chromium.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;a11y: котировки без нарушений уровня A и AA&quot;</code></td>
+      <td><code>npx playwright test -g &quot;a11y: календарь без нарушений уровня A и AA&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
       <td>Тесты</td>
       <td>
-        <strong>на английской локали нет русских подписей и русского формата чисел</strong>
-        <div class="why">Error: на /en не должно быть кириллических слов</div>
+        <strong>котировки: /en/quotes/crypto показывает данные</strong>
+        <div class="why">Error: ошибки консоли на /en/quotes/crypto</div>
         <div class="why"><em>Проверка не прошла в проектах: chromium, mobile.</em></div>
       </td>
-      <td><code>npx playwright test -g &quot;на английской локали нет русских подписей и русского формата чисел&quot;</code></td>
+      <td><code>npx playwright test -g &quot;котировки: /en/quotes/crypto показывает данные&quot;</code></td>
     </tr>
     <tr>
       <td><span class="badge p1">P1</span></td>
@@ -653,46 +376,30 @@ https://theunum.io/ar/news
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>x-default не на ту локаль — 316</strong>
-        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 316. Где именно:
-https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/en/coin/bnb
-https://theunum.io/
-https://theunum.io/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov
-…и ещё 311</div>
-        <div class="why"><em>Пользователь без совпадения языка попадёт не туда. Указать x-default на страницу локали по умолчанию.</em></div>
+        <strong>Длинный title — 6</strong>
+        <div class="why">Правило «title-long», затронуто страниц: 6. Где именно:
+https://theunum.io/ru/news
+https://theunum.io/en/ratings/exchanges
+https://theunum.io/ru/news/read/tolko-8percent-evropeyskih-bankov-imeyut-deystvuyuschiy-plan-postkvantovoy
+https://theunum.io/en/analysis/news
+https://theunum.io/ru/news/read/vosstanovlenie-shiba-inu-sderzhivayut-slabye-obemy-torgov-i-birzhevye-rezervy
+…и ещё 1</div>
+        <div class="why"><em>Обрежется в выдаче. Сократить &lt;title&gt; примерно до 60 символов.</em></div>
       </td>
-      <td><code>seo.json → findings, где rule=&quot;hreflang-xdefault&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+      <td><code>seo.json → findings, где rule=&quot;title-long&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Картинки без alt — 353</strong>
-        <div class="why">Правило «img-no-alt», затронуто страниц: 353. Где именно:
-https://theunum.io/ar/tools/converter
-https://theunum.io/ar/news/read/komissiya-sec-zaprosila-pravo-ustanavlivat-pravila-kastodialnogo-hraneniya
-https://theunum.io/en/coin/bnb
+        <strong>canonical на другой URL — 6</strong>
+        <div class="why">Правило «canonical-mismatch», затронуто страниц: 6. Где именно:
 https://theunum.io/
-https://theunum.io/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov
-…и ещё 348</div>
-        <div class="why"><em>Недоступно скринридеру, теряется поиск по картинкам. Добавить атрибут alt к &lt;img&gt; — в шаблоне, если картинки генерируются им, иначе вручную по страницам.</em></div>
-      </td>
-      <td><code>seo.json → findings, где rule=&quot;img-no-alt&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
-    </tr>
-    <tr>
-      <td><span class="badge p2">P2</span></td>
-      <td>SEO</td>
-      <td>
-        <strong>canonical на другой URL — 15</strong>
-        <div class="why">Правило «canonical-mismatch», затронуто страниц: 15. Где именно:
-https://theunum.io/
-https://theunum.io/en/news/topic/mayning
-https://theunum.io/en/news/topic/krizis
-https://theunum.io/ru/news/topic/mayning
-https://theunum.io/en/news/topic/kompaniya
-…и ещё 10</div>
+https://theunum.io/ru/coin/btc
+https://theunum.io/en/coin/eth
+https://theunum.io/ru/coin/eth
+https://theunum.io/en/coin/usdt
+…и ещё 1</div>
         <div class="why"><em>Проверить, намеренно ли. Открыть каждый URL и его canonical — подтвердить, что это осознанное объединение/редирект контента, а не случайность.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;canonical-mismatch&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -701,26 +408,27 @@ https://theunum.io/en/news/topic/kompaniya
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Нет og:image — 2</strong>
-        <div class="why">Правило «no-og-image», затронуто страниц: 2. Где именно:
-https://theunum.io/ru/news/topic/bitcoin
-https://theunum.io/en/news/finance</div>
-        <div class="why"><em>Ссылка в соцсетях без картинки. Добавить &lt;meta property=&quot;og:image&quot; content=&quot;...&quot;&gt;.</em></div>
+        <strong>x-default не на ту локаль — 3</strong>
+        <div class="why">Правило «hreflang-xdefault», затронуто страниц: 3. Где именно:
+https://theunum.io/ru/news/topic/inflation
+https://theunum.io/ru/news/topic/jensen-huang
+https://theunum.io/ru/news/topic/elon-musk</div>
+        <div class="why"><em>Пользователь без совпадения языка попадёт не туда. Указать x-default на страницу локали по умолчанию.</em></div>
       </td>
-      <td><code>seo.json → findings, где rule=&quot;no-og-image&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
+      <td><code>seo.json → findings, где rule=&quot;hreflang-xdefault&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
     </tr>
     <tr>
       <td><span class="badge p2">P2</span></td>
       <td>SEO</td>
       <td>
-        <strong>Дубли description — 27</strong>
-        <div class="why">Правило «duplicate-description», затронуто страниц: 27. Где именно:
-https://theunum.io/ar/tools/converter
+        <strong>Дубли description — 6</strong>
+        <div class="why">Правило «duplicate-description», затронуто страниц: 6. Где именно:
 https://theunum.io/
-https://theunum.io/en/news/topic/mayning
-https://theunum.io/ar/news
-https://theunum.io/ar/charts
-…и ещё 22</div>
+https://theunum.io/en/ratings/exchanges/bingx
+https://theunum.io/ru/analysis/news/tehnologii
+https://theunum.io/en/pairs/usdc-cny
+https://theunum.io/en/ratings/exchanges/meteora-dlmm
+…и ещё 1</div>
         <div class="why"><em>Сниппеты одинаковые. Прописать уникальный description для каждой из перечисленных страниц.</em></div>
       </td>
       <td><code>seo.json → findings, где rule=&quot;duplicate-description&quot; (полный список с деталями — audit.xlsx, лист «Находки»)</code></td>
@@ -729,8 +437,8 @@ https://theunum.io/ar/charts
       <td><span class="badge p2">P2</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битая внешняя ссылка: https://solana.com/</strong>
-        <div class="why">Код ответа: 429</div>
+        <strong>Битая внешняя ссылка: https://www.opec.org/monthly-oil-market-report.html</strong>
+        <div class="why">Код ответа: 403</div>
         <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
@@ -739,8 +447,8 @@ https://theunum.io/ar/charts
       <td><span class="badge p2">P2</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битая внешняя ссылка: https://solana.com/solana-whitepaper.pdf</strong>
-        <div class="why">Код ответа: 429</div>
+        <strong>Битая внешняя ссылка: https://www.iea.org/reports/oil-market-report</strong>
+        <div class="why">Код ответа: 404</div>
         <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
@@ -749,8 +457,48 @@ https://theunum.io/ar/charts
       <td><span class="badge p2">P2</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битая внешняя ссылка: https://www.instagram.com/the_unum.io</strong>
-        <div class="why">Код ответа: 429</div>
+        <strong>Битая внешняя ссылка: https://www.eia.gov/petroleum/supply/weekly</strong>
+        <div class="why">Код ответа: 503</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.lme.com/en/Metals/Non-ferrous/LME-Nickel</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.lme.com/en/Metals/Non-ferrous/LME-Nickel/Contract-specifications</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://gov.curve.finance/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.eia.gov/outlooks/steo</strong>
+        <div class="why">Код ответа: 503</div>
         <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
@@ -762,17 +510,13 @@ https://theunum.io/ar/charts
   <h2>Lighthouse</h2>
   <div class="scroll"><table>
     <tr><th>Страница</th><th>Perf</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP</th><th>CLS</th><th>TBT</th></tr>
-    <tr><td><code>/en/coin/bnb</code></td><td><span class="lhbar badge p0">29</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>8.0 s</td><td>0.038</td><td>740 ms</td></tr><tr><td><code>/en/news/read/ikea-predstavila-sovmestnuyu-kollektsiyu-mebeli-s-brendom-xbox-iz-12-predmetov</code></td><td><span class="lhbar badge p0">30</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">74</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>8.7 s</td><td>0.002</td><td>630 ms</td></tr><tr><td><code>/en/tools/converter</code></td><td><span class="lhbar badge p0">31</span></td><td><span class="lhbar badge ok">99</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>7.1 s</td><td>0.023</td><td>630 ms</td></tr><tr><td><code>/en/charts</code></td><td><span class="lhbar badge p0">28</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>19.1 s</td><td>0.019</td><td>770 ms</td></tr><tr><td><code>/en/ratings/brokers/etoro</code></td><td><span class="lhbar badge p0">32</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>6.6 s</td><td>0.001</td><td>620 ms</td></tr><tr><td><code>/en/quotes</code></td><td><span class="lhbar badge p0">30</span></td><td><span class="lhbar badge ok">97</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>18.9 s</td><td>0.002</td><td>650 ms</td></tr><tr><td><code>/en/currency/usd-eur</code></td><td><span class="lhbar badge p0">31</span></td><td><span class="lhbar badge ok">96</span></td><td><span class="lhbar badge p1">74</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>8.0 s</td><td>0.02</td><td>640 ms</td></tr><tr><td><code>/en/analysis</code></td><td><span class="lhbar badge p0">32</span></td><td><span class="lhbar badge ok">98</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>10.6 s</td><td>0.009</td><td>560 ms</td></tr><tr><td><code>/en</code></td><td><span class="lhbar badge p0">34</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>11.1 s</td><td>0.001</td><td>480 ms</td></tr><tr><td><code>/en/pairs/btc-usd</code></td><td><span class="lhbar badge p0">30</span></td><td><span class="lhbar badge ok">99</span></td><td><span class="lhbar badge p1">78</span></td><td><span class="lhbar badge ok">100</span></td>
-        <td>7.4 s</td><td>0.021</td><td>680 ms</td></tr>
+    <tr><td><code>/en/news/read/nyt-openai-anthropic-discovered-weakness-elliptic-cryptography</code></td><td><span class="lhbar badge p0">42</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">92</span></td>
+        <td>11.8 s</td><td>0</td><td>690 ms</td></tr><tr><td><code>/en/ratings/brokers/axi</code></td><td><span class="lhbar badge p1">50</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>9.0 s</td><td>0</td><td>770 ms</td></tr><tr><td><code>/en/analysis/read/what-risks-does-solana-face-due-concentration-sol-forward-industries-reserves</code></td><td><span class="lhbar badge p0">41</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>5.1 s</td><td>0.226</td><td>1,000 ms</td></tr><tr><td><code>/en/commodity/brent-crude</code></td><td><span class="lhbar badge p0">38</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>11.5 s</td><td>0</td><td>980 ms</td></tr><tr><td><code>/en/currency/rub-usd</code></td><td><span class="lhbar badge p0">47</span></td><td><span class="lhbar badge ok">99</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>10.1 s</td><td>0</td><td>580 ms</td></tr><tr><td><code>/en/pairs/usdc-cny</code></td><td><span class="lhbar badge p0">45</span></td><td><span class="lhbar badge ok">99</span></td><td><span class="lhbar badge ok">100</span></td><td><span class="lhbar badge ok">100</span></td>
+        <td>10.3 s</td><td>0</td><td>620 ms</td></tr>
   </table></div>
 
   
@@ -801,6 +545,8 @@ https://theunum.io/ar/charts
     
     <a href="audit.html"><div class="t">Отчёт с приоритетами</div><div class="d">AUDIT.md — находки P0/P1/P2, как воспроизвести, оценки</div>
       <div class="path"><code>audit.html</code></div></a>
+    <a href="comparison.html"><div class="t">Сравнение с предыдущим аудитом</div><div class="d">динамика метрик, что исправлено и что появилось нового</div>
+      <div class="path"><code>comparison.html</code></div></a>
     <a href="tasks.html"><div class="t">Задачи для разработчика</div><div class="d">TASKS.md — пошаговый план исправлений с критериями готовности</div>
       <div class="path"><code>tasks.html</code></div></a>
     <a href="claude-seo/report.html"><div class="t">SEO-аудит плагином claude-seo</div><div class="d">Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой</div>
@@ -827,9 +573,9 @@ https://theunum.io/ar/charts
 
   
   <details>
-    <summary>Отчёты Lighthouse по страницам (10)</summary>
+    <summary>Отчёты Lighthouse по страницам (16)</summary>
     <ul class="plain">
-      <li><a href="lighthouse/en.html">en</a></li><li><a href="lighthouse/en_analysis.html">en_analysis</a></li><li><a href="lighthouse/en_charts.html">en_charts</a></li><li><a href="lighthouse/en_coin_bnb.html">en_coin_bnb</a></li><li><a href="lighthouse/en_currency_usd_eur.html">en_currency_usd_eur</a></li><li><a href="lighthouse/en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov.html">en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov</a></li><li><a href="lighthouse/en_pairs_btc_usd.html">en_pairs_btc_usd</a></li><li><a href="lighthouse/en_quotes.html">en_quotes</a></li><li><a href="lighthouse/en_ratings_brokers_etoro.html">en_ratings_brokers_etoro</a></li><li><a href="lighthouse/en_tools_converter.html">en_tools_converter</a></li>
+      <li><a href="lighthouse/en.html">en</a></li><li><a href="lighthouse/en_analysis.html">en_analysis</a></li><li><a href="lighthouse/en_analysis_read_what_risks_does_solana_face_due_concentration_sol_forward_industries_reserves.html">en_analysis_read_what_risks_does_solana_face_due_concentration_sol_forward_industries_reserves</a></li><li><a href="lighthouse/en_charts.html">en_charts</a></li><li><a href="lighthouse/en_coin_bnb.html">en_coin_bnb</a></li><li><a href="lighthouse/en_commodity_brent_crude.html">en_commodity_brent_crude</a></li><li><a href="lighthouse/en_currency_rub_usd.html">en_currency_rub_usd</a></li><li><a href="lighthouse/en_currency_usd_eur.html">en_currency_usd_eur</a></li><li><a href="lighthouse/en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov.html">en_news_read_ikea_predstavila_sovmestnuyu_kollektsiyu_mebeli_s_brendom_xbox_iz_12_predmetov</a></li><li><a href="lighthouse/en_news_read_nyt_openai_anthropic_discovered_weakness_elliptic_cryptography.html">en_news_read_nyt_openai_anthropic_discovered_weakness_elliptic_cryptography</a></li><li><a href="lighthouse/en_pairs_btc_usd.html">en_pairs_btc_usd</a></li><li><a href="lighthouse/en_pairs_usdc_cny.html">en_pairs_usdc_cny</a></li><li><a href="lighthouse/en_quotes.html">en_quotes</a></li><li><a href="lighthouse/en_ratings_brokers_axi.html">en_ratings_brokers_axi</a></li><li><a href="lighthouse/en_ratings_brokers_etoro.html">en_ratings_brokers_etoro</a></li><li><a href="lighthouse/en_tools_converter.html">en_tools_converter</a></li>
     </ul>
   </details>
 
@@ -838,7 +584,7 @@ https://theunum.io/ar/charts
     <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
     <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
     <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
-    <li>Обойдено 500 страниц из 6126 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Обойдено 200 страниц из 14085 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 

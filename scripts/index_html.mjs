@@ -449,6 +449,7 @@ const html = `<title>UNUM — отчёт аудита</title>
     ${[
       ['audit.html', 'Отчёт с приоритетами', 'AUDIT.md — находки P0/P1/P2, как воспроизвести, оценки', has('audit.html')],
       ['AUDIT.md', 'Отчёт с приоритетами', 'находки P0/P1/P2, как воспроизвести, оценки', has('AUDIT.md') && !has('audit.html')],
+      ['comparison.html', 'Сравнение с предыдущим аудитом', 'динамика метрик, что исправлено и что появилось нового', has('comparison.html')],
       ['tasks.html', 'Задачи для разработчика', 'TASKS.md — пошаговый план исправлений с критериями готовности', has('tasks.html')],
       ['TASKS.md', 'Задачи для разработчика', 'пошаговый план исправлений с критериями готовности', has('TASKS.md') && !has('tasks.html')],
       ['claude-seo/report.html', 'SEO-аудит плагином claude-seo', 'Health Score, E-E-A-T, schema, hreflang, GEO — отдельный аудит с перепроверкой', has('claude-seo/report.html')],
