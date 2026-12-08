@@ -74,7 +74,7 @@
 <div class="wrap">
   <p class="sub" style="margin-bottom:6px"><a href="../index.html">← все сайты</a></p>
   <h1>Аудит theunum.io</h1>
-  <p class="sub">Сводный: технический тулкит + SEO-плагин claude-seo + материалы команды, дубли убраны · Прогон 2026-12-08 12:31 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
+  <p class="sub">Сводный: технический тулкит + SEO-плагин claude-seo + материалы команды, дубли убраны · Прогон 2026-12-08 14:40 UTC · <a href="https://theunum.io">https://theunum.io</a></p>
 
   <nav class="quick">
     <a class="main" href="audit.html">Полный отчёт</a>
@@ -105,15 +105,15 @@
       <td><span class="badge p0">P0</span></td>
       <td class="id"><a href="audit.html#p0-1">P0-1</a></td>
       <td>Таймауты (&gt;15 с) на /stock/*, /quote/* и /company/*</td>
-      <td class="src">`crawl.json` + проверка `curl`</td>
+      <td class="src">`crawl.json` (15 000 страниц) + проверка `curl`</td>
       <td class="eff">4–8 ч</td>
       <td class="id">—</td>
     </tr>
     <tr>
       <td><span class="badge p0">P0</span></td>
       <td class="id"><a href="audit.html#p0-2">P0-2</a></td>
-      <td>Статьи со старыми slug отдают 404 без 301-редиректа</td>
-      <td class="src">проверка `curl` (продолжение ноябрьского P0-3)</td>
+      <td>25 реальных 404 (5 в sitemap) и старые slug новостей без 301-редиректа</td>
+      <td class="src">`crawl.json` (15 000 страниц) + проверка `curl` (продолжение ноябрьского P0-3)</td>
       <td class="eff">2–4 ч</td>
       <td class="id">—</td>
     </tr>
@@ -183,7 +183,7 @@
     <tr>
       <td>Обход ссылок</td>
       <td><span class="badge ok">прогнан</span></td>
-      <td>страниц: 200 из 14085 в sitemap</td>
+      <td>страниц: 15000 из 14103 в sitemap</td>
       <td><code>npm run crawl</code></td>
     </tr>
     <tr>
@@ -206,8 +206,8 @@
     </tr>
   </table></div>
 
-  <details class="raw"><summary>Автоматические находки тулкита — 24 строк (сырые, до ручной проверки; итоговый список — «Проблемы» выше)</summary>
-  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 24 строки.
+  <details class="raw"><summary>Автоматические находки тулкита — 149 строк (сырые, до ручной проверки; итоговый список — «Проблемы» выше)</summary>
+  <p class="sub" style="margin-bottom:14px">Здесь сгруппировано по типу — 149 строк.
   В <code>audit.xlsx</code> то же самое разложено постранично: по одной записи на каждую
   затронутую страницу, поэтому там счёт идёт на сотни.</p>
   <div class="scroll"><table>
@@ -229,8 +229,8 @@ https://theunum.io/en/register</div>
       <td><span class="badge p0">P0</span></td>
       <td>Ссылки</td>
       <td>
-        <strong>Битые страницы: 34 из 200 обойдённых</strong>
-        <div class="why">Все 34 заявлены в sitemap. Чаще всего: /{loc}/quote/MREDC.INDX (2), /{loc}/company/nvidia (2), /{loc}/company/tesla (2), /{loc}/company/microstrategy (2), /{loc}/company/mara-holdings (2), /{loc}/stock/f (1)</div>
+        <strong>Битые страницы: 380 из 15000 обойдённых</strong>
+        <div class="why">Все 329 заявлены в sitemap. Чаще всего: /{loc}/help/article (10), /{loc}/news/topic (4), /{loc}/stock/f (2), /{loc}/stock/gazp (2), /{loc}/quote/TRAN.INDX (2), /{loc}/quote/RUT.INDX (2)</div>
         <div class="why"><em>Поисковик берёт URL из sitemap и получает 404 — страницы вылетают из индекса, пользователь по внутренней ссылке попадает в тупик.</em></div>
       </td>
       <td><code>npm run crawl → crawl.json, поле brokenInternal</code></td>
@@ -503,6 +503,1256 @@ https://theunum.io/en/ratings/exchanges/meteora-dlmm
       </td>
       <td><code>crawl.json, поле brokenExternal</code></td>
     </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.pump.fun/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/PressReleases/9332-26</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://help.coinbase.com/en/prime/derivatives/weekend-trading-and-weekend-buying-power</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/PressReleases/9146-25</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/PressReleases/9180-26</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/IndustryOversight/IndustryFilings/ClearingOrganizationRules/67732</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/PressReleases/9265-26</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/PressReleases/9239-26</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://zaif.jp/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://investor.tsmc.com/static/annualReports/2025/english/index.html</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://unctad.org/publication/review-maritime-transport-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.consilium.europa.eu/en/press/press-releases/2026/11/25/russia-s-war-of-aggression-against-ukraine-eu-restricts-trade-with-15-entities-linked-to-russia-s-military-and-industrial-complex</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.enisa.europa.eu/topics/cyber-threats/threat-landscape</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://apnews.com/article/8957deb2d799308d1aeada9f4f2dd158</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/south-korea-expand-stock-stabilisation-fund-after-market-slump-2026-11-30</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/china/foreign-investors-pull-out-50-billion-asian-equities-october-ai-cash-burn-woes-2026-11-11</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/business/finance/global-markets-flows-graphic-2026-11-13</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/china/global-markets-flows-graphic-2026-11-20</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/btc-market-pulse-week-48-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/the-week-onchain-week-47-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://support.deribit.com/hc/en-us/articles/31424939096093-Inverse-Options</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.axios.com/2026/11/25/anthropic-dario-amodei-ai-free-will-contro-axios</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.fastcompany.com/91372483/replit-ceo-what-really-happened-when-ai-agent-wiped-jason-lemkins-database-exclusive</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.loc.gov/item/global-legal-monitor/2023-07-18/china-generative-ai-measures-finalized</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.consilium.europa.eu/en/documents/treaties-agreements/agreement?docLanguage=en&amp;id=2024018</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bittime.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=2511</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/the-week-onchain-week-47-2024</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=1911</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://bitdelta.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://cepr.org/publications/dp22145</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.sciencedirect.com/science/article/pii/S1544612326015953</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coinglass.com/liquidation</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://support.deribit.com/hc/en-us/articles/25944688876957-Contract-Introduction-Policy</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://news.samsung.com/global/samsung-ships-industry-first-commercial-hbm4-with-ultimate-performance-for-ai-computing</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://pr.tsmc.com/english/news/3352</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/india/gold-slides-over-one-year-low-firm-dollar-us-rate-outlook-2026-11-18</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://home.treasury.gov/resource-center/data-chart-center/interest-rates</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://advisors.ubs.com/mediahandler/media/845240/UBS%20House%20View%20for%20November%202026.pdf</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.axi.com/int/trade/cfds/commodities/precious-metals/gold</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://beincrypto.com/bitcoin-dominance-falls-usdt-dominance-altcoins</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://cryptoquant.com/insights/quicktake/6af41bd7cd57dd300eaa4ae5-Miner-to-Exchange-Flows-Spike-16x-as-Antpool-Moves-2000-BTC</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://solana.com/nl/news/solana-1-0-dropping-beta-and-what-comes-next</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://solana.com/uk/news/02-06-24-solana-mainnet-beta-outage-report</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://axiom.trade/@defillama</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://pitchbook.com/news/reports/q3-2026-ai-report-fundraising-surpasses-500-billion-in-2026-a-new-record</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://pitchbook.com/news/reports/q3-2026-pitchbook-nvca-venture-monitor</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/the-week-onchain-week-45-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://bitkan.com/futures</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/asia-pacific/dollar-gains-traction-fed-speakers-warn-risks-inflation-2026-11-11</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.ark-invest.com/articles/valuation-models/arks-bitcoin-price-target-2030</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://app.dexalot.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.axi.com/int/blog/company-news/axi-launches-mcp-integration-mt5-claude</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/business/cryptocurrencies-slide-two-month-lows-after-us-midterms-2026-11-08</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coindesk.com/markets/2026/11/09/bitcoin-drops-then-pops-as-nvidia-cheating-scandal-and-failed-iran-talks-trigger-volatility</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/business/nasdaq-futures-rise-after-steep-ai-selloff-chip-stocks-stabilize-2026-11-06</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://ca.investing.com/crypto/bitcoin/btc-usd-historical-data?cid=1129220&amp;utm_source=chatgpt.com</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://kalshi.com/</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.esma.europa.eu/press-news/esma-news/esma-calls-changes-make-mica-clearer-safer-and-ready-emerging-services</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.esma.europa.eu/press-news/esma-news/esma-identifies-opportunities-strengthen-mica-authorisations</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.consilium.europa.eu/en/press/press-releases/2026/10/09/savings-and-investments-union-council-agrees-key-elements-of-crucial-measures-to-deepen-eu-capital-markets</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/business/sp-500-futures-steady-after-midterm-rally-nasdaq-lags-chip-weakness-2026-11-05</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/technology/bitcoin-cryptocurrency-prices-fall-after-binance-reports-security-issue-2026-10-30</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.theblock.co/news/markets/2026-02-12-binance-finalizes-1-billion-safu-reserve-conversion-into-bitcoin-389567</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://pcaobus.org/news-events/news-releases/news-release-detail/investor-advisory-exercise-caution-with-third-party-verification-proof-of-reserve-reports</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://cryptorank.io/charts/altcoin-index</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?utm_source=site&amp;utm_medium=unum&amp;utm_campaign=0810</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.elibrary.imf.org/display/book/9798229035910/CH001.xml</strong>
+        <div class="why">Код ответа: 405</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://investor.tsmc.com/english/quarterly-results/2026/q3</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://aquiferdex.io/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.elibrary.imf.org/view/journals/068/2026/007/article-A001-en.xml</strong>
+        <div class="why">Код ответа: 405</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?utm_source=site&amp;utm_medium=unum&amp;utm_campaign=2909</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?utm_source=site&amp;utm_medium=unum&amp;utm_campaign=2906</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bls.gov/news.release/archives/cpi_10142026.html</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bls.gov/news.release/archives/ppi_10152026.html</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/the-week-onchain-week-37-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://research.glassnode.com/the-week-onchain-week-42-2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/asia-pacific/jakarta-stocks-plunge-11-msci-set-drop-indonesia-indexes-2026-10-16</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/asia-pacific/msci-weighs-downgrading-indonesia-standalone-market-status-2026-10-15</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.eia.gov/outlooks/steo/marketreview/crude.php</strong>
+        <div class="why">Код ответа: 503</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coingecko.com/en/categories/artificial-intelligence</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://remittanceprices.worldbank.org/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://blofin.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://solana.com/nl/upgrades/alpenglow</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=2110</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://investor.tsmc.com/schinese/monthly-revenue/2026</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://investor.tsmc.com/schinese/monthly-revenue/2026?utm_source=chatgpt.com</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bitkub.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.theblock.co/news/regulation/2026-10-21-occ-final-rule-implementing-trump-signed-genius-act-421470</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-50-prohibition-granting-interest</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coinw.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://hata.io/home</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=3010</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://whitebit.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/technology/global-markets-technicals-graphic-2026-11-04</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.cftc.gov/PressRoom/SpeechesTestimony/seligstatement110326</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/world/china/global-markets-global-markets-2026-10-22</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://bit2me.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=0511</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/news/news-item-38?amp%3Butm_medium=unum&amp;%3Butm_campaign=2110</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://coinone.co.kr/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.reuters.com/business/finance/binance-sees-outflows-stabilising-exchange-returns-online-after-63-billion-heist-2026-11-02</strong>
+        <div class="why">Код ответа: 401</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.fbi.gov/investigate/cyber/alerts/2026/north-korea-responsible-for-6-billion-binance-attack</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://max.maicoin.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bithumb.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.eia.gov/outlooks/steo/report/global_oil.php</strong>
+        <div class="why">Код ответа: 503</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://doi.org/10.1108/SEF-08-2025-0618</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?amp%3Butm_medium=unum&amp;%3Butm_campaign=1510</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://bitvavo.com/en</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coinbase.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://beincrypto.com/altcoin-season-analysis-bitcoin-dominance</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://beincrypto.com/altcoin-season-analysis-bitcoin-dominance/?utm_source=chatgpt.com</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bea.gov/index.php/news/2026/gdp-advance-estimate-3rd-quarter-2026</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.bydfi.com/en</strong>
+        <div class="why">Код ответа: 400</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.independentreserve.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.koinpark.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://bezkassira.by/c-level-days-local-insajdy-i-prognozy-2027-minsk-227295</strong>
+        <div class="why">Код ответа: 404</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.moex.com/n105654?nt=106</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coindesk.com/business/2026/11/19/north-korean-hackers-used-sky-s-stablecoin-system-putting-billions-at-freeze-risk</strong>
+        <div class="why">Код ответа: 429</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://audi-minsk.by/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://blockchainworld.by/</strong>
+        <div class="why">Код ответа: нет соединения</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://www.coinbase.com/blog/coinbase-launches-national-trust-company-with-federally-regulated-institutional-grade-custody-offering</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://stake.com/</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
+    <tr>
+      <td><span class="badge p2">P2</span></td>
+      <td>Ссылки</td>
+      <td>
+        <strong>Битая внешняя ссылка: https://tradex.by/?utm_source=site&amp;utm_medium=unum&amp;utm_campaign=2309</strong>
+        <div class="why">Код ответа: 403</div>
+        <div class="why"><em>Ссылка ведёт на внешний сайт, который сейчас не отвечает так, как обходчик. Если это шаблонный плейсхолдер — он уехал в продакшен; если код 0/«нет соединения» — стоит перепроверить вручную, прежде чем считать находкой (см. AUDIT.md).</em></div>
+      </td>
+      <td><code>crawl.json, поле brokenExternal</code></td>
+    </tr>
   </table></div>
   </details>
 
@@ -584,7 +1834,7 @@ https://theunum.io/en/ratings/exchanges/meteora-dlmm
     <li>Бэкенд не проверялся напрямую — только через наблюдаемое поведение.</li>
     <li>axe ловит примерно треть проблем доступности: зелёный прогон не значит «доступно», красный значит «точно нет».</li>
     <li>Lighthouse даёт лабораторные метрики, не полевые. Для полевых нужен CrUX или RUM.</li>
-    <li>Обойдено 200 страниц из 14085 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
+    <li>Обойдено 15000 страниц из 14103 в sitemap: выборка равномерна по локалям и секциям, но это выборка.</li>
     <li>Доступность сайта из разных стран не измерялась — пиннинг адреса эту разницу обходит, а не проверяет.</li>
   </ul>
 

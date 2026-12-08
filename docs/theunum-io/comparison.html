@@ -82,8 +82,8 @@
     </div>
     <div class="card">
       <div class="lbl">Битые в обходе</div>
-      <div class="val">29,4% → 17,0%</div>
-      <div class="delta">34 из 200 (таймауты stock/quote/company)</div>
+      <div class="val">29,4% → 2,5%</div>
+      <div class="delta">380 из 15 000 (355 таймаутов + 25 404)</div>
     </div>
   </div>
 
@@ -108,13 +108,13 @@
         <tr>
           <td><strong>Sitemap и robots.txt</strong></td>
           <td>Статика августа: 21 файл, 6 126 URL, 5 локалей; генератор отдавал 500; <code>news-sitemap.xml</code> не объявлен</td>
-          <td>Динамика Express: 35 файлов, 14 085 URL (<code>en</code>/<code>ru</code> + <code>news-sitemap</code> 169); оба sitemap объявлены в <code>robots.txt</code></td>
+          <td>Динамика Express: 35 файлов, 14 103 URL (<code>en</code>/<code>ru</code> + <code>news-sitemap</code> 181); оба sitemap объявлены в <code>robots.txt</code></td>
           <td><span class="badge b-ok">Исправлено</span></td>
         </tr>
         <tr>
           <td><strong>Битые URL в обходе</strong></td>
           <td>147 из 500 (29,4 %): массовые 404 и мягкие 404</td>
-          <td>34 из 200 (17,0 %): все 34 — таймауты &gt;15 с на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code></td>
+          <td>380 из 15 000 (2,5 %): 355 таймаутов &gt;15 с на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code> + 25 <code>404</code> (5 в sitemap)</td>
           <td><span class="badge b-p0">Новый блокер (P0)</span></td>
         </tr>
         <tr>
@@ -234,14 +234,14 @@
 
   <h2>3. Что осталось и что появилось нового (приоритеты на 08.12)</h2>
   <ul class="plain">
-    <li><span class="badge b-p0">P0-1</span> <strong>Таймауты (&gt;15 с) на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code>:</strong> 34 из 34 ошибок обхода (в sitemap таких страниц 334).</li>
-    <li><span class="badge b-p0">P0-2</span> <strong>Старые slug новостей без 301:</strong> отдают 404 вместо редиректа на новые адреса.</li>
+    <li><span class="badge b-p0">P0-1</span> <strong>Таймауты (&gt;15 с) на <code>/stock/*</code>, <code>/quote/*</code>, <code>/company/*</code>:</strong> 355 таймаутов при полном обходе (в т. ч. 324 из 334 в sitemap — 97 %).</li>
+    <li><span class="badge b-p0">P0-2</span> <strong>25 реальных 404 (5 в sitemap) и старые slug новостей без 301:</strong> отдают 404 вместо редиректа/актуальных страниц.</li>
     <li><span class="badge b-p1">P1-1</span> <strong>Мобильный LCP (5,1–11,8 с) и CLS 0,226</strong> на статье аналитики; <code>no-store</code> на <code>/flags/flags.css</code>.</li>
     <li><span class="badge b-p1">P1-2</span> <strong>404-ресурс в консоли на <code>/en/quotes/crypto</code></strong> (регрессия в Playwright <code>quotes.spec.ts</code>).</li>
     <li><span class="badge b-p1">P1-3</span> <strong>Доступность (WCAG 2 A/AA):</strong> <code>color-contrast (8)</code> на календаре, <code>aria-prohibited-attr (1)</code> на <code>/en/news</code>, <code>scrollable-region-focusable (1)</code> на статье аналитики (mobile).</li>
     <li><span class="badge b-p1">P1-4</span> <strong>React #418 на <code>/kk</code></strong> при гидратации.</li>
     <li><span class="badge b-p1">P1-5</span> <strong>Новый раздел <code>/knowledge</code> и часть топиков</strong> без <code>meta description</code> и без <code>hreflang</code>; 3 русских топика с <code>x-default</code> на <code>/ru</code>.</li>
-    <li><span class="badge b-p1">P1-6</span> <strong>Дубли метаданных и отсутствие H1:</strong> <code>/ru/analysis/news/geopolitics</code> дублирует <code>title</code> и <code>description</code> категории <code>tehnologii</code>; у бирж/брокеров/пары <code>usdc-cny</code> на <code>ru</code> английские <code>title</code>; нет H1 на <code>/{en,ru}/help/help-analytics-news</code>.</li>
+    <li><span class="badge b-p1">P1-6</span> <strong>Дубли метаданных и отсутствие H1:</strong> <code>/ru/analysis/news/geopolitics</code> дублирует <code>title</code> и <code>description</code> категории <code>tehnologii</code>; у бирж/брокеров/пары <code>usdc-cny</code> на <code>ru</code> английские <code>title</code>; нет H1 на 40 страницах <code>200</code> (в основном <code>/help/*</code>).</li>
   </ul>
 
   <p class="sub" style="margin-top:36px;">
